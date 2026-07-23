@@ -38,3 +38,37 @@ def test_feature_engineering_report_names_required_evidence():
         "feature_dictionary.csv",
     ]:
         assert filename in markdown
+
+
+def test_model_comparison_pre_handoff_draft_is_evidence_based():
+    markdown = (REPO_ROOT / "reports/model_comparison_report.md").read_text(
+        encoding="utf-8"
+    )
+    assert "TODO" not in markdown
+    for expected_value in ["RMSE 6.021", "RMSE 4.368", "MAE 3.113", "MASE 0.768"]:
+        assert expected_value in markdown
+    for evidence_file in [
+        "evaluation_folds.csv",
+        "seasonal_naive_fold_metrics.csv",
+        "classical_fold_metrics.csv",
+        "classical_summary_metrics.json",
+        "classical_hyperparameters.json",
+        "classical_backtest_predictions.csv",
+    ]:
+        assert evidence_file in markdown
+
+
+def test_model_comparison_keeps_dl_and_final_decision_pending():
+    markdown = (REPO_ROOT / "reports/model_comparison_report.md").read_text(
+        encoding="utf-8"
+    )
+    for pending_section in [
+        "Final DL architecture",
+        "DL hyperparameters",
+        "DL training results",
+        "DL residual diagnostics",
+        "Final winner",
+        "Final conclusion",
+    ]:
+        assert f"**{pending_section}:** Pending" in markdown
+    assert "it is not the final project winner" in markdown
