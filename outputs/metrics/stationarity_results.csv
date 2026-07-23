@@ -1,0 +1,5 @@
+series,transformation,test,statistic,p_value,critical_value_5pct,n_obs,conclusion_5pct,null_hypothesis
+bwa_food_inflation,level,ADF,-2.1617380146859606,0.22042414600927224,-2.872635586277424,262,not enough evidence of stationarity,unit root / non-stationary
+bwa_food_inflation,level,KPSS,0.3984414238312199,0.07782697248654316,0.463,276,stationary,level stationary
+bwa_food_inflation,first_difference,ADF,-5.512188544864803,1.960822739521238e-06,-2.872635586277424,262,stationary,unit root / non-stationary
+bwa_food_inflation,first_difference,KPSS,0.05156817191423686,0.1,0.463,275,stationary,level stationary

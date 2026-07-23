@@ -1,0 +1,68 @@
+variable,lag_months,lag_definition,aligned_observations,pearson_r,spearman_r,first_half_spearman_r,second_half_spearman_r,stable_direction,forecast_timing
+bwa_food_inflation,1,predictor observed before target,275,0.978534287231377,0.9730124402173396,0.9773681901552734,0.9633643767309225,True,eligible candidate
+bwa_food_inflation,3,predictor observed before target,273,0.8930671810080562,0.8771402477306983,0.8770305664356016,0.8588403308006795,True,eligible candidate
+bwa_food_inflation,6,predictor observed before target,270,0.7442218255545352,0.7643135762998514,0.6546905408766993,0.7655594576138913,True,eligible candidate
+bwa_food_inflation,12,predictor observed before target,264,0.40933261612512806,0.4738729860688319,0.10444973180556426,0.42983934506634375,True,eligible candidate
+bdi_mean,0,same-month,276,0.4058164382412433,0.40577920083016267,0.17355270007442697,0.2579950638029722,True,not forecast-safe without separate availability proof
+bdi_mean,1,predictor observed before target,276,0.4288798190888336,0.4005461111625963,0.1616162999903753,0.2461271858425668,True,eligible candidate
+bdi_mean,3,predictor observed before target,276,0.48683609233454217,0.3905014442580134,0.14240116167603348,0.2306199470762964,True,eligible candidate
+bdi_mean,6,predictor observed before target,276,0.5601342480659198,0.3808842828517135,0.15539010201233228,0.1777327741107653,True,eligible candidate
+bdi_mean,12,predictor observed before target,276,0.6834687962207184,0.4937936789402768,0.3699507749080393,0.26544730575425407,True,eligible candidate
+bdi_month_return,0,same-month,276,0.014617839146194286,0.07417705548311442,0.13616126469253823,0.0418024196954718,True,not forecast-safe without separate availability proof
+bdi_month_return,1,predictor observed before target,276,-0.002546819619506359,0.0645633186869476,0.12559248198613515,0.03043227113009687,True,eligible candidate
+bdi_month_return,3,predictor observed before target,276,-0.007768012722571069,0.07102898261825508,0.11796213594923755,0.05918185159901275,True,eligible candidate
+bdi_month_return,6,predictor observed before target,276,-0.04730142256106618,0.02417289600871899,0.06010895275685319,0.028263266885698038,True,eligible candidate
+bdi_month_return,12,predictor observed before target,276,-0.044169438150899465,-0.013040915386874408,0.0035777235906099803,-0.019879494690505924,False,eligible candidate
+bdi_daily_return_std,0,same-month,276,0.060364568005849426,-0.07809081409690108,0.20198498589055083,0.23425017523271127,True,not forecast-safe without separate availability proof
+bdi_daily_return_std,1,predictor observed before target,276,0.06906546133398925,-0.0733679913391677,0.19922235312434913,0.24767060359963375,True,eligible candidate
+bdi_daily_return_std,3,predictor observed before target,276,0.04256799147322049,-0.09526637545114762,0.16005461336881993,0.21582505496713386,True,eligible candidate
+bdi_daily_return_std,6,predictor observed before target,276,-0.002962863983579764,-0.09752747429153202,0.1509036777267237,0.23198071184436134,True,eligible candidate
+bdi_daily_return_std,12,predictor observed before target,276,-0.07456695140800798,-0.15524242886479736,0.04360165118690414,0.23886216320501197,True,eligible candidate
+bdi_trend_slope,0,same-month,276,-0.048826145667995785,0.06403592872644902,0.09985433390895182,0.024404722493030644,True,not forecast-safe without separate availability proof
+bdi_trend_slope,1,predictor observed before target,276,-0.06660880298580316,0.06542517890377973,0.09056869137990854,0.03457392765571738,True,eligible candidate
+bdi_trend_slope,3,predictor observed before target,276,-0.056716992746237746,0.0835356588243647,0.08479684374936482,0.095246684277459,True,eligible candidate
+bdi_trend_slope,6,predictor observed before target,276,-0.06360201585435185,0.03119020755563458,0.016164826433643052,0.06121843242638513,True,eligible candidate
+bdi_trend_slope,12,predictor observed before target,276,-0.03222792602811353,0.0236440791273316,0.012815419600570402,0.029546404133437135,True,eligible candidate
+bdi_anomaly_count,0,same-month,276,0.11218414933327653,0.08893159820783512,,0.14047658978221603,False,not forecast-safe without separate availability proof
+bdi_anomaly_count,1,predictor observed before target,276,0.11546019644411397,0.08968846287343372,,0.14262127054224988,False,eligible candidate
+bdi_anomaly_count,3,predictor observed before target,276,0.12167322186527041,0.09120219220463091,,0.14691063206231755,False,eligible candidate
+bdi_anomaly_count,6,predictor observed before target,276,0.06704860988660599,0.0745511695614618,,0.1254638244619792,False,eligible candidate
+bdi_anomaly_count,12,predictor observed before target,276,-0.008683941540321177,0.007947078988785267,,0.06326808242099806,False,eligible candidate
+brent_usd_per_barrel,0,same-month,276,0.17173846172184937,0.20276662876765073,0.2523998972575062,0.4206384178598092,True,not forecast-safe without separate availability proof
+brent_usd_per_barrel,1,predictor observed before target,276,0.18681355961148985,0.19939741113669465,0.2665512903351013,0.3994369721614013,True,eligible candidate
+brent_usd_per_barrel,3,predictor observed before target,276,0.22214852477377214,0.18704255578727363,0.28401299581951056,0.3741897627565989,True,eligible candidate
+brent_usd_per_barrel,6,predictor observed before target,276,0.24062747475950721,0.1515995430998026,0.30624881560411604,0.3063433099918034,True,eligible candidate
+brent_usd_per_barrel,12,predictor observed before target,276,0.1503753660258968,0.07735283268848461,0.3595198030991787,0.18950475925194465,True,eligible candidate
+policy_rate,0,same-month,276,-0.2991726686329346,-0.1277060159588993,-0.2455542288538074,-0.5637302856785152,True,not forecast-safe without separate availability proof
+policy_rate,1,predictor observed before target,276,-0.3017846051292742,-0.12126087142498038,-0.25936438987341026,-0.5484847856708198,True,eligible candidate
+policy_rate,3,predictor observed before target,276,-0.29068744724385015,-0.1042045115975979,-0.2882329031067281,-0.5125382159974774,True,eligible candidate
+policy_rate,6,predictor observed before target,276,-0.24417931873378676,-0.07417521972522417,-0.3266526439275369,-0.44595129064855543,True,eligible candidate
+policy_rate,12,predictor observed before target,276,-0.07938710884869973,-0.013720103220100283,-0.3749815848926358,-0.266833137083235,True,eligible candidate
+ken_food_inflation,-3,predictor observed after target,273,0.3204069886485973,0.2641580821124271,0.2831741881936118,0.13911083316220804,True,not forecast-safe without separate availability proof
+ken_food_inflation,-1,predictor observed after target,275,0.33751382058825086,0.2515283394283462,0.22583686280061954,0.1919842735776469,True,not forecast-safe without separate availability proof
+ken_food_inflation,0,same-month,276,0.34029264963349315,0.24281941303040697,0.19131117747568058,0.21048245503882518,True,not forecast-safe without separate availability proof
+ken_food_inflation,1,predictor observed before target,275,0.3388488043579902,0.23762134861432155,0.15611560316002696,0.24071152471865728,True,eligible candidate
+ken_food_inflation,3,predictor observed before target,273,0.31453029847728886,0.21434626281603006,0.07254919266561517,0.2834207627830567,True,eligible candidate
+ken_food_inflation,6,predictor observed before target,270,0.22735091859848242,0.11892776410335971,-0.07570987150025321,0.2236854940981368,False,eligible candidate
+ken_food_inflation,12,predictor observed before target,264,0.05606257186576387,0.0448310715020067,-0.2239078540595402,0.13453481030821327,False,eligible candidate
+nam_food_inflation,-3,predictor observed after target,273,0.5707328619536007,0.48404898522500533,0.5655397298325565,0.45308212145537363,True,not forecast-safe without separate availability proof
+nam_food_inflation,-1,predictor observed after target,275,0.6293986063415438,0.5330705402631152,0.6365664414825923,0.5302484765599135,True,not forecast-safe without separate availability proof
+nam_food_inflation,0,same-month,276,0.6426478465071,0.5410575795398305,0.6514356557730889,0.5522627280593804,True,not forecast-safe without separate availability proof
+nam_food_inflation,1,predictor observed before target,275,0.6445003567500373,0.5424868912410239,0.6619365979459608,0.5601807351326173,True,eligible candidate
+nam_food_inflation,3,predictor observed before target,273,0.6226319599927163,0.5200511055294303,0.6530166810206094,0.5517109414378255,True,eligible candidate
+nam_food_inflation,6,predictor observed before target,270,0.5453518330810087,0.4563500138014931,0.5726699167657182,0.5254023997658765,True,eligible candidate
+nam_food_inflation,12,predictor observed before target,264,0.24518640763511312,0.1722375605255379,0.16674188961849573,0.16882595106781523,True,eligible candidate
+zaf_food_inflation,-3,predictor observed after target,273,0.5299345336597746,0.47527506108418366,0.5964185783581167,0.5111362355655447,True,not forecast-safe without separate availability proof
+zaf_food_inflation,-1,predictor observed after target,275,0.6097740668299727,0.5457426086500435,0.7013336133590448,0.5567363377729045,True,not forecast-safe without separate availability proof
+zaf_food_inflation,0,same-month,276,0.6333380030304524,0.567641887070297,0.7313807684247854,0.578476733881358,True,not forecast-safe without separate availability proof
+zaf_food_inflation,1,predictor observed before target,275,0.6446270566667146,0.5755112633221406,0.7470264972543003,0.5806777149618609,True,eligible candidate
+zaf_food_inflation,3,predictor observed before target,273,0.6330650461577669,0.5562235781894456,0.7347925547288563,0.5672462012984667,True,eligible candidate
+zaf_food_inflation,6,predictor observed before target,270,0.5408580616568062,0.4601645414250749,0.6354639436755404,0.46818400756898615,True,eligible candidate
+zaf_food_inflation,12,predictor observed before target,264,0.2145466956114532,0.14028808356424016,0.17331889748431686,0.11412888220673818,True,eligible candidate
+zwe_food_inflation,-3,predictor observed after target,273,-0.17271132359256702,-0.14066479721879557,-0.6645221925656464,0.21262932156117698,False,not forecast-safe without separate availability proof
+zwe_food_inflation,-1,predictor observed after target,275,-0.1348838032454914,-0.09256728393193302,-0.6003388303834254,0.2839715745329019,False,not forecast-safe without separate availability proof
+zwe_food_inflation,0,same-month,276,-0.11635503708193543,-0.06625514227130012,-0.5603535272831544,0.32145666257787187,False,not forecast-safe without separate availability proof
+zwe_food_inflation,1,predictor observed before target,275,-0.10031706867861671,-0.04485090570224586,-0.5289376443152153,0.34758526213851487,False,eligible candidate
+zwe_food_inflation,3,predictor observed before target,273,-0.07767797848161367,-0.010235418910954506,-0.4613368955259205,0.3887714991465579,False,eligible candidate
+zwe_food_inflation,6,predictor observed before target,270,-0.05847204455847298,0.0569979728391028,-0.3286894491359941,0.43431096630585075,False,eligible candidate
+zwe_food_inflation,12,predictor observed before target,264,-0.010161025032053031,0.15613868892823485,-0.0932394303731388,0.5014557635782994,False,eligible candidate
