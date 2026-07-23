@@ -1,0 +1,4 @@
+# Optional teammate-owned deep-learning implementation.
+# Install only when the completed Phase 8 handoff is available.
+-r requirements.txt
+torch==2.3.1

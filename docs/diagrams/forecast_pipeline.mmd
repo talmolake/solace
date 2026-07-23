@@ -1,0 +1,15 @@
+flowchart LR
+    A["Frozen monthly dataset<br/>288 x 33"] --> B["Merged-data validation"]
+    A --> C["Executed EDA notebook"]
+    B --> D["Forecast-safe feature module<br/>264 x 11"]
+    C --> D
+    D --> E["Five expanding-window folds<br/>12 months each"]
+    E --> F["Seasonal naive"]
+    E --> G["SARIMA / safe SARIMAX"]
+    E --> H["Teammate LSTM<br/>handoff pending"]
+    F --> I["Common RMSE / MAE / MASE"]
+    G --> I
+    H -. "blocked" .-> I
+    I --> J["Evidence-based winner"]
+    J --> K["12-month 2024 forecast"]
+    K --> L["Separate HCP analysis<br/>approved indicators required"]

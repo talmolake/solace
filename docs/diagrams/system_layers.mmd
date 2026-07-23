@@ -1,0 +1,17 @@
+flowchart TB
+    subgraph P["Current prototype"]
+        D["Data layer<br/>frozen CSV and provenance"]
+        T["Transformation layer<br/>feature_engineering.py"]
+        M["Model layer<br/>evaluation and model families"]
+        E["Evidence layer<br/>metrics, predictions, figures"]
+        R["Review layer<br/>Markdown and draft PDFs"]
+        D --> T --> M --> E --> R
+    end
+    subgraph F["Future product layers"]
+        DB["Versioned database"]
+        API["Forecast API"]
+        UI["Decision-support dashboard"]
+        DB --> API --> UI
+    end
+    E -. "approved forecast contract" .-> DB
+    HCP["Separate approved HCP dataset"] -. "separate linkage analysis" .-> R

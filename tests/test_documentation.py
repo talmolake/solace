@@ -1,0 +1,58 @@
+"""Documentation and reproducibility guardrails."""
+
+from pathlib import Path
+
+from scripts.verify_reproducibility import verify
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_requested_documentation_exists_without_placeholders():
+    paths = [
+        "docs/project_overview.md",
+        "docs/data_and_feature_journey.md",
+        "docs/model_development_log.md",
+        "docs/architecture.md",
+        "docs/reproducibility.md",
+        "docs/figure_manifest.md",
+    ]
+    for relative_path in paths:
+        text = (REPO_ROOT / relative_path).read_text(encoding="utf-8")
+        assert "TODO" not in text
+        assert len(text) > 500
+
+
+def test_reproducibility_manifest_matches_repository():
+    passed = verify()
+    assert len(passed) >= 30
+
+
+def test_readme_does_not_claim_blocked_commands_are_runnable():
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "does not rebuild the five raw sources" in readme
+    assert "Deep-learning command: blocked" in readme
+    assert "Winning-forecast command: blocked" in readme
+    assert "python scripts/verify_reproducibility.py" in readme
+
+
+def test_every_retained_analytical_figure_has_manifest_lineage():
+    manifest = (REPO_ROOT / "docs/figure_manifest.md").read_text(encoding="utf-8")
+    retained = [
+        path.relative_to(REPO_ROOT).as_posix()
+        for path in (REPO_ROOT / "outputs/figures").rglob("*.png")
+    ]
+    assert len(retained) == 11
+    for relative_path in retained:
+        assert relative_path in manifest
+
+
+def test_mermaid_sources_and_svg_exports_exist():
+    architecture = (REPO_ROOT / "docs/architecture.md").read_text(encoding="utf-8")
+    assert architecture.count("```mermaid") == 2
+    for diagram in ["forecast_pipeline", "system_layers"]:
+        source = REPO_ROOT / "docs/diagrams" / f"{diagram}.mmd"
+        export = REPO_ROOT / "docs/diagrams" / f"{diagram}.svg"
+        assert source.read_text(encoding="utf-8").startswith("flowchart")
+        assert export.stat().st_size > 1_000
+        assert export.read_text(encoding="utf-8").lstrip().startswith("<svg")

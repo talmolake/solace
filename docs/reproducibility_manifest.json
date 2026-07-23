@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "authoritative_data": {
+    "path": "data/monthly_master_descriptive.csv",
+    "sha256": "b10f5a9adce667bd4836cae3a28f890af2ba24eb50dc782394fe9a321354e150",
+    "hash_normalization": "text line endings normalized to LF",
+    "shape": [288, 33],
+    "period": ["2000-01", "2023-12"],
+    "frozen": true
+  },
+  "executed_eda_notebook": {
+    "path": "analysis/eda_feature_engineering.ipynb",
+    "sha256": "6b654dd340248dc37033effd2ff8f1db17c4e8bea8b81a39e2a7cbc3f15ce193",
+    "hash_normalization": "text line endings normalized to LF",
+    "code_cells": 16,
+    "executed_code_cells": 16
+  },
+  "feature_interface": {
+    "shape": [264, 11],
+    "target": "bwa_food_inflation",
+    "features": [
+      "target_lag_1",
+      "target_lag_3",
+      "target_lag_6",
+      "target_lag_12",
+      "target_rolling_mean_3_prior",
+      "target_rolling_mean_12_prior",
+      "target_rolling_std_12_prior",
+      "bdi_mean_log_lag12",
+      "brent_usd_per_barrel_lag12",
+      "zaf_food_inflation_lag12",
+      "nam_food_inflation_lag12"
+    ]
+  },
+  "validation": {
+    "path": "outputs/metrics/evaluation_folds.csv",
+    "sha256": "f2eda36ac31306d4f26c609a476e47cfa798c93a1a778250f1f7d6ab743ee56f",
+    "hash_normalization": "text line endings normalized to LF",
+    "folds": 5,
+    "forecast_horizon_months": 12,
+    "prediction_rows_per_model": 60,
+    "strategy": "expanding-window recursive"
+  },
+  "randomness": {
+    "eda": "none",
+    "feature_engineering": "none",
+    "classical_model": "deterministic optimizer; no random sampling",
+    "deep_learning": "pending handoff; Python, NumPy and framework seeds are required"
+  },
+  "expected_tabular_outputs": {
+    "outputs/metrics/merge_validation_summary.csv": [22, 6],
+    "outputs/metrics/feature_candidate_evidence.csv": [15, 10],
+    "outputs/metrics/feature_redundancy.csv": [24, 7],
+    "outputs/metrics/stationarity_results.csv": [4, 9],
+    "outputs/metrics/lag_relationships.csv": [67, 10],
+    "outputs/metrics/final_feature_decisions.csv": [40, 11],
+    "outputs/metrics/leakage_audit.csv": [12, 5],
+    "outputs/metrics/feature_dictionary.csv": [11, 8],
+    "outputs/metrics/evaluation_folds.csv": [5, 8],
+    "outputs/metrics/seasonal_naive_fold_metrics.csv": [5, 11],
+    "outputs/metrics/classical_fold_metrics.csv": [5, 11],
+    "outputs/metrics/classical_candidate_comparison.csv": [3, 8],
+    "outputs/predictions/classical_backtest_predictions.csv": [60, 9]
+  }
+}
