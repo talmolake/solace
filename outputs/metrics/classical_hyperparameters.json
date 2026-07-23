@@ -1,0 +1,898 @@
+{
+  "candidate_grid": [
+    {
+      "order": [
+        1,
+        1,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n"
+    },
+    {
+      "order": [
+        0,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n"
+    },
+    {
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n"
+    },
+    {
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n"
+    },
+    {
+      "order": [
+        1,
+        1,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        12
+      ],
+      "trend": "n"
+    }
+  ],
+  "selection_decision": {
+    "selected_model": "sarima",
+    "primary_metric": "aggregate RMSE",
+    "parsimony_rule": "select SARIMAX only when RMSE improves by at least 2% and it wins at least 3 of 5 folds",
+    "sarimax_relative_rmse_improvement": -0.03872272022912282,
+    "sarimax_fold_wins": 1,
+    "exogenous_variables_approved": false
+  },
+  "sarima_per_fold": [
+    {
+      "fold": 1,
+      "model_name": "sarima",
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n",
+      "aic": 434.3507517588406,
+      "bic": 447.33884804748254,
+      "converged": true,
+      "exogenous_features": [],
+      "training_only_scaler": null,
+      "candidate_results": [
+        {
+          "candidate": 0,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 441.34336157884786,
+          "bic": 451.08443379532935,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 1,
+          "order": "(0, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 458.1882746572545,
+          "bic": 467.9450949413944,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 2,
+          "order": "(1, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 434.3507517588406,
+          "bic": 447.33884804748254,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 3,
+          "order": "(2, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 434.63891670922476,
+          "bic": 447.60590476946334,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 4,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(0, 1, 1, 12)",
+          "aic": 493.27602298625396,
+          "bic": 502.8213736371302,
+          "converged": true,
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "model_name": "sarima",
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n",
+      "aic": 451.13789908137585,
+      "bic": 464.3709698709807,
+      "converged": true,
+      "exogenous_features": [],
+      "training_only_scaler": null,
+      "candidate_results": [
+        {
+          "candidate": 0,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 458.84259587123154,
+          "bic": 468.76739896343514,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 1,
+          "order": "(0, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 476.41072269382926,
+          "bic": 486.35034063095463,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 2,
+          "order": "(1, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 451.13789908137585,
+          "bic": 464.3709698709807,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 3,
+          "order": "(2, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 451.7829228272422,
+          "bic": 464.9961424594785,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 4,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(0, 1, 1, 12)",
+          "aic": 514.034623978493,
+          "bic": 523.7756961949744,
+          "converged": true,
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "model_name": "sarima",
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n",
+      "aic": 466.9469225668819,
+      "bic": 480.4108266269693,
+      "converged": true,
+      "exogenous_features": [],
+      "training_only_scaler": null,
+      "candidate_results": [
+        {
+          "candidate": 0,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 474.90951917592645,
+          "bic": 485.007447220992,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 1,
+          "order": "(0, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 493.5826306050069,
+          "bic": 503.6945446893899,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 2,
+          "order": "(1, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 466.9469225668819,
+          "bic": 480.4108266269693,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 3,
+          "order": "(2, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 467.6237566966722,
+          "bic": 481.06892535950993,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 4,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(0, 1, 1, 12)",
+          "aic": 534.3311912408733,
+          "bic": 544.255994333077,
+          "converged": true,
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "model_name": "sarima",
+      "order": [
+        1,
+        1,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n",
+      "aic": 586.7946721844298,
+      "bic": 597.0562771822467,
+      "converged": true,
+      "exogenous_features": [],
+      "training_only_scaler": null,
+      "candidate_results": [
+        {
+          "candidate": 0,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 586.7946721844298,
+          "bic": 597.0562771822467,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 1,
+          "order": "(0, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 593.3890499774872,
+          "bic": 603.6639000299314,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 2,
+          "order": "(1, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 588.7407638874195,
+          "bic": 602.4229038845086,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 3,
+          "order": "(2, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 587.1538421789171,
+          "bic": 600.8182437877348,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 4,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(0, 1, 1, 12)",
+          "aic": 628.8758181814278,
+          "bic": 638.9737462264934,
+          "converged": true,
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "model_name": "sarima",
+      "order": [
+        1,
+        1,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n",
+      "aic": 629.4597855804248,
+      "bic": 639.8765976014391,
+      "converged": true,
+      "exogenous_features": [],
+      "training_only_scaler": null,
+      "candidate_results": [
+        {
+          "candidate": 0,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 629.4597855804248,
+          "bic": 639.8765976014391,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 1,
+          "order": "(0, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 639.9182318635424,
+          "bic": 650.3476225193369,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 2,
+          "order": "(1, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 631.4566527829052,
+          "bic": 645.3457354775911,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 3,
+          "order": "(2, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 629.7989023196876,
+          "bic": 643.6711428842282,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 4,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(0, 1, 1, 12)",
+          "aic": 711.7763258612499,
+          "bic": 722.0379308590668,
+          "converged": true,
+          "status": "success"
+        }
+      ]
+    }
+  ],
+  "sarimax_per_fold": [
+    {
+      "fold": 1,
+      "model_name": "sarimax_safe_exog",
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n",
+      "aic": 436.82053951987336,
+      "bic": 462.79673209715725,
+      "converged": true,
+      "exogenous_features": [
+        "bdi_mean_log_lag12",
+        "brent_usd_per_barrel_lag12",
+        "zaf_food_inflation_lag12",
+        "nam_food_inflation_lag12"
+      ],
+      "training_only_scaler": {
+        "bdi_mean_log_lag12": {
+          "mean": 7.506974813217945,
+          "standard_deviation": 0.7701171955898318
+        },
+        "brent_usd_per_barrel_lag12": {
+          "mean": 66.30181372549019,
+          "standard_deviation": 31.092001653294037
+        },
+        "zaf_food_inflation_lag12": {
+          "mean": 7.529183132352942,
+          "standard_deviation": 4.935744069854485
+        },
+        "nam_food_inflation_lag12": {
+          "mean": 7.9951265980392145,
+          "standard_deviation": 4.752749289843057
+        }
+      },
+      "candidate_results": [
+        {
+          "candidate": 0,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 444.0213482940244,
+          "bic": 466.7505167991478,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 1,
+          "order": "(0, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 458.84604988581737,
+          "bic": 481.61196388214375,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 2,
+          "order": "(1, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 436.82053951987336,
+          "bic": 462.79673209715725,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 3,
+          "order": "(2, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 438.0908841902686,
+          "bic": 464.02486031074574,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 4,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(0, 1, 1, 12)",
+          "aic": 490.65156314010244,
+          "bic": 512.924047992147,
+          "converged": true,
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "model_name": "sarimax_safe_exog",
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n",
+      "aic": 453.31471839453184,
+      "bic": 479.7808599737415,
+      "converged": true,
+      "exogenous_features": [
+        "bdi_mean_log_lag12",
+        "brent_usd_per_barrel_lag12",
+        "zaf_food_inflation_lag12",
+        "nam_food_inflation_lag12"
+      ],
+      "training_only_scaler": {
+        "bdi_mean_log_lag12": {
+          "mean": 7.489762795399785,
+          "standard_deviation": 0.7524893407448483
+        },
+        "brent_usd_per_barrel_lag12": {
+          "mean": 66.5662037037037,
+          "standard_deviation": 30.274686734703476
+        },
+        "zaf_food_inflation_lag12": {
+          "mean": 7.285891712962963,
+          "standard_deviation": 4.901068232225772
+        },
+        "nam_food_inflation_lag12": {
+          "mean": 7.728499898148148,
+          "standard_deviation": 4.753265094501341
+        }
+      },
+      "candidate_results": [
+        {
+          "candidate": 0,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 461.198270342006,
+          "bic": 484.35614422381445,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 1,
+          "order": "(0, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 476.86774638002436,
+          "bic": 500.06018823331686,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 2,
+          "order": "(1, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 453.31471839453184,
+          "bic": 479.7808599737415,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 3,
+          "order": "(2, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 454.9285059120483,
+          "bic": 481.3549451765209,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 4,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(0, 1, 1, 12)",
+          "aic": 511.41035348247544,
+          "bic": 534.1395219875989,
+          "converged": true,
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "model_name": "sarimax_safe_exog",
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n",
+      "aic": 469.472902866185,
+      "bic": 496.4007109863598,
+      "converged": true,
+      "exogenous_features": [
+        "bdi_mean_log_lag12",
+        "brent_usd_per_barrel_lag12",
+        "zaf_food_inflation_lag12",
+        "nam_food_inflation_lag12"
+      ],
+      "training_only_scaler": {
+        "bdi_mean_log_lag12": {
+          "mean": 7.470355455026398,
+          "standard_deviation": 0.743034757930472
+        },
+        "brent_usd_per_barrel_lag12": {
+          "mean": 66.44999999999999,
+          "standard_deviation": 29.485175341386064
+        },
+        "zaf_food_inflation_lag12": {
+          "mean": 7.089161925438597,
+          "standard_deviation": 4.843870824941596
+        },
+        "nam_food_inflation_lag12": {
+          "mean": 7.548171364035088,
+          "standard_deviation": 4.697534533484156
+        }
+      },
+      "candidate_results": [
+        {
+          "candidate": 0,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 477.60863259367227,
+          "bic": 501.17046469882524,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 1,
+          "order": "(0, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 494.3703535946968,
+          "bic": 517.9648197915905,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 2,
+          "order": "(1, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 469.472902866185,
+          "bic": 496.4007109863598,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 3,
+          "order": "(2, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 471.0266138872715,
+          "bic": 497.91695121294686,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 4,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(0, 1, 1, 12)",
+          "aic": 532.5000121862574,
+          "bic": 555.6578860680659,
+          "converged": true,
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "model_name": "sarimax_safe_exog",
+      "order": [
+        1,
+        1,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n",
+      "aic": 592.9495795781647,
+      "bic": 616.8933245730707,
+      "converged": true,
+      "exogenous_features": [
+        "bdi_mean_log_lag12",
+        "brent_usd_per_barrel_lag12",
+        "zaf_food_inflation_lag12",
+        "nam_food_inflation_lag12"
+      ],
+      "training_only_scaler": {
+        "bdi_mean_log_lag12": {
+          "mean": 7.440211571612675,
+          "standard_deviation": 0.7431083928413496
+        },
+        "brent_usd_per_barrel_lag12": {
+          "mean": 65.21545833333333,
+          "standard_deviation": 29.348474048178335
+        },
+        "zaf_food_inflation_lag12": {
+          "mean": 6.953958808333335,
+          "standard_deviation": 4.760454968561194
+        },
+        "nam_food_inflation_lag12": {
+          "mean": 7.432195854166666,
+          "standard_deviation": 4.624337613223719
+        }
+      },
+      "candidate_results": [
+        {
+          "candidate": 0,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 592.9495795781647,
+          "bic": 616.8933245730707,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 1,
+          "order": "(0, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 599.4210562448534,
+          "bic": 623.3957063672232,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 2,
+          "order": "(1, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 594.9231610824971,
+          "bic": 622.2874410766755,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 3,
+          "order": "(2, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 593.3621445476304,
+          "bic": 620.6909477652657,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 4,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(0, 1, 1, 12)",
+          "aic": 633.9789438859889,
+          "bic": 657.5407759911418,
+          "converged": true,
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "model_name": "sarimax_safe_exog",
+      "order": [
+        1,
+        1,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "n",
+      "aic": 636.5304948265722,
+      "bic": 660.8363895422725,
+      "converged": true,
+      "exogenous_features": [
+        "bdi_mean_log_lag12",
+        "brent_usd_per_barrel_lag12",
+        "zaf_food_inflation_lag12",
+        "nam_food_inflation_lag12"
+      ],
+      "training_only_scaler": {
+        "bdi_mean_log_lag12": {
+          "mean": 7.463472333731099,
+          "standard_deviation": 0.7363101846343617
+        },
+        "brent_usd_per_barrel_lag12": {
+          "mean": 65.47555555555556,
+          "standard_deviation": 28.71433814608215
+        },
+        "zaf_food_inflation_lag12": {
+          "mean": 6.91322703968254,
+          "standard_deviation": 4.651311615905836
+        },
+        "nam_food_inflation_lag12": {
+          "mean": 7.351420809523809,
+          "standard_deviation": 4.529999220001848
+        }
+      },
+      "candidate_results": [
+        {
+          "candidate": 0,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 636.5304948265722,
+          "bic": 660.8363895422725,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 1,
+          "order": "(0, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 645.9293181476419,
+          "bic": 670.2645630111624,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 2,
+          "order": "(1, 1, 1)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 638.5273824882614,
+          "bic": 666.3055478776332,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 3,
+          "order": "(2, 1, 0)",
+          "seasonal_order": "(1, 0, 0, 12)",
+          "aic": 636.8983482053904,
+          "bic": 664.6428293344715,
+          "converged": true,
+          "status": "success"
+        },
+        {
+          "candidate": 4,
+          "order": "(1, 1, 0)",
+          "seasonal_order": "(0, 1, 1, 12)",
+          "aic": 719.0132361195302,
+          "bic": 742.9569811144362,
+          "converged": true,
+          "status": "success"
+        }
+      ]
+    }
+  ],
+  "selected_model": "sarima",
+  "selected_model_modal_specification": {
+    "order": [
+      1,
+      1,
+      1
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      12
+    ],
+    "fold_selection_count": 3
+  },
+  "safe_exogenous_features": [],
+  "fit_settings": {
+    "maximum_iterations": 200,
+    "enforce_stationarity": false,
+    "enforce_invertibility": false,
+    "trend": "none"
+  }
+}

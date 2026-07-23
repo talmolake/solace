@@ -1,0 +1,72 @@
+{
+  "model_name": "sarima",
+  "validation_design": "five expanding-window annual folds",
+  "forecast_horizon_months": 12,
+  "forecast_strategy": "recursive",
+  "folds": 5,
+  "validation_observations": 60,
+  "rmse": 4.367543599987398,
+  "mae": 3.1133358097880732,
+  "mase": 0.7684199688927791,
+  "mase_aggregation": "unweighted mean of equal-sized fold MASE values",
+  "runtime_seconds": 7.856578499999159,
+  "status": "success",
+  "selected_classical_specification": "sarima",
+  "order_selection": "lowest training-only AIC from five pre-specified compact candidates in each fold",
+  "stationarity_treatment": "first difference in every candidate; one candidate also tests seasonal differencing",
+  "candidate_comparison": [
+    {
+      "model_name": "seasonal_naive",
+      "rmse": 6.020631911929968,
+      "mae": 4.6990605,
+      "mase": 1.1528420608228693,
+      "fold_rmse_mean": 5.29449843666708,
+      "fold_rmse_std": 3.2047415892469666,
+      "fold_rmse_coefficient_of_variation": 0.6052965408493673,
+      "runtime_seconds": 0.013761500000327942
+    },
+    {
+      "model_name": "sarima",
+      "rmse": 4.367543599987398,
+      "mae": 3.1133358097880732,
+      "mase": 0.7684199688927791,
+      "fold_rmse_mean": 3.6912317691784673,
+      "fold_rmse_std": 2.6101353231198754,
+      "fold_rmse_coefficient_of_variation": 0.7071177011734475,
+      "runtime_seconds": 7.856578499999159
+    },
+    {
+      "model_name": "sarimax_safe_exog",
+      "rmse": 4.536666768898206,
+      "mae": 3.2125648205419948,
+      "mase": 0.7932175604632599,
+      "fold_rmse_mean": 3.78297089729463,
+      "fold_rmse_std": 2.7996599262783572,
+      "fold_rmse_coefficient_of_variation": 0.7400691155939154,
+      "runtime_seconds": 17.94053620000159
+    }
+  ],
+  "selection_decision": {
+    "selected_model": "sarima",
+    "primary_metric": "aggregate RMSE",
+    "parsimony_rule": "select SARIMAX only when RMSE improves by at least 2% and it wins at least 3 of 5 folds",
+    "sarimax_relative_rmse_improvement": -0.03872272022912282,
+    "sarimax_fold_wins": 1,
+    "exogenous_variables_approved": false
+  },
+  "residual_diagnostics": {
+    "residual_mean": 1.0533073655827645,
+    "residual_standard_deviation": 4.274399237169106,
+    "ljung_box_lag": 12,
+    "ljung_box_statistic": 109.7337952233723,
+    "ljung_box_p_value": 6.755252595123202e-18,
+    "residual_autocorrelation_assessment": "residual autocorrelation remains at 5%"
+  },
+  "baseline_outperformed_selected_classical": false,
+  "limitations": [
+    "Only five annual folds are available for a full 12-month validation horizon.",
+    "Structural shifts and target persistence can dominate exogenous signals.",
+    "Lag-12 exogenous features are forecast-safe but may miss shorter transmission delays.",
+    "Combined out-of-sample residual diagnostics pool multiple forecast origins."
+  ]
+}
