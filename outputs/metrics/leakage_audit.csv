@@ -1,0 +1,13 @@
+check,feature_or_source,status,evidence,mitigation
+same-month target,bwa_food_inflation,PASS,same-month target is absent,none required
+same-month food CPI,bwa_food_cpi,PASS,direct target-construction field is absent,none required
+positive target lags,target_lag_*,PASS,"target lags are (1, 3, 6, 12)",none required
+past-only rolling windows,target_rolling_*,PASS,target is shifted by one month before every rolling calculation,none required
+exogenous availability,BDI Brent and regional inflation,PASS,all retained exogenous fields use lag 12,none required
+actual 2024 predictors,source data,PASS,source ends in 2023-12 and forecast rows look up prediction month minus 12,none required
+centred windows,rolling features,PASS,no centred rolling windows are implemented,none required
+full-sample preprocessing,feature module,PASS,module applies no fitted scaler or learned transformation,none required
+random splitting,feature module,PASS,module performs no train/test split; chronological splitting is delegated to evaluation,none required
+structural missingness,bwa_food_inflation,PASS,24 rows are explicitly recorded rather than imputed,none required
+policy-rate provenance,policy_rate,PASS,unresolved policy-rate field is excluded,none required
+feature-set size,model interface,PASS,11 retained candidates for 264 usable rows,none required
