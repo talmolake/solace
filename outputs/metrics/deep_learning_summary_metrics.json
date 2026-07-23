@@ -1,0 +1,63 @@
+{
+  "model_name": "lstm",
+  "validation_design": "five expanding-window annual folds",
+  "forecast_horizon_months": 12,
+  "forecast_strategy": "recursive",
+  "folds": 5,
+  "validation_observations": 60,
+  "rmse": 4.221096272458079,
+  "mae": 3.1410327387586787,
+  "mase": 0.7735425264815792,
+  "mase_aggregation": "unweighted mean of equal-sized fold MASE values",
+  "runtime_seconds": 153.68672009999864,
+  "status": "success",
+  "residual_diagnostics": {
+    "residual_mean": 0.57236024920293,
+    "residual_standard_deviation": 4.217404312940042,
+    "ljung_box_lag": 12,
+    "ljung_box_statistic": 124.37970602043862,
+    "ljung_box_p_value": 8.250254722018537e-21,
+    "residual_autocorrelation_assessment": "residual autocorrelation remains at 5%"
+  },
+  "seed_stability": [
+    {
+      "seed": 2026,
+      "rmse": 4.221096272458079,
+      "mae": 3.1410327387586787,
+      "mase": 0.7735425264815792,
+      "runtime_seconds": 153.68672009999864
+    },
+    {
+      "seed": 2027,
+      "rmse": 3.6627582293521774,
+      "mae": 2.8811405887731687,
+      "mase": 0.7084979367620153,
+      "runtime_seconds": 139.97608919999038
+    },
+    {
+      "seed": 2028,
+      "rmse": 4.257935886362111,
+      "mae": 3.2921487409260806,
+      "mase": 0.8067990632774024,
+      "runtime_seconds": 112.12035700002161
+    }
+  ],
+  "seed_rmse_mean": 4.047263462724122,
+  "seed_rmse_standard_deviation": 0.2723019098426842,
+  "seed_rmse_range": 0.5951776570099332,
+  "stability_training_runtime_seconds": 405.78316630001063,
+  "total_training_runtime_seconds_including_replay": 482.80676580000727,
+  "fixed_seed_replay": {
+    "fold": 1,
+    "seed": 2026,
+    "runtime_seconds": 77.02359949999664,
+    "maximum_absolute_forecast_difference": 0.0,
+    "reproduced_within_tolerance": true
+  },
+  "limitations": [
+    "The modelling interface contains only 264 monthly rows.",
+    "Inner early-stopping tails reduce the rows used for gradient updates.",
+    "Recursive validation compounds prior forecast error across each horizon.",
+    "Only three fixed seeds are used for the computational stability check."
+  ]
+}

@@ -1,0 +1,5 @@
+*.pdf binary
+data/monthly_master_descriptive.csv text eol=lf
+analysis/eda_feature_engineering.ipynb text eol=lf
+analysis/experiments/featuresV2code.ipynb binary
+outputs/metrics/evaluation_folds.csv text eol=lf

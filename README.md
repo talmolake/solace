@@ -1,93 +1,156 @@
-# Team Solace — Botswana Food-Price Inflation Forecast
+# Team Solace - Botswana food-price inflation prototype
 
-IndabaX Botswana Hackathon 2026 — Phase 1 code repository.
+This repository contains a reproducible forecasting prototype for Botswana's monthly year-over-year food-CPI inflation. It preserves the full analytical journey from the separately audited merged dataset through EDA, feature design, chronological validation, classical and deep-learning model development, and review-ready reporting.
 
-## Project description
+The repository starts from, and does not rebuild the five raw sources, in [`data/monthly_master_descriptive.csv`](data/monthly_master_descriptive.csv). The forecasting dataset is frozen unless a verified defect is found.
 
-Forecasts Botswana's monthly food-price inflation 12 months forward
-(January–December 2024). Two models are built and compared honestly:
+## Current status
 
-- **Model 1 — Classical baseline**: `models/classical_model.py` (SARIMA)
-- **Model 2 — Deep learning**: `models/deep_learning_model.py` (LSTM)
+| Component | Status |
+|---|---|
+| Merged-data audit | Complete |
+| Executed EDA | Complete |
+| Forecast-safe feature interface | Complete: 264 rows x 11 features |
+| Shared evaluation | Complete: five 12-month expanding-window folds |
+| Seasonal-naive and SARIMA evaluation | Complete |
+| Feature-engineering report | Four-page review draft complete |
+| Deep-learning model | Complete: compact leakage-safe LSTM with 60 common-fold predictions |
+| Final model comparison and 2024 forecast | Approval-gated; no winner selected |
+| Human-capital linkage | Blocked pending approved HCP indicators |
 
-The stronger model on validation data (see `outputs/metrics/model_comparison.csv`)
-produces the final forecast at `outputs/predictions/best_model_2024_forecast.csv`.
+The selected classical candidate is SARIMA with out-of-sample RMSE 4.368, MAE 3.113 and MASE 0.768. The primary-seed LSTM records RMSE 4.221, MAE 3.141 and MASE 0.774 on the same 60 months. These results make the LSTM eligible for final comparison; they are not a winner decision.
 
-> **Status**: repository structure and model logic are in place; feature
-> engineering and training are in progress. See TODOs in each file for
-> what's outstanding.
+## Environment setup
 
-## Setup
+Python 3.11 or 3.12 is supported. From the repository root:
 
-Requires Python 3.11+.
-
-```bash
+```text
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
 ```
 
-## Reproducing results — run in this order, from the repo root
+Activate the environment on Windows with `.venv\Scripts\activate`, or on POSIX with `source .venv/bin/activate`. Install the complete classical and deep-learning pipeline with one command:
 
-1. **Build the dataset:**
-   ```bash
+```text
+python -m pip install --only-binary=:all: -r requirements-dl.txt
+```
+
+`requirements-dl.txt` references `requirements.txt`, adds PyTorch's official CPU wheel index and pins `torch==2.3.1+cpu`. A separate base installation is therefore unnecessary. Use `requirements.txt` alone only for EDA, features, classical modelling and reports without the LSTM.
+
+## Reproduce completed results
+
+Run these commands from the repository root and in this order. They are non-interactive and have been tested in a fresh virtual environment.
+
+1. Execute the preserved EDA notebook without rewriting it:
+
+   ```text
+   python analysis/run_eda.py
+   ```
+
+   This executes all 16 code cells and regenerates the EDA metrics and decision-relevant figures. Add `--write` only when the team intentionally wants to refresh the tracked notebook outputs.
+
+2. Rebuild the forecast-safe feature metadata:
+
+   ```text
    python analysis/feature_engineering.py
    ```
-   Produces `data/monthly_master_descriptive.csv` from the 5 provided source datasets.
 
-2. **Run Model 1 — classical baseline:**
-   ```bash
-   python models/classical_model.py
-   ```
-   Prints stationarity test (ADF), model summary, residual diagnostics (Ljung-Box).
+   Expected interface: 264 rows, 11 ordered features and 264 target observations.
 
-3. **Run Model 2 — deep learning:**
-   ```bash
-   python models/deep_learning_model.py
-   ```
-   Trains with early stopping on a time-respecting split.
+3. Rebuild the shared chronological fold definition:
 
-4. **Compare both models head-to-head:**
-   ```bash
+   ```text
    python models/evaluate_models.py
    ```
-   Saves `outputs/metrics/model_comparison.csv` and figures under `outputs/figures/`.
 
-5. **Generate the final forecast from the winning model:**
-   ```bash
-   python models/generate_best_forecast.py
-   ```
-   Saves `outputs/predictions/best_model_2024_forecast.csv`.
+   This command defines the common evaluation contract; it does not claim to compare an unavailable LSTM.
 
-6. **Sanity-check the output format:**
-   ```bash
-   pytest tests/test_prediction_format.py
+4. Re-run the seasonal-naive, SARIMA and forecast-safe SARIMAX evaluation:
+
+   ```text
+   python models/classical_model.py
    ```
 
-## Folder structure
+   Expected selected-model output: 60 backtest predictions across five annual folds.
 
+5. Run the compact LSTM backtest, three-seed stability check and deterministic replay:
+
+   ```text
+   python models/deep_learning_model.py
+   ```
+
+   A successful run reports `model_name` as `lstm`, five folds, 60 validation observations and exact replay within tolerance, then writes the four required deep-learning result files and four diagnostic figures. On the tested CPU, the primary five folds take about 154 seconds and all three seeds plus replay take about 483 seconds. The command does not select a winner or forecast 2024.
+
+6. Regenerate the feature-engineering report PDF:
+
+   ```text
+   python reports/generate_reports.py --report feature-engineering
+   ```
+
+7. Verify hashes, feature names, folds and completed output shapes:
+
+   ```text
+   python scripts/verify_reproducibility.py
+   ```
+
+8. Run the repository tests:
+
+   ```text
+   python -m pytest -q -p no:cacheprovider
+   ```
+
+   Prediction-format tests are explicitly skipped until `model_selection_decision.json` exists; they are not weakened with fabricated forecasts.
+
+## Commands intentionally unavailable
+
+- **Final-comparison command: approval-gated.** Valid classical and DL evidence now exists, but Phase 8 deliberately makes no winner decision.
+- **Winning-forecast command: blocked.** [`models/generate_best_forecast.py`](models/generate_best_forecast.py) remains a scaffold until the shared metrics select a winner.
+
+Do not execute these scaffolds as if they were completed analytical steps.
+
+## Repository structure
+
+```text
+analysis/              executed EDA notebook, automated runner and feature module
+data/                  frozen authoritative monthly forecasting dataset
+docs/                  project journey, architecture and reproducibility records
+models/                evaluation framework, classical model and owned scaffolds
+outputs/figures/        retained EDA, classical and deep-learning diagnostic figures
+outputs/metrics/        validation, feature and model evidence
+outputs/predictions/    backtest predictions and blocked final-forecast scaffold
+reports/                report source, PDF generator and review-ready drafts
+scripts/                repository-wide reproducibility verification
+tests/                  contracts for features, folds, models, reports and docs
 ```
-├── data/                      # merged, cleaned modelling dataset
-├── analysis/                  # EDA + feature engineering
-├── models/
-│   ├── classical_model.py     # Model 1
-│   ├── deep_learning_model.py # Model 2
-│   ├── evaluate_models.py     # head-to-head comparison
-│   └── generate_best_forecast.py
-├── outputs/
-│   ├── metrics/                # model_comparison.csv
-│   ├── figures/                # residual plots, forecast-vs-actual
-│   └── predictions/            # final 12-month forecast CSV
-├── reports/                    # backup copies of written reports
-├── tests/                      # output-format sanity checks
-├── requirements.txt
-└── README.md
+
+## Key outputs
+
+- Feature evidence: `outputs/metrics/final_feature_decisions.csv`
+- Leakage controls: `outputs/metrics/leakage_audit.csv`
+- Validation folds: `outputs/metrics/evaluation_folds.csv`
+- Classical metrics: `outputs/metrics/classical_summary_metrics.json`
+- Classical predictions: `outputs/predictions/classical_backtest_predictions.csv`
+- Deep-learning metrics: `outputs/metrics/deep_learning_summary_metrics.json`
+- Deep-learning predictions: `outputs/predictions/deep_learning_backtest_predictions.csv`
+- Feature report: `reports/final/feature_engineering_report.pdf`
+- Figure lineage: [`docs/figure_manifest.md`](docs/figure_manifest.md)
+- Machine-checkable manifest: [`docs/reproducibility_manifest.json`](docs/reproducibility_manifest.json)
+
+## Documentation
+
+- [`docs/project_overview.md`](docs/project_overview.md)
+- [`docs/data_and_feature_journey.md`](docs/data_and_feature_journey.md)
+- [`docs/model_development_log.md`](docs/model_development_log.md)
+- [`docs/architecture.md`](docs/architecture.md)
+- [`docs/reproducibility.md`](docs/reproducibility.md)
+
+## Boundaries and roadmap
+
+No frontend, API, database, authentication or dashboard is part of this prototype. HCP indicators, when approved, must be stored and analysed separately rather than silently joined into the frozen forecasting data.
+
+The roadmap is:
+
+```text
+validated forecasting engine -> database and API -> decision-support dashboard
 ```
 
-## Notes
-
-- No 2024 values for BDI, Brent, or Policy Rate are used as known inputs —
-  see `data/README.md` for the handling strategy.
-- Written reports (Feature Engineering, Model Comparison, HCP Linkage
-  Memo) are submitted per the hackathon portal's instructions; copies are
-  kept in `reports/` for reference alongside the code that produced them.
+All reports remain drafts until Team Solace reviews and approves them.

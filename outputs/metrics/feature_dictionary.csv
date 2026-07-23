@@ -1,0 +1,12 @@
+feature_name,source_variable,description,transformation,lag_months,known_for_12_month_horizon,units,role
+target_lag_1,bwa_food_inflation,Botswana food inflation one month earlier,lag,1,True,percentage points,autoregressive
+target_lag_3,bwa_food_inflation,Botswana food inflation three months earlier,lag,3,True,percentage points,autoregressive
+target_lag_6,bwa_food_inflation,Botswana food inflation six months earlier,lag,6,True,percentage points,autoregressive
+target_lag_12,bwa_food_inflation,Botswana food inflation one year earlier,lag,12,True,percentage points,seasonal autoregressive
+target_rolling_mean_3_prior,bwa_food_inflation,Mean of the three target values before the prediction month,shift 1 then trailing mean,1-3,True,percentage points,regime level
+target_rolling_mean_12_prior,bwa_food_inflation,Mean of the twelve target values before the prediction month,shift 1 then trailing mean,1-12,True,percentage points,annual regime level
+target_rolling_std_12_prior,bwa_food_inflation,Sample standard deviation of the twelve prior target values,shift 1 then trailing standard deviation,1-12,True,percentage points,annual volatility
+bdi_mean_log_lag12,bdi_mean,Log-transformed monthly mean BDI from twelve months earlier,log1p then lag,12,True,log index points,shipping-cost level
+brent_usd_per_barrel_lag12,brent_usd_per_barrel,Monthly Brent price from twelve months earlier,lag,12,True,USD per barrel,fuel-cost channel
+zaf_food_inflation_lag12,zaf_food_inflation,South African food inflation from twelve months earlier,lag,12,True,percentage points,regional price channel
+nam_food_inflation_lag12,nam_food_inflation,Namibian food inflation from twelve months earlier,lag,12,True,percentage points,regional price channel

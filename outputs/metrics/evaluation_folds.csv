@@ -1,0 +1,6 @@
+fold,train_start,train_end,forecast_origin,validation_start,validation_end,forecast_horizon,strategy
+1,2002-01,2018-12,2018-12,2019-01,2019-12,12,expanding-window recursive
+2,2002-01,2019-12,2019-12,2020-01,2020-12,12,expanding-window recursive
+3,2002-01,2020-12,2020-12,2021-01,2021-12,12,expanding-window recursive
+4,2002-01,2021-12,2021-12,2022-01,2022-12,12,expanding-window recursive
+5,2002-01,2022-12,2022-12,2023-01,2023-12,12,expanding-window recursive

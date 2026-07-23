@@ -1,0 +1,25 @@
+variable_a,variable_b,relationship,statistic,value,severity,recommendation
+bdi_range,bdi_max - bdi_min,deterministic identity,maximum absolute error,0.0,high redundancy,do not retain range together with both extrema
+bdi_month_return,bdi_last / bdi_first - 1,deterministic identity,maximum absolute error,9.80118763926896e-17,high redundancy,"prefer the economically interpretable return or the endpoints, not all three"
+bdi_mean,bdi_median,pairwise full-sample association,pearson_r,0.9992085128230026,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_mean,bdi_first,pairwise full-sample association,pearson_r,0.985803045264979,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_mean,bdi_last,pairwise full-sample association,pearson_r,0.9868612258050221,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_mean,bdi_min,pairwise full-sample association,pearson_r,0.9941698635454934,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_mean,bdi_max,pairwise full-sample association,pearson_r,0.9950105721274957,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_median,bdi_first,pairwise full-sample association,pearson_r,0.9818230041814512,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_median,bdi_last,pairwise full-sample association,pearson_r,0.9865175885636929,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_median,bdi_min,pairwise full-sample association,pearson_r,0.9935047351958329,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_median,bdi_max,pairwise full-sample association,pearson_r,0.9924483272517997,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_first,bdi_last,pairwise full-sample association,pearson_r,0.9531767633452912,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_first,bdi_min,pairwise full-sample association,pearson_r,0.9773804473627437,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_first,bdi_max,pairwise full-sample association,pearson_r,0.9866064136535363,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_last,bdi_min,pairwise full-sample association,pearson_r,0.9865024863228026,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_last,bdi_max,pairwise full-sample association,pearson_r,0.9799478303230169,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_min,bdi_max,pairwise full-sample association,pearson_r,0.980697757833497,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_range,bdi_close_std,pairwise full-sample association,pearson_r,0.9823044237795804,high redundancy,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bdi_positive_return_days,bdi_negative_return_days,pairwise full-sample association,pearson_r,-0.9349349849707389,review,retain at most one measure from the same economic signal unless backtesting proves incremental value
+bwa_food_inflation,bwa_food_cpi,inflation is 12-month percentage change of food CPI,maximum absolute rounding error (percentage points),2.7755360214598568e-06,target leakage,exclude same-month Botswana food CPI
+ken_food_inflation,ken_food_cpi,inflation is 12-month percentage change of food CPI,maximum absolute rounding error (percentage points),4.381314392176705e-06,deterministic redundancy,avoid retaining both uncritically
+nam_food_inflation,nam_food_cpi,inflation is 12-month percentage change of food CPI,maximum absolute rounding error (percentage points),2.482347104537652e-06,deterministic redundancy,avoid retaining both uncritically
+zaf_food_inflation,zaf_food_cpi,inflation is 12-month percentage change of food CPI,maximum absolute rounding error (percentage points),2.439966017675488e-06,deterministic redundancy,avoid retaining both uncritically
+zwe_food_inflation,zwe_food_cpi,inflation is 12-month percentage change of food CPI,maximum absolute rounding error (percentage points),2.4554343553973013e-06,deterministic redundancy,avoid retaining both uncritically
