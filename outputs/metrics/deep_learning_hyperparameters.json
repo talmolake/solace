@@ -1,0 +1,464 @@
+{
+  "model_name": "lstm",
+  "architecture": {
+    "recurrent_layer": "one LSTM layer",
+    "input_size": 11,
+    "hidden_size": 16,
+    "num_layers": 1,
+    "post_recurrent_dropout": 0.2,
+    "output_layer": "linear hidden_size to one scaled target",
+    "trainable_parameters": 1873
+  },
+  "configuration": {
+    "sequence_length": 12,
+    "hidden_size": 16,
+    "num_layers": 1,
+    "dropout": 0.2,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "batch_size": 16,
+    "maximum_epochs": 300,
+    "early_stopping_patience": 20,
+    "early_stopping_min_delta": 0.0001,
+    "inner_validation_months": 12,
+    "seed": 2026
+  },
+  "sequence_length_justification": "12 monthly feature rows retain an annual recurrent context while each row already contains forecast-safe lag and rolling summaries.",
+  "features": [
+    "target_lag_1",
+    "target_lag_3",
+    "target_lag_6",
+    "target_lag_12",
+    "target_rolling_mean_3_prior",
+    "target_rolling_mean_12_prior",
+    "target_rolling_std_12_prior",
+    "bdi_mean_log_lag12",
+    "brent_usd_per_barrel_lag12",
+    "zaf_food_inflation_lag12",
+    "nam_food_inflation_lag12"
+  ],
+  "feature_subset": "all 11 shared forecast-safe features",
+  "inner_validation": "last 12 months of each outer training window; recursively forecast and used only for early stopping",
+  "scaling": "feature and target z-scores fitted on inner-training rows only",
+  "best_weight_restoration": "in-memory best state_dict selected by recursive inner-validation RMSE and restored before outer testing",
+  "outer_test_usage": "untouched until the restored model generates the 12 recursive predictions",
+  "fold_training": [
+    {
+      "fold": 1,
+      "seed": 2026,
+      "inner_train_start": "2002-01",
+      "inner_train_end": "2017-12",
+      "inner_train_rows": 192,
+      "training_sequences": 181,
+      "inner_validation_start": "2018-01",
+      "inner_validation_end": "2018-12",
+      "inner_validation_rows": 12,
+      "outer_test_start": "2019-01",
+      "outer_test_end": "2019-12",
+      "scaler_fit_start": "2002-01",
+      "scaler_fit_end": "2017-12",
+      "feature_scaler": {
+        "target_lag_1": {
+          "mean": 7.600364786458333,
+          "standard_deviation": 5.3467542957110545
+        },
+        "target_lag_3": {
+          "mean": 7.610952583333334,
+          "standard_deviation": 5.336915652301289
+        },
+        "target_lag_6": {
+          "mean": 7.587760520833332,
+          "standard_deviation": 5.356679867872702
+        },
+        "target_lag_12": {
+          "mean": 7.536819447916666,
+          "standard_deviation": 5.397631047671485
+        },
+        "target_rolling_mean_3_prior": {
+          "mean": 7.607152965277778,
+          "standard_deviation": 5.295401483625534
+        },
+        "target_rolling_mean_12_prior": {
+          "mean": 7.577665018229166,
+          "standard_deviation": 4.9531298663145025
+        },
+        "target_rolling_std_12_prior": {
+          "mean": 1.702198169194136,
+          "standard_deviation": 1.319110533992025
+        },
+        "bdi_mean_log_lag12": {
+          "mean": 7.53719729695965,
+          "standard_deviation": 0.7817869196597601
+        },
+        "brent_usd_per_barrel_lag12": {
+          "mean": 67.05520833333334,
+          "standard_deviation": 31.872131716672648
+        },
+        "zaf_food_inflation_lag12": {
+          "mean": 7.568342369791666,
+          "standard_deviation": 5.048544448992594
+        },
+        "nam_food_inflation_lag12": {
+          "mean": 8.139416567708333,
+          "standard_deviation": 4.795832272435505
+        }
+      },
+      "target_scaler": {
+        "bwa_food_inflation": {
+          "mean": 7.582033442708334,
+          "standard_deviation": 5.362988557627709
+        }
+      },
+      "epochs_trained": 161,
+      "best_epoch": 141,
+      "best_inner_validation_rmse": 2.2687353058637516,
+      "restored_inner_validation_rmse": 2.2687353058637516,
+      "best_state_sha256": "d8c8f654afca584ce47baf5f2f28cf967fd343ed80d2eb4b5dd38e1048f5f9db",
+      "best_state_restored": true,
+      "runtime_seconds": 77.48074689999339
+    },
+    {
+      "fold": 2,
+      "seed": 2026,
+      "inner_train_start": "2002-01",
+      "inner_train_end": "2018-12",
+      "inner_train_rows": 204,
+      "training_sequences": 193,
+      "inner_validation_start": "2019-01",
+      "inner_validation_end": "2019-12",
+      "inner_validation_rows": 12,
+      "outer_test_start": "2020-01",
+      "outer_test_end": "2020-12",
+      "scaler_fit_start": "2002-01",
+      "scaler_fit_end": "2018-12",
+      "feature_scaler": {
+        "target_lag_1": {
+          "mean": 7.129450102941177,
+          "standard_deviation": 5.52130723514486
+        },
+        "target_lag_3": {
+          "mean": 7.168984171568629,
+          "standard_deviation": 5.477798160783558
+        },
+        "target_lag_6": {
+          "mean": 7.218022176470588,
+          "standard_deviation": 5.417603115328986
+        },
+        "target_lag_12": {
+          "mean": 7.296582029411764,
+          "standard_deviation": 5.330637289481282
+        },
+        "target_rolling_mean_3_prior": {
+          "mean": 7.149771818627451,
+          "standard_deviation": 5.457769545012745
+        },
+        "target_rolling_mean_12_prior": {
+          "mean": 7.218537877859477,
+          "standard_deviation": 5.024894468723438
+        },
+        "target_rolling_std_12_prior": {
+          "mean": 1.6844326762157287,
+          "standard_deviation": 1.2840229513494015
+        },
+        "bdi_mean_log_lag12": {
+          "mean": 7.506974813217945,
+          "standard_deviation": 0.7701171955898318
+        },
+        "brent_usd_per_barrel_lag12": {
+          "mean": 66.30181372549019,
+          "standard_deviation": 31.092001653294037
+        },
+        "zaf_food_inflation_lag12": {
+          "mean": 7.529183132352942,
+          "standard_deviation": 4.935744069854485
+        },
+        "nam_food_inflation_lag12": {
+          "mean": 7.9951265980392145,
+          "standard_deviation": 4.752749289843057
+        }
+      },
+      "target_scaler": {
+        "bwa_food_inflation": {
+          "mean": 7.105898078431373,
+          "standard_deviation": 5.542217382487482
+        }
+      },
+      "epochs_trained": 47,
+      "best_epoch": 27,
+      "best_inner_validation_rmse": 0.7286129693086141,
+      "restored_inner_validation_rmse": 0.7286129693086141,
+      "best_state_sha256": "4c2bfc7e39d2a28b0f03dc79bf4fd9b7c193fb42cc5111d15a9df80d59c6e8b3",
+      "best_state_restored": true,
+      "runtime_seconds": 20.818754199994146
+    },
+    {
+      "fold": 3,
+      "seed": 2026,
+      "inner_train_start": "2002-01",
+      "inner_train_end": "2019-12",
+      "inner_train_rows": 216,
+      "training_sequences": 205,
+      "inner_validation_start": "2020-01",
+      "inner_validation_end": "2020-12",
+      "inner_validation_rows": 12,
+      "outer_test_start": "2021-01",
+      "outer_test_end": "2021-12",
+      "scaler_fit_start": "2002-01",
+      "scaler_fit_end": "2019-12",
+      "feature_scaler": {
+        "target_lag_1": {
+          "mean": 6.79643850462963,
+          "standard_deviation": 5.544148655283755
+        },
+        "target_lag_3": {
+          "mean": 6.801157083333333,
+          "standard_deviation": 5.54098437974147
+        },
+        "target_lag_6": {
+          "mean": 6.80355512962963,
+          "standard_deviation": 5.538800664386975
+        },
+        "target_lag_12": {
+          "mean": 6.862757041666667,
+          "standard_deviation": 5.482204229814559
+        },
+        "target_rolling_mean_3_prior": {
+          "mean": 6.79954149537037,
+          "standard_deviation": 5.502642358945096
+        },
+        "target_rolling_mean_12_prior": {
+          "mean": 6.814590613811727,
+          "standard_deviation": 5.161373712421631
+        },
+        "target_rolling_std_12_prior": {
+          "mean": 1.635180585383807,
+          "standard_deviation": 1.2655755200747867
+        },
+        "bdi_mean_log_lag12": {
+          "mean": 7.489762795399785,
+          "standard_deviation": 0.7524893407448483
+        },
+        "brent_usd_per_barrel_lag12": {
+          "mean": 66.5662037037037,
+          "standard_deviation": 30.274686734703476
+        },
+        "zaf_food_inflation_lag12": {
+          "mean": 7.285891712962963,
+          "standard_deviation": 4.901068232225772
+        },
+        "nam_food_inflation_lag12": {
+          "mean": 7.728499898148148,
+          "standard_deviation": 4.753265094501341
+        }
+      },
+      "target_scaler": {
+        "bwa_food_inflation": {
+          "mean": 6.788990694444444,
+          "standard_deviation": 5.5481616464732495
+        }
+      },
+      "epochs_trained": 46,
+      "best_epoch": 26,
+      "best_inner_validation_rmse": 0.3292847852094714,
+      "restored_inner_validation_rmse": 0.3292847852094714,
+      "best_state_sha256": "11c7506a6999d6f7a83e9362bdf3305b3806e525b116c0f0f469b57c0ab4b65f",
+      "best_state_restored": true,
+      "runtime_seconds": 21.786531300007482
+    },
+    {
+      "fold": 4,
+      "seed": 2026,
+      "inner_train_start": "2002-01",
+      "inner_train_end": "2020-12",
+      "inner_train_rows": 228,
+      "training_sequences": 217,
+      "inner_validation_start": "2021-01",
+      "inner_validation_end": "2021-12",
+      "inner_validation_rows": 12,
+      "outer_test_start": "2022-01",
+      "outer_test_end": "2022-12",
+      "scaler_fit_start": "2002-01",
+      "scaler_fit_end": "2020-12",
+      "feature_scaler": {
+        "target_lag_1": {
+          "mean": 6.63247002631579,
+          "standard_deviation": 5.442054479868905
+        },
+        "target_lag_3": {
+          "mean": 6.62183502631579,
+          "standard_deviation": 5.4479974993708185
+        },
+        "target_lag_6": {
+          "mean": 6.595929697368422,
+          "standard_deviation": 5.464381683063655
+        },
+        "target_lag_12": {
+          "mean": 6.575325890350879,
+          "standard_deviation": 5.4791863458536225
+        },
+        "target_rolling_mean_3_prior": {
+          "mean": 6.627900947368421,
+          "standard_deviation": 5.406320919409185
+        },
+        "target_rolling_mean_12_prior": {
+          "mean": 6.59739607748538,
+          "standard_deviation": 5.110137014770466
+        },
+        "target_rolling_std_12_prior": {
+          "mean": 1.5903201662930453,
+          "standard_deviation": 1.2477234401236792
+        },
+        "bdi_mean_log_lag12": {
+          "mean": 7.470355455026398,
+          "standard_deviation": 0.743034757930472
+        },
+        "brent_usd_per_barrel_lag12": {
+          "mean": 66.44999999999999,
+          "standard_deviation": 29.485175341386064
+        },
+        "zaf_food_inflation_lag12": {
+          "mean": 7.089161925438597,
+          "standard_deviation": 4.843870824941596
+        },
+        "nam_food_inflation_lag12": {
+          "mean": 7.548171364035088,
+          "standard_deviation": 4.697534533484156
+        }
+      },
+      "target_scaler": {
+        "bwa_food_inflation": {
+          "mean": 6.628011719298246,
+          "standard_deviation": 5.444126547313638
+        }
+      },
+      "epochs_trained": 21,
+      "best_epoch": 1,
+      "best_inner_validation_rmse": 3.230166690572301,
+      "restored_inner_validation_rmse": 3.230166690572301,
+      "best_state_sha256": "4abc693ef44730183768005b77abb387f3b59ac56ec0e24342fa7e5d66b07427",
+      "best_state_restored": true,
+      "runtime_seconds": 9.519513100007316
+    },
+    {
+      "fold": 5,
+      "seed": 2026,
+      "inner_train_start": "2002-01",
+      "inner_train_end": "2021-12",
+      "inner_train_rows": 240,
+      "training_sequences": 229,
+      "inner_validation_start": "2022-01",
+      "inner_validation_end": "2022-12",
+      "inner_validation_rows": 12,
+      "outer_test_start": "2023-01",
+      "outer_test_end": "2023-12",
+      "scaler_fit_start": "2002-01",
+      "scaler_fit_end": "2021-12",
+      "feature_scaler": {
+        "target_lag_1": {
+          "mean": 6.642419016666667,
+          "standard_deviation": 5.340427992256248
+        },
+        "target_lag_3": {
+          "mean": 6.6116628833333335,
+          "standard_deviation": 5.350392851371661
+        },
+        "target_lag_6": {
+          "mean": 6.558818212499999,
+          "standard_deviation": 5.373062905870219
+        },
+        "target_lag_12": {
+          "mean": 6.433079104166667,
+          "standard_deviation": 5.377213462102387
+        },
+        "target_rolling_mean_3_prior": {
+          "mean": 6.627801619444445,
+          "standard_deviation": 5.294317691480479
+        },
+        "target_rolling_mean_12_prior": {
+          "mean": 6.5330143878472215,
+          "standard_deviation": 4.995449535550225
+        },
+        "target_rolling_std_12_prior": {
+          "mean": 1.6219280161229774,
+          "standard_deviation": 1.251266004540127
+        },
+        "bdi_mean_log_lag12": {
+          "mean": 7.440211571612675,
+          "standard_deviation": 0.7431083928413496
+        },
+        "brent_usd_per_barrel_lag12": {
+          "mean": 65.21545833333333,
+          "standard_deviation": 29.348474048178335
+        },
+        "zaf_food_inflation_lag12": {
+          "mean": 6.953958808333335,
+          "standard_deviation": 4.760454968561194
+        },
+        "nam_food_inflation_lag12": {
+          "mean": 7.432195854166666,
+          "standard_deviation": 4.624337613223719
+        }
+      },
+      "target_scaler": {
+        "bwa_food_inflation": {
+          "mean": 6.653394445833333,
+          "standard_deviation": 5.338943697583955
+        }
+      },
+      "epochs_trained": 54,
+      "best_epoch": 34,
+      "best_inner_validation_rmse": 3.4993330113152603,
+      "restored_inner_validation_rmse": 3.4993330113152603,
+      "best_state_sha256": "e2cee5b9ace7f0c0b7cf35958ec332f4eae88a5f1b4d1329d45d80fc12d11241",
+      "best_state_restored": true,
+      "runtime_seconds": 24.081174599996302
+    }
+  ],
+  "seed_stability": [
+    {
+      "seed": 2026,
+      "rmse": 4.221096272458079,
+      "mae": 3.1410327387586787,
+      "mase": 0.7735425264815792,
+      "runtime_seconds": 153.68672009999864
+    },
+    {
+      "seed": 2027,
+      "rmse": 3.6627582293521774,
+      "mae": 2.8811405887731687,
+      "mase": 0.7084979367620153,
+      "runtime_seconds": 139.97608919999038
+    },
+    {
+      "seed": 2028,
+      "rmse": 4.257935886362111,
+      "mae": 3.2921487409260806,
+      "mase": 0.8067990632774024,
+      "runtime_seconds": 112.12035700002161
+    }
+  ],
+  "fixed_seed_replay": {
+    "fold": 1,
+    "seed": 2026,
+    "runtime_seconds": 77.02359949999664,
+    "maximum_absolute_forecast_difference": 0.0,
+    "reproduced_within_tolerance": true
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "pytorch_version": "2.3.1+cpu",
+    "device_used": "cpu",
+    "cuda_available": false,
+    "torch_threads": 1
+  },
+  "leakage_controls": {
+    "shared_feature_interface": true,
+    "shared_outer_folds": true,
+    "actual_outer_targets_inserted_recursively": false,
+    "actual_2024_predictor_access": false,
+    "maximum_source_month": "2023-12",
+    "maximum_backtest_prediction_month": "2023-12",
+    "scaler_scope": "inner training only"
+  }
+}

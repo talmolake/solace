@@ -28,10 +28,10 @@ def test_reproducibility_manifest_matches_repository():
     assert len(passed) >= 30
 
 
-def test_readme_does_not_claim_blocked_commands_are_runnable():
+def test_readme_exposes_completed_dl_and_keeps_final_forecast_blocked():
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "does not rebuild the five raw sources" in readme
-    assert "Deep-learning command: blocked" in readme
+    assert "python models/deep_learning_model.py" in readme
     assert "Winning-forecast command: blocked" in readme
     assert "python scripts/verify_reproducibility.py" in readme
 
@@ -42,7 +42,7 @@ def test_every_retained_analytical_figure_has_manifest_lineage():
         path.relative_to(REPO_ROOT).as_posix()
         for path in (REPO_ROOT / "outputs/figures").rglob("*.png")
     ]
-    assert len(retained) == 11
+    assert len(retained) == 15
     for relative_path in retained:
         assert relative_path in manifest
 

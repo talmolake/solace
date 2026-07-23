@@ -28,6 +28,11 @@ def canonical_text_sha256(path: Path) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
+def raw_sha256(path: Path) -> str:
+    """Hash binary evidence without checkout-dependent normalisation."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def verify() -> list[str]:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     checks: list[tuple[bool, str]] = []
@@ -42,6 +47,30 @@ def verify() -> list[str]:
             (
                 canonical_text_sha256(data_path) == data_spec["sha256"],
                 "authoritative data canonical SHA-256",
+            ),
+        ]
+    )
+
+    experiment_spec = manifest["initial_deep_learning_experiment"]
+    experiment_path = REPO_ROOT / experiment_spec["path"]
+    experiment = nbformat.read(experiment_path, as_version=4)
+    experiment_code_cells = [cell for cell in experiment.cells if cell.cell_type == "code"]
+    experiment_executed_cells = [
+        cell for cell in experiment_code_cells if cell.execution_count is not None
+    ]
+    checks.extend(
+        [
+            (
+                raw_sha256(experiment_path) == experiment_spec["sha256"],
+                "initial LSTM notebook raw SHA-256",
+            ),
+            (
+                len(experiment.cells) == experiment_spec["cells"],
+                "initial LSTM notebook cell count",
+            ),
+            (
+                len(experiment_executed_cells) == experiment_spec["executed_code_cells"],
+                "initial LSTM executed code-cell count",
             ),
         ]
     )
@@ -98,6 +127,60 @@ def verify() -> list[str]:
             checks.append(
                 (list(pd.read_csv(output_path).shape) == expected_shape, f"output shape: {relative_path}")
             )
+
+    for relative_path, required_keys in manifest["expected_json_outputs"].items():
+        output_path = REPO_ROOT / relative_path
+        checks.append((output_path.exists(), f"JSON output exists: {relative_path}"))
+        if output_path.exists():
+            payload = json.loads(output_path.read_text(encoding="utf-8"))
+            checks.append(
+                (
+                    all(key in payload for key in required_keys),
+                    f"JSON output keys: {relative_path}",
+                )
+            )
+
+    runtime_spec = manifest["deep_learning_runtime"]
+    hyperparameter_path = REPO_ROOT / "outputs/metrics/deep_learning_hyperparameters.json"
+    summary_path = REPO_ROOT / "outputs/metrics/deep_learning_summary_metrics.json"
+    if hyperparameter_path.exists() and summary_path.exists():
+        hyperparameters = json.loads(hyperparameter_path.read_text(encoding="utf-8"))
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        environment = hyperparameters["environment"]
+        configuration = hyperparameters["configuration"]
+        checks.extend(
+            [
+                (
+                    environment["python_version"] == runtime_spec["python_version"],
+                    "deep-learning Python version",
+                ),
+                (
+                    environment["pytorch_version"] == runtime_spec["pytorch_version"],
+                    "deep-learning PyTorch version",
+                ),
+                (
+                    environment["device_used"] == runtime_spec["device"]
+                    and environment["cuda_available"] == runtime_spec["cuda_available"]
+                    and environment["torch_threads"] == runtime_spec["torch_threads"],
+                    "deep-learning CPU execution contract",
+                ),
+                (
+                    configuration["seed"] == runtime_spec["primary_seed"]
+                    and configuration["sequence_length"] == runtime_spec["sequence_length"],
+                    "deep-learning seed and sequence contract",
+                ),
+                (
+                    hyperparameters["architecture"]["trainable_parameters"]
+                    == runtime_spec["trainable_parameters"],
+                    "deep-learning parameter count",
+                ),
+                (
+                    [row["seed"] for row in summary["seed_stability"]]
+                    == runtime_spec["stability_seeds"],
+                    "deep-learning stability seeds",
+                ),
+            ]
+        )
 
     failures = [label for passed, label in checks if not passed]
     if failures:

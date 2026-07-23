@@ -1,8 +1,9 @@
 # Deep-learning result contract
 
-This is the required handoff for the teammate-owned deep-learning implementation.
-Do not change the approved folds, target, scaling rules or output schema without
-reporting the incompatibility first.
+This contract was defined before Phase 8 and is now fulfilled by the authoritative
+implementation in `models/deep_learning_model.py`. The supplied notebook is retained
+separately as experimental evidence. Do not change the approved folds, target,
+scaling rules or output schema without reporting the incompatibility first.
 
 ## Authoritative inputs
 

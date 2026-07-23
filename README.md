@@ -1,6 +1,6 @@
 # Team Solace - Botswana food-price inflation prototype
 
-This repository contains a reproducible forecasting prototype for Botswana's monthly year-over-year food-CPI inflation. It preserves the full analytical journey from the separately audited merged dataset through EDA, feature design, chronological validation, classical-model development and review-ready reporting.
+This repository contains a reproducible forecasting prototype for Botswana's monthly year-over-year food-CPI inflation. It preserves the full analytical journey from the separately audited merged dataset through EDA, feature design, chronological validation, classical and deep-learning model development, and review-ready reporting.
 
 The repository starts from, and does not rebuild the five raw sources, in [`data/monthly_master_descriptive.csv`](data/monthly_master_descriptive.csv). The forecasting dataset is frozen unless a verified defect is found.
 
@@ -14,11 +14,11 @@ The repository starts from, and does not rebuild the five raw sources, in [`data
 | Shared evaluation | Complete: five 12-month expanding-window folds |
 | Seasonal-naive and SARIMA evaluation | Complete |
 | Feature-engineering report | Four-page review draft complete |
-| Deep-learning model | Blocked pending formal teammate handoff |
-| Final model comparison and 2024 forecast | Blocked pending valid DL outputs |
+| Deep-learning model | Complete: compact leakage-safe LSTM with 60 common-fold predictions |
+| Final model comparison and 2024 forecast | Approval-gated; no winner selected |
 | Human-capital linkage | Blocked pending approved HCP indicators |
 
-The selected classical candidate is SARIMA with out-of-sample RMSE 4.368, MAE 3.113 and MASE 0.768. This is not a final classical-versus-LSTM winner decision.
+The selected classical candidate is SARIMA with out-of-sample RMSE 4.368, MAE 3.113 and MASE 0.768. The primary-seed LSTM records RMSE 4.221, MAE 3.141 and MASE 0.774 on the same 60 months. These results make the LSTM eligible for final comparison; they are not a winner decision.
 
 ## Environment setup
 
@@ -28,13 +28,13 @@ Python 3.11 or 3.12 is supported. From the repository root:
 python -m venv .venv
 ```
 
-Activate the environment on Windows with `.venv\Scripts\activate`, or on POSIX with `source .venv/bin/activate`, then install the completed pipeline:
+Activate the environment on Windows with `.venv\Scripts\activate`, or on POSIX with `source .venv/bin/activate`. Install the complete classical and deep-learning pipeline with one command:
 
 ```text
-python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip install --only-binary=:all: -r requirements-dl.txt
 ```
 
-`requirements-dl.txt` is isolated from the core environment because the teammate-owned implementation has not been handed over. Its Torch pin is retained for the current skeleton and must be confirmed during Phase 8.
+`requirements-dl.txt` references `requirements.txt`, adds PyTorch's official CPU wheel index and pins `torch==2.3.1+cpu`. A separate base installation is therefore unnecessary. Use `requirements.txt` alone only for EDA, features, classical modelling and reports without the LSTM.
 
 ## Reproduce completed results
 
@@ -72,19 +72,27 @@ Run these commands from the repository root and in this order. They are non-inte
 
    Expected selected-model output: 60 backtest predictions across five annual folds.
 
-5. Regenerate the feature-engineering report PDF:
+5. Run the compact LSTM backtest, three-seed stability check and deterministic replay:
+
+   ```text
+   python models/deep_learning_model.py
+   ```
+
+   A successful run reports `model_name` as `lstm`, five folds, 60 validation observations and exact replay within tolerance, then writes the four required deep-learning result files and four diagnostic figures. On the tested CPU, the primary five folds take about 154 seconds and all three seeds plus replay take about 483 seconds. The command does not select a winner or forecast 2024.
+
+6. Regenerate the feature-engineering report PDF:
 
    ```text
    python reports/generate_reports.py --report feature-engineering
    ```
 
-6. Verify hashes, feature names, folds and completed output shapes:
+7. Verify hashes, feature names, folds and completed output shapes:
 
    ```text
    python scripts/verify_reproducibility.py
    ```
 
-7. Run the repository tests:
+8. Run the repository tests:
 
    ```text
    python -m pytest -q -p no:cacheprovider
@@ -94,8 +102,7 @@ Run these commands from the repository root and in this order. They are non-inte
 
 ## Commands intentionally unavailable
 
-- **Deep-learning command: blocked.** [`models/deep_learning_model.py`](models/deep_learning_model.py) is the original teammate-owned skeleton, not a contract-compliant implementation.
-- **Final-comparison command: blocked.** Valid DL fold metrics and predictions do not exist.
+- **Final-comparison command: approval-gated.** Valid classical and DL evidence now exists, but Phase 8 deliberately makes no winner decision.
 - **Winning-forecast command: blocked.** [`models/generate_best_forecast.py`](models/generate_best_forecast.py) remains a scaffold until the shared metrics select a winner.
 
 Do not execute these scaffolds as if they were completed analytical steps.
@@ -107,7 +114,7 @@ analysis/              executed EDA notebook, automated runner and feature modul
 data/                  frozen authoritative monthly forecasting dataset
 docs/                  project journey, architecture and reproducibility records
 models/                evaluation framework, classical model and owned scaffolds
-outputs/figures/        retained EDA and classical diagnostic figures
+outputs/figures/        retained EDA, classical and deep-learning diagnostic figures
 outputs/metrics/        validation, feature and model evidence
 outputs/predictions/    backtest predictions and blocked final-forecast scaffold
 reports/                report source, PDF generator and review-ready drafts
@@ -122,6 +129,8 @@ tests/                  contracts for features, folds, models, reports and docs
 - Validation folds: `outputs/metrics/evaluation_folds.csv`
 - Classical metrics: `outputs/metrics/classical_summary_metrics.json`
 - Classical predictions: `outputs/predictions/classical_backtest_predictions.csv`
+- Deep-learning metrics: `outputs/metrics/deep_learning_summary_metrics.json`
+- Deep-learning predictions: `outputs/predictions/deep_learning_backtest_predictions.csv`
 - Feature report: `reports/final/feature_engineering_report.pdf`
 - Figure lineage: [`docs/figure_manifest.md`](docs/figure_manifest.md)
 - Machine-checkable manifest: [`docs/reproducibility_manifest.json`](docs/reproducibility_manifest.json)

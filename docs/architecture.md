@@ -13,11 +13,11 @@ flowchart LR
     D --> E["Five expanding-window folds<br/>12 months each"]
     E --> F["Seasonal naive"]
     E --> G["SARIMA / safe SARIMAX"]
-    E --> H["Teammate LSTM<br/>handoff pending"]
+    E --> H["Compact LSTM<br/>Phase 8 validated"]
     F --> I["Common RMSE / MAE / MASE"]
     G --> I
-    H -. "blocked" .-> I
-    I --> J["Evidence-based winner"]
+    H --> I
+    I -. "Phase 9 approval required" .-> J["Evidence-based winner"]
     J --> K["12-month 2024 forecast"]
     K --> L["Separate HCP analysis<br/>approved indicators required"]
 ```
@@ -57,7 +57,7 @@ The authoritative Mermaid source is [`diagrams/system_layers.mmd`](diagrams/syst
 | Transformation | `analysis/feature_engineering.py` | Forecast-safe reusable feature construction |
 | Evaluation | `models/evaluate_models.py` | Folds, prediction contract and metric formulas |
 | Classical model | `models/classical_model.py` | Benchmark, compact SARIMA selection and diagnostics |
-| Deep learning | `models/deep_learning_model.py` | Teammate-owned; currently a blocked skeleton |
+| Deep learning | `models/deep_learning_model.py` | Compact LSTM, training-only scaling, inner early stopping, fixed-seed checks and recursive backtests |
 | Evidence | `outputs/metrics/`, `outputs/predictions/`, `outputs/figures/` | Machine-readable results and diagnostics |
 | Reporting | `reports/`, `reports/generate_reports.py` | Review drafts generated from repository evidence |
 | Verification | `scripts/verify_reproducibility.py`, `tests/` | Hash, shape, leakage, model and documentation checks |
@@ -66,4 +66,4 @@ The authoritative Mermaid source is [`diagrams/system_layers.mmd`](diagrams/syst
 
 The data layer is immutable by default. A verified source defect requires an explicit hash update, a rerun of downstream evidence and team review. Future HCP inputs belong to a separate dataset and analysis path.
 
-The LSTM boundary is also explicit: the shared feature and evaluation contracts are owned by the repository, while the implementation remains teammate-owned until formal handoff. Audit findings are reported before any modification to that file.
+The supplied LSTM notebook remains immutable experimental evidence. The authoritative module now owns the contract-compliant implementation and uses the same shared features, folds and metrics as the classical family. Final model selection remains a separate approval-gated phase.
