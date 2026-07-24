@@ -40,35 +40,50 @@ def test_feature_engineering_report_names_required_evidence():
         assert filename in markdown
 
 
-def test_model_comparison_pre_handoff_draft_is_evidence_based():
+def test_model_comparison_report_is_complete_five_page_draft():
     markdown = (REPO_ROOT / "reports/model_comparison_report.md").read_text(
         encoding="utf-8"
     )
+    pdf_path = REPO_ROOT / "reports/final/model_comparison_report.pdf"
+    reader = PdfReader(pdf_path)
+    pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    assert len(reader.pages) == 5
+    assert pdf_path.stat().st_size > 250_000
+    assert markdown.count("<!-- PAGEBREAK -->") == 4
     assert "TODO" not in markdown
-    for expected_value in ["RMSE 6.021", "RMSE 4.368", "MAE 3.113", "MASE 0.768"]:
+    assert "TODO" not in pdf_text
+    assert "DRAFT" in pdf_text
+    for expected_value in ["4.368", "4.221", "3.35%", "30", "0.529", "0.387"]:
         assert expected_value in markdown
     for evidence_file in [
-        "evaluation_folds.csv",
-        "seasonal_naive_fold_metrics.csv",
-        "classical_fold_metrics.csv",
-        "classical_summary_metrics.json",
-        "classical_hyperparameters.json",
-        "classical_backtest_predictions.csv",
+        "model_comparison.csv",
+        "model_fold_comparison.csv",
+        "paired_error_analysis.csv",
+        "model_selection_decision.json",
     ]:
         assert evidence_file in markdown
 
 
-def test_model_comparison_keeps_dl_and_final_decision_pending():
+def test_model_comparison_records_qualified_selection_and_forecast_gate():
     markdown = (REPO_ROOT / "reports/model_comparison_report.md").read_text(
         encoding="utf-8"
     )
-    for pending_section in [
-        "Final DL architecture",
-        "DL hyperparameters",
-        "DL training results",
-        "DL residual diagnostics",
-        "Final winner",
-        "Final conclusion",
-    ]:
-        assert f"**{pending_section}:** Pending" in markdown
-    assert "it is not the final project winner" in markdown
+    assert "compact LSTM is selected" in markdown
+    assert "not a claim that LSTM is statistically superior" in markdown
+    assert "does not authorize or contain the January-December 2024 forecast" in markdown
+    assert "2022-2023" in markdown
+    assert "seed sensitivity" in markdown.lower()
+    assert "residual autocorrelation" in markdown.lower()
+
+
+def test_hcp_report_is_complete_two_page_memo():
+    markdown = (REPO_ROOT / "reports/hcp_linkage_memo.md").read_text(encoding="utf-8")
+    pdf_path = REPO_ROOT / "reports/final/hcp_linkage_memo.pdf"
+    reader = PdfReader(pdf_path)
+    pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    assert len(reader.pages) == 2
+    assert markdown.count("<!-- PAGEBREAK -->") == 1
+    assert "TODO" not in markdown
+    assert "TODO" not in pdf_text
+    assert "TEAM SOLACE" in pdf_text
+    assert "exploratory Botswana-specific estimate" in pdf_text

@@ -1,0 +1,8 @@
+period,year,quarter,youth_unemployment_rate_15_35,lfpr_15_plus,youth_unemployment_source,lfpr_source,analysis_role,notes
+2019-Q3,2019,Q3,26.7,59.8,"QMTS Q3 2023, Table YE2b","QMTS Q3 2023, Table 1.2b",Primary regression,Official Statistics Botswana survey observation
+2019-Q4,2019,Q4,28.8,59.0,"QMTS Q3 2023, Table YE2b","QMTS Q4 2022, Table 1.2b",Primary regression,Official Statistics Botswana survey observation
+2020-Q1,2020,Q1,30.5,59.7,"QMTS Q3 2023, Table YE2b","QMTS Q4 2022, Table 1.2b",Primary regression,Official Statistics Botswana survey observation
+2020-Q4,2020,Q4,32.4,60.0,"QMTS Q3 2023, Table YE2b","QMTS Q4 2022, Table 1.2b",Primary regression,Official Statistics Botswana survey observation
+2021-Q4,2021,Q4,34.4,59.2,"QMTS Q3 2023, Table YE2b","QMTS Q4 2022, Table 1.2b",Primary regression,Official Statistics Botswana survey observation
+2022-Q4,2022,Q4,33.5,59.7,"QMTS Q3 2023, Table YE2b","QMTS Q4 2022, Table 1.2b",Primary regression,Official Statistics Botswana survey observation
+2023-Q3,2023,Q3,34.4,63.6,"QMTS Q3 2023, Table YE2b","QMTS Q3 2023, Table 1.2b",Primary regression,Official Statistics Botswana survey observation

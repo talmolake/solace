@@ -1,0 +1,5 @@
+period,unemployment_rate_15_plus,unemployment_rate_18_plus,neet_rate_15_35,epr_15_plus,population_18_plus,labour_force_18_plus,derived_lfpr_18_plus,source,analysis_role,notes
+2020-Q4,24.5,24.4,37.5,45.4,1481036,970139,65.50407957672873,"QMTS Q4 2022, Table 1.0",Descriptive/sensitivity,"Do not use as a primary regression series; only four observations"
+2021-Q4,26.0,25.8,39.4,43.8,1504263,965680,64.196221006566,"QMTS Q4 2022, Table 1.0",Descriptive/sensitivity,"Do not use as a primary regression series; only four observations"
+2022-Q4,25.4,25.1,39.9,44.5,1484278,956124,64.4167736771683,"QMTS Q4 2022, Table 1.0",Descriptive/sensitivity,"Do not use as a primary regression series; only four observations"
+2023-Q3,25.9,25.3,38.5,47.1,1533512,1054067,68.73549082106955,"QMTS Q3 2023, Table 1.0",Descriptive/sensitivity,"Do not use as a primary regression series; only four observations"

@@ -1,0 +1,6 @@
+period,aggregation,food_inflation,start_month,end_month,months_used,source_status,forecast_canonical_text_sha256
+2024-Q1,quarterly mean,9.6148751709,2024-01,2024-03,3,approved locked seed-2026 LSTM forecast,ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4
+2024-Q2,quarterly mean,8.5340067283,2024-04,2024-06,3,approved locked seed-2026 LSTM forecast,ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4
+2024-Q3,quarterly mean,7.6134416136,2024-07,2024-09,3,approved locked seed-2026 LSTM forecast,ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4
+2024-Q4,quarterly mean,7.1414840671,2024-10,2024-12,3,approved locked seed-2026 LSTM forecast,ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4
+2024-Annual,annual mean,8.2259518950,2024-01,2024-12,12,approved locked seed-2026 LSTM forecast,ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4

@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "phase": 10,
+  "status": "success",
+  "selected_model": "lstm",
+  "model_seed": 2026,
+  "selection_decision_frozen": true,
+  "selection_confidence": "qualified; directional advantage with material uncertainty",
+  "statistical_superiority_claimed": false,
+  "data_cutoff": "2023-12",
+  "source_data_canonical_text_sha256": "b10f5a9adce667bd4836cae3a28f890af2ba24eb50dc782394fe9a321354e150",
+  "forecast_generation_timestamp_utc": "2026-07-24T01:26:02Z",
+  "configuration": {
+    "sequence_length": 12,
+    "hidden_size": 16,
+    "num_layers": 1,
+    "dropout": 0.2,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "batch_size": 16,
+    "maximum_epochs": 300,
+    "early_stopping_patience": 20,
+    "early_stopping_min_delta": 0.0001,
+    "inner_validation_months": 12,
+    "seed": 2026
+  },
+  "features": [
+    "target_lag_1",
+    "target_lag_3",
+    "target_lag_6",
+    "target_lag_12",
+    "target_rolling_mean_3_prior",
+    "target_rolling_mean_12_prior",
+    "target_rolling_std_12_prior",
+    "bdi_mean_log_lag12",
+    "brent_usd_per_barrel_lag12",
+    "zaf_food_inflation_lag12",
+    "nam_food_inflation_lag12"
+  ],
+  "epoch_selection": {
+    "strategy": "chronological 2023 validation tail used only to select epoch",
+    "training_start": "2002-01",
+    "training_end": "2022-12",
+    "training_rows": 252,
+    "training_sequences": 241,
+    "validation_start": "2023-01",
+    "validation_end": "2023-12",
+    "validation_rows": 12,
+    "scaler_fit_start": "2002-01",
+    "scaler_fit_end": "2022-12",
+    "selected_epoch": 5,
+    "epochs_evaluated": 25,
+    "best_validation_rmse": 4.365915407464385,
+    "selection_model_sha256": "93f94c585d37a68b42e92a54fffa7105c9b240b9ae0ce154b347454c68aae038",
+    "feature_scaler_sha256": "3587dea3d71124299092da3d6527409ad02cf327fa1d65e8bdbf4a77a888ea9f",
+    "target_scaler_sha256": "493cd0629223a0521cc15b6af83fb4c2be3fd48a14c96b8b8a74408aa6a367c8",
+    "runtime_seconds": 17.562392399995588,
+    "actual_2024_information_used": false
+  },
+  "final_fit": {
+    "strategy": "seed-2026 reinitialisation and all-history retraining for selected epochs",
+    "training_start": "2002-01",
+    "training_end": "2023-12",
+    "training_rows": 264,
+    "training_sequences": 253,
+    "scaler_fit_start": "2002-01",
+    "scaler_fit_end": "2023-12",
+    "selected_epoch": 5,
+    "epochs_trained": 5,
+    "final_training_mse_scaled": 0.42102654131033673,
+    "model_state_sha256": "5fb20415ef1eb059d46d974a6d71b27be10b715d80114c6d149926cd9202d515",
+    "feature_scaler_sha256": "22d17340f1341f242889d8dea42ce94e7ff14d379378b535025202a9dbe6fe42",
+    "target_scaler_sha256": "86b8b49a6321a81281c0b6c761f3fbf3b93bc198d13e5d5cce3b99c0131f3679",
+    "combined_scalers_sha256": "d709254c254b12fd78b39e213e8b2665ab4f6a4a249aa41fbba0f8308c377da8",
+    "trainable_parameters": 1873,
+    "runtime_seconds": 0.2310864000028232,
+    "actual_2024_information_used": false
+  },
+  "feature_generation_audit": {
+    "forecast_period": [
+      "2024-01",
+      "2024-12"
+    ],
+    "forecast_rows": 12,
+    "recursive_target_updates": true,
+    "rolling_features_use_prior_values_only": true,
+    "centered_windows_used": false,
+    "lag12_exogenous_source_period": [
+      "2023-01",
+      "2023-12"
+    ],
+    "actual_2024_target_access": false,
+    "actual_2024_predictor_access": false,
+    "outer_test_actuals_inserted": false,
+    "all_feature_rows_passed": true
+  },
+  "reproducibility": {
+    "replay_seed": 2026,
+    "replay_verified": true,
+    "maximum_absolute_forecast_difference": 0.0,
+    "model_hash_match": true,
+    "scaler_hash_match": true
+  },
+  "epoch_selection_history": [
+    {
+      "epoch": 1,
+      "training_mse_scaled": 0.937111024539995,
+      "inner_validation_rmse": 6.125382752107768,
+      "is_best": true
+    },
+    {
+      "epoch": 2,
+      "training_mse_scaled": 0.7841492307631307,
+      "inner_validation_rmse": 5.706738002551933,
+      "is_best": true
+    },
+    {
+      "epoch": 3,
+      "training_mse_scaled": 0.6506508489862023,
+      "inner_validation_rmse": 5.197206171384864,
+      "is_best": true
+    },
+    {
+      "epoch": 4,
+      "training_mse_scaled": 0.5263495990712799,
+      "inner_validation_rmse": 4.7429388709273095,
+      "is_best": true
+    },
+    {
+      "epoch": 5,
+      "training_mse_scaled": 0.41807650425374754,
+      "inner_validation_rmse": 4.365915407464385,
+      "is_best": true
+    },
+    {
+      "epoch": 6,
+      "training_mse_scaled": 0.35817528619620315,
+      "inner_validation_rmse": 4.407934494315826,
+      "is_best": false
+    },
+    {
+      "epoch": 7,
+      "training_mse_scaled": 0.28359773309893627,
+      "inner_validation_rmse": 4.611553000547596,
+      "is_best": false
+    },
+    {
+      "epoch": 8,
+      "training_mse_scaled": 0.23654332710623246,
+      "inner_validation_rmse": 4.792632263562259,
+      "is_best": false
+    },
+    {
+      "epoch": 9,
+      "training_mse_scaled": 0.22306526548140276,
+      "inner_validation_rmse": 5.090116774219558,
+      "is_best": false
+    },
+    {
+      "epoch": 10,
+      "training_mse_scaled": 0.20038338766348282,
+      "inner_validation_rmse": 4.703126375614699,
+      "is_best": false
+    },
+    {
+      "epoch": 11,
+      "training_mse_scaled": 0.16169330205660143,
+      "inner_validation_rmse": 5.429107104878572,
+      "is_best": false
+    },
+    {
+      "epoch": 12,
+      "training_mse_scaled": 0.15164286145530795,
+      "inner_validation_rmse": 5.295014201821163,
+      "is_best": false
+    },
+    {
+      "epoch": 13,
+      "training_mse_scaled": 0.13365879607738548,
+      "inner_validation_rmse": 5.466862937841259,
+      "is_best": false
+    },
+    {
+      "epoch": 14,
+      "training_mse_scaled": 0.1304133065611393,
+      "inner_validation_rmse": 5.769100292434249,
+      "is_best": false
+    },
+    {
+      "epoch": 15,
+      "training_mse_scaled": 0.11164629187326708,
+      "inner_validation_rmse": 6.371188287897366,
+      "is_best": false
+    },
+    {
+      "epoch": 16,
+      "training_mse_scaled": 0.11223086158269668,
+      "inner_validation_rmse": 6.720481648660457,
+      "is_best": false
+    },
+    {
+      "epoch": 17,
+      "training_mse_scaled": 0.10969766839472596,
+      "inner_validation_rmse": 5.726184156481198,
+      "is_best": false
+    },
+    {
+      "epoch": 18,
+      "training_mse_scaled": 0.09604131241804337,
+      "inner_validation_rmse": 7.000550662627016,
+      "is_best": false
+    },
+    {
+      "epoch": 19,
+      "training_mse_scaled": 0.10708852130842407,
+      "inner_validation_rmse": 6.7550892210978235,
+      "is_best": false
+    },
+    {
+      "epoch": 20,
+      "training_mse_scaled": 0.08709670201376761,
+      "inner_validation_rmse": 7.218092092872067,
+      "is_best": false
+    },
+    {
+      "epoch": 21,
+      "training_mse_scaled": 0.09573127250515574,
+      "inner_validation_rmse": 6.4260472006608405,
+      "is_best": false
+    },
+    {
+      "epoch": 22,
+      "training_mse_scaled": 0.08397121379669771,
+      "inner_validation_rmse": 6.455131425071408,
+      "is_best": false
+    },
+    {
+      "epoch": 23,
+      "training_mse_scaled": 0.09091645118459689,
+      "inner_validation_rmse": 6.1561072619330774,
+      "is_best": false
+    },
+    {
+      "epoch": 24,
+      "training_mse_scaled": 0.08370348775597033,
+      "inner_validation_rmse": 7.67342040118777,
+      "is_best": false
+    },
+    {
+      "epoch": 25,
+      "training_mse_scaled": 0.07754068681004136,
+      "inner_validation_rmse": 7.250119371775787,
+      "is_best": false
+    }
+  ],
+  "environment": {
+    "python_version": "3.12.13",
+    "pytorch_version": "2.3.1+cpu",
+    "device": "cpu",
+    "cuda_available": false,
+    "torch_threads": 1,
+    "deterministic_algorithms": true
+  },
+  "limitations": [
+    "Model-selection confidence remains qualified and statistical superiority over SARIMA was not established.",
+    "Residual autocorrelation remains and both models under-predicted the 2022 shock.",
+    "The compact LSTM is sensitive to random initialisation; seed 2026 is predefined rather than selected post hoc.",
+    "Unprecedented 2024 shocks cannot be represented reliably.",
+    "The 2024 forecast is conditional on historical relationships continuing."
+  ],
+  "outputs": {
+    "submission_path": "outputs/predictions/final_2024_forecast.csv",
+    "submission_shape": [
+      12,
+      2
+    ],
+    "submission_columns": [
+      "year_month",
+      "forecast"
+    ],
+    "submission_canonical_text_sha256": "ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4",
+    "audit_path": "outputs/metrics/final_2024_forecast_audit.csv",
+    "audit_shape": [
+      12,
+      32
+    ],
+    "audit_canonical_text_sha256": "ead0f8af41c1a5892f3b7a623c2b5dd55be676ba1bba78fd5ea6423200f9cb85",
+    "metadata_path": "outputs/metrics/final_2024_forecast_metadata.json",
+    "figure_path": "outputs/figures/comparison/final_2024_forecast.png",
+    "figure_raw_sha256": "c1a85919d097fdf12ed7705c7993147c30e064f24fea78384bda87be2c2ca62a"
+  }
+}

@@ -15,10 +15,11 @@ The repository starts from, and does not rebuild the five raw sources, in [`data
 | Seasonal-naive and SARIMA evaluation | Complete |
 | Feature-engineering report | Four-page review draft complete |
 | Deep-learning model | Complete: compact leakage-safe LSTM with 60 common-fold predictions |
-| Final model comparison and 2024 forecast | Approval-gated; no winner selected |
-| Human-capital linkage | Blocked pending approved HCP indicators |
+| Final model comparison | Complete: primary-seed compact LSTM selected with qualified confidence |
+| 2024 forecast | Complete: seed-2026 LSTM, 12 recursive months, pending review |
+| Human-capital linkage | Complete: seven-round exploratory linkage and conditional 2024 projection |
 
-The selected classical candidate is SARIMA with out-of-sample RMSE 4.368, MAE 3.113 and MASE 0.768. The primary-seed LSTM records RMSE 4.221, MAE 3.141 and MASE 0.774 on the same 60 months. These results make the LSTM eligible for final comparison; they are not a winner decision.
+The selected classical candidate is SARIMA with out-of-sample RMSE 4.368, MAE 3.113 and MASE 0.768. The predefined primary-seed LSTM records RMSE 4.221, MAE 3.141 and MASE 0.774 on the same 60 months. Phase 9 selects that compact LSTM because RMSE is the primary criterion and the supporting evidence is directionally favourable, but the decision is qualified: SARIMA has slightly better MAE and MASE, recent-period performance is a near tie, and paired tests do not establish statistical superiority. Phase 10 uses the frozen seed-2026 model contract to forecast 2024 without accessing actual 2024 targets or predictors.
 
 ## Environment setup
 
@@ -80,32 +81,66 @@ Run these commands from the repository root and in this order. They are non-inte
 
    A successful run reports `model_name` as `lstm`, five folds, 60 validation observations and exact replay within tolerance, then writes the four required deep-learning result files and four diagnostic figures. On the tested CPU, the primary five folds take about 154 seconds and all three seeds plus replay take about 483 seconds. The command does not select a winner or forecast 2024.
 
-6. Regenerate the feature-engineering report PDF:
+6. Rebuild the frozen-model comparison and selection evidence without refitting either model:
+
+   ```text
+   python models/compare_models.py
+   ```
+
+   Expected result: comparability passes on exactly 60 shared months, the primary seed remains 2026, four comparison figures are written, and `forecast_generation_approved` remains `false`.
+
+7. Regenerate the feature-engineering report PDF:
 
    ```text
    python reports/generate_reports.py --report feature-engineering
    ```
 
-7. Verify hashes, feature names, folds and completed output shapes:
+8. Regenerate the five-page final-model comparison PDF:
+
+   ```text
+   python reports/generate_reports.py --report model-comparison
+   ```
+
+9. Generate the approved January-December 2024 forecast, internal audit and review figure:
+
+   ```text
+   python models/generate_best_forecast.py
+   ```
+
+   The command uses 2023 as the chronological epoch-selection tail, refits scalers and the final model through 2023-12, performs an exact seed-2026 replay and writes the two-column submission file. Expected selected epoch: 5; expected forecast checksum: `ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4`.
+
+10. Rebuild the separately governed Botswana HCP linkage, 2024 projections and three figures:
+
+   ```text
+   python models/hcp_linkage.py
+   ```
+
+   The command validates the approved workbook, the seven exact Statistics Botswana survey rounds, three-month quarter alignment and the locked forecast checksum. It writes four historical evidence tables, five forecast aggregation rows, 16 conditional projection rows and three HCP figures. It does not refit the food-inflation model or access actual 2024 HCP outcomes.
+
+11. Regenerate the two-page HCP linkage memo:
+
+   ```text
+   python reports/generate_reports.py --report hcp
+   ```
+
+12. Verify hashes, feature names, folds, frozen comparison inputs and completed output shapes:
 
    ```text
    python scripts/verify_reproducibility.py
    ```
 
-8. Run the repository tests:
+13. Run the repository tests:
 
    ```text
    python -m pytest -q -p no:cacheprovider
    ```
 
-   Prediction-format tests are explicitly skipped until `model_selection_decision.json` exists; they are not weakened with fabricated forecasts.
+   The suite validates the completed Phase 10 forecast and Phase 11 HCP contracts.
 
-## Commands intentionally unavailable
+## Approval boundaries
 
-- **Final-comparison command: approval-gated.** Valid classical and DL evidence now exists, but Phase 8 deliberately makes no winner decision.
-- **Winning-forecast command: blocked.** [`models/generate_best_forecast.py`](models/generate_best_forecast.py) remains a scaffold until the shared metrics select a winner.
-
-Do not execute these scaffolds as if they were completed analytical steps.
+- **Final forecast:** complete and reproducible, but remains subject to Team Solace review before downstream use.
+- **HCP projection:** complete as a separate, exploratory analysis dataset; it does not alter or extend the frozen forecasting data.
 
 ## Repository structure
 
@@ -116,7 +151,7 @@ docs/                  project journey, architecture and reproducibility records
 models/                evaluation framework, classical model and owned scaffolds
 outputs/figures/        retained EDA, classical and deep-learning diagnostic figures
 outputs/metrics/        validation, feature and model evidence
-outputs/predictions/    backtest predictions and blocked final-forecast scaffold
+outputs/predictions/    backtest predictions and the approved final 2024 forecast
 reports/                report source, PDF generator and review-ready drafts
 scripts/                repository-wide reproducibility verification
 tests/                  contracts for features, folds, models, reports and docs
@@ -131,7 +166,20 @@ tests/                  contracts for features, folds, models, reports and docs
 - Classical predictions: `outputs/predictions/classical_backtest_predictions.csv`
 - Deep-learning metrics: `outputs/metrics/deep_learning_summary_metrics.json`
 - Deep-learning predictions: `outputs/predictions/deep_learning_backtest_predictions.csv`
+- Final comparison: `outputs/metrics/model_comparison.csv`
+- Fold comparison: `outputs/metrics/model_fold_comparison.csv`
+- Paired error evidence: `outputs/metrics/paired_error_analysis.csv`
+- Model-selection decision: `outputs/metrics/model_selection_decision.json`
+- Final 2024 submission: `outputs/predictions/final_2024_forecast.csv`
+- Final-fit audit: `outputs/metrics/final_2024_forecast_audit.csv`
+- Final-fit metadata: `outputs/metrics/final_2024_forecast_metadata.json`
+- Final forecast figure: `outputs/figures/comparison/final_2024_forecast.png`
+- HCP aligned evidence: `outputs/metrics/hcp_aligned_data.csv`
+- HCP statistical results: `outputs/metrics/hcp_regression_results.csv`
+- HCP 2024 projections: `outputs/predictions/hcp_2024_projections.csv`
+- HCP linkage memo: `reports/final/hcp_linkage_memo.pdf`
 - Feature report: `reports/final/feature_engineering_report.pdf`
+- Model comparison report: `reports/final/model_comparison_report.pdf`
 - Figure lineage: [`docs/figure_manifest.md`](docs/figure_manifest.md)
 - Machine-checkable manifest: [`docs/reproducibility_manifest.json`](docs/reproducibility_manifest.json)
 
@@ -145,7 +193,7 @@ tests/                  contracts for features, folds, models, reports and docs
 
 ## Boundaries and roadmap
 
-No frontend, API, database, authentication or dashboard is part of this prototype. HCP indicators, when approved, must be stored and analysed separately rather than silently joined into the frozen forecasting data.
+No frontend, API, database, authentication or dashboard is part of this prototype. HCP indicators are stored and analysed separately rather than silently joined into the frozen forecasting data.
 
 The roadmap is:
 

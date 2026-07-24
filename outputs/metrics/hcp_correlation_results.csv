@@ -1,0 +1,5 @@
+indicator,indicator_label,specification,inflation_column,n_observations,pearson_r,pearson_p_value,spearman_rho,spearman_p_value,interpretation_status
+youth_unemployment_rate_15_35,Youth unemployment rate (ages 15-35),previous_quarter_primary,previous_quarter_food_inflation,7,0.7873508923,0.0355841171,0.9369749612,0.0018510302,descriptive association from seven irregular survey rounds
+youth_unemployment_rate_15_35,Youth unemployment rate (ages 15-35),same_quarter_sensitivity,same_quarter_food_inflation,7,0.6837585086,0.0902945543,0.8829187134,0.0084503424,descriptive association from seven irregular survey rounds
+lfpr_15_plus,Labour-force participation rate (ages 15+),previous_quarter_primary,previous_quarter_food_inflation,7,0.6584227807,0.1078206489,0.3423562358,0.4522512216,descriptive association from seven irregular survey rounds
+lfpr_15_plus,Labour-force participation rate (ages 15+),same_quarter_sensitivity,same_quarter_food_inflation,7,0.2557887889,0.5798246644,0.2162249910,0.6414455094,descriptive association from seven irregular survey rounds
