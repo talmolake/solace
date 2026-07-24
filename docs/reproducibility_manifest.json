@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "authoritative_data": {
     "path": "data/monthly_master_descriptive.csv",
     "sha256": "b10f5a9adce667bd4836cae3a28f890af2ba24eb50dc782394fe9a321354e150",
@@ -55,7 +55,8 @@
     "classical_model": "deterministic optimizer; no random sampling",
     "deep_learning": "Python, NumPy and PyTorch seed 2026 for the primary run; stability seeds 2026, 2027 and 2028; deterministic CPU algorithms and one Torch thread",
     "final_comparison": "no model fitting; moving-block bootstrap seed 2029",
-    "final_forecast": "seed 2026; deterministic CPU epoch selection, all-history refit and exact replay"
+    "final_forecast": "seed 2026; deterministic CPU epoch selection, all-history refit and exact replay",
+    "hcp_linkage": "no random sampling or fitting; deterministic OLS, exact quarter aggregation and analytical intervals"
   },
   "deep_learning_runtime": {
     "python_version": "3.12.13",
@@ -124,7 +125,42 @@
     "actual_2024_target_access": false,
     "actual_2024_predictor_access": false,
     "replay_maximum_absolute_forecast_difference": 0.0,
-    "hcp_projection_approved": false
+    "hcp_projection_approved": true
+  },
+  "hcp_linkage": {
+    "workbook_path": "data/hcp/HCP_Workbook.xlsx",
+    "workbook_raw_sha256": "0abaedb4db9b5f8e83e9a612125ef6509c2f07b9abf23d3d711402d1c3e392ad",
+    "primary_path": "data/hcp/botswana_hcp_primary.csv",
+    "primary_shape": [7, 9],
+    "primary_sha256": "29c6f10ab534fd37c41a5d01146fe07aec0f71bd3fd8f90a19667b250ab0452f",
+    "supporting_path": "data/hcp/botswana_hcp_supporting.csv",
+    "supporting_shape": [4, 11],
+    "supporting_sha256": "50bdbba68bd3d45946044c4e48d9e57c0ca0decb2e862af3ec865e1fd70d52bb",
+    "provenance_path": "data/hcp/hcp_source_provenance.csv",
+    "provenance_shape": [7, 12],
+    "provenance_sha256": "d000f0353d12f41bf85aac9a6eefa4f796f7d29684e89fc1f656c2cf7a357e3c",
+    "periods": ["2019-Q3", "2019-Q4", "2020-Q1", "2020-Q4", "2021-Q4", "2022-Q4", "2023-Q3"],
+    "primary_indicators": ["youth_unemployment_rate_15_35", "lfpr_15_plus"],
+    "historical_n": 7,
+    "quarter_months": 3,
+    "actual_2024_hcp_access": false,
+    "forecast_input_path": "outputs/predictions/final_2024_forecast.csv",
+    "forecast_input_canonical_text_sha256": "ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4",
+    "outputs": {
+      "outputs/metrics/hcp_aligned_data.csv": {"shape": [7, 15], "sha256": "e8ad93d7f48703951c2a5b93fcc09260c3bb9db48843f56c1891a4a9a95b1467"},
+      "outputs/metrics/hcp_regression_results.csv": {"shape": [4, 23], "sha256": "63828c5ab7d0ecae2b73147b36933002f4753d185fc8aa712748364325e099da"},
+      "outputs/metrics/hcp_correlation_results.csv": {"shape": [4, 10], "sha256": "ddd2c042ede04a5a122d1b3bcacfb218f6a3066fe1b4c9ab1b315ac62ac8808f"},
+      "outputs/metrics/hcp_leave_one_out_results.csv": {"shape": [14, 19], "sha256": "761c5a223827f701a350f1d8cd41e4e3041a169c0278f1b618b25057a88a7ef4"},
+      "outputs/metrics/hcp_2024_quarterly_inflation.csv": {"shape": [5, 8], "sha256": "cc68d061d9d44a5411cd75ff9e4f90f277fe04738857657c303051a05697dbcd"},
+      "outputs/predictions/hcp_2024_projections.csv": {"shape": [16, 18], "sha256": "6cdfae1aa8fea319d532c9fb50e596e222f7959f0a120774d0ada70aff243a15"}
+    },
+    "figures": [
+      "outputs/figures/hcp/historical_linkage.png",
+      "outputs/figures/hcp/hcp_2024_projection.png",
+      "outputs/figures/hcp/botswana_adult_context.png"
+    ],
+    "report_path": "reports/final/hcp_linkage_memo.pdf",
+    "report_pages": 2
   },
   "expected_tabular_outputs": {
     "outputs/metrics/merge_validation_summary.csv": [22, 6],
@@ -146,7 +182,13 @@
     "outputs/metrics/model_fold_comparison.csv": [5, 14],
     "outputs/metrics/paired_error_analysis.csv": [60, 20],
     "outputs/predictions/final_2024_forecast.csv": [12, 2],
-    "outputs/metrics/final_2024_forecast_audit.csv": [12, 32]
+    "outputs/metrics/final_2024_forecast_audit.csv": [12, 32],
+    "outputs/metrics/hcp_aligned_data.csv": [7, 15],
+    "outputs/metrics/hcp_regression_results.csv": [4, 23],
+    "outputs/metrics/hcp_correlation_results.csv": [4, 10],
+    "outputs/metrics/hcp_leave_one_out_results.csv": [14, 19],
+    "outputs/metrics/hcp_2024_quarterly_inflation.csv": [5, 8],
+    "outputs/predictions/hcp_2024_projections.csv": [16, 18]
   },
   "expected_json_outputs": {
     "outputs/metrics/deep_learning_summary_metrics.json": [

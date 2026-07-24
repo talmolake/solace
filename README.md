@@ -17,7 +17,7 @@ The repository starts from, and does not rebuild the five raw sources, in [`data
 | Deep-learning model | Complete: compact leakage-safe LSTM with 60 common-fold predictions |
 | Final model comparison | Complete: primary-seed compact LSTM selected with qualified confidence |
 | 2024 forecast | Complete: seed-2026 LSTM, 12 recursive months, pending review |
-| Human-capital linkage | Blocked pending approved HCP indicators |
+| Human-capital linkage | Complete: seven-round exploratory linkage and conditional 2024 projection |
 
 The selected classical candidate is SARIMA with out-of-sample RMSE 4.368, MAE 3.113 and MASE 0.768. The predefined primary-seed LSTM records RMSE 4.221, MAE 3.141 and MASE 0.774 on the same 60 months. Phase 9 selects that compact LSTM because RMSE is the primary criterion and the supporting evidence is directionally favourable, but the decision is qualified: SARIMA has slightly better MAE and MASE, recent-period performance is a near tie, and paired tests do not establish statistical superiority. Phase 10 uses the frozen seed-2026 model contract to forecast 2024 without accessing actual 2024 targets or predictors.
 
@@ -109,26 +109,38 @@ Run these commands from the repository root and in this order. They are non-inte
 
    The command uses 2023 as the chronological epoch-selection tail, refits scalers and the final model through 2023-12, performs an exact seed-2026 replay and writes the two-column submission file. Expected selected epoch: 5; expected forecast checksum: `ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4`.
 
-10. Verify hashes, feature names, folds, frozen comparison inputs and completed output shapes:
+10. Rebuild the separately governed Botswana HCP linkage, 2024 projections and three figures:
+
+   ```text
+   python models/hcp_linkage.py
+   ```
+
+   The command validates the approved workbook, the seven exact Statistics Botswana survey rounds, three-month quarter alignment and the locked forecast checksum. It writes four historical evidence tables, five forecast aggregation rows, 16 conditional projection rows and three HCP figures. It does not refit the food-inflation model or access actual 2024 HCP outcomes.
+
+11. Regenerate the two-page HCP linkage memo:
+
+   ```text
+   python reports/generate_reports.py --report hcp
+   ```
+
+12. Verify hashes, feature names, folds, frozen comparison inputs and completed output shapes:
 
    ```text
    python scripts/verify_reproducibility.py
    ```
 
-11. Run the repository tests:
+13. Run the repository tests:
 
    ```text
    python -m pytest -q -p no:cacheprovider
    ```
 
-   The four submission-format tests are active and validate the completed Phase 10 file.
+   The suite validates the completed Phase 10 forecast and Phase 11 HCP contracts.
 
 ## Approval boundaries
 
 - **Final forecast:** complete and reproducible, but remains subject to Team Solace review before downstream use.
-- **HCP projection:** blocked pending a separate approved analysis dataset and explicit next-phase approval.
-
-Do not begin the HCP projection from the forecasting file alone.
+- **HCP projection:** complete as a separate, exploratory analysis dataset; it does not alter or extend the frozen forecasting data.
 
 ## Repository structure
 
@@ -162,6 +174,10 @@ tests/                  contracts for features, folds, models, reports and docs
 - Final-fit audit: `outputs/metrics/final_2024_forecast_audit.csv`
 - Final-fit metadata: `outputs/metrics/final_2024_forecast_metadata.json`
 - Final forecast figure: `outputs/figures/comparison/final_2024_forecast.png`
+- HCP aligned evidence: `outputs/metrics/hcp_aligned_data.csv`
+- HCP statistical results: `outputs/metrics/hcp_regression_results.csv`
+- HCP 2024 projections: `outputs/predictions/hcp_2024_projections.csv`
+- HCP linkage memo: `reports/final/hcp_linkage_memo.pdf`
 - Feature report: `reports/final/feature_engineering_report.pdf`
 - Model comparison report: `reports/final/model_comparison_report.pdf`
 - Figure lineage: [`docs/figure_manifest.md`](docs/figure_manifest.md)
@@ -177,7 +193,7 @@ tests/                  contracts for features, folds, models, reports and docs
 
 ## Boundaries and roadmap
 
-No frontend, API, database, authentication or dashboard is part of this prototype. HCP indicators, when approved, must be stored and analysed separately rather than silently joined into the frozen forecasting data.
+No frontend, API, database, authentication or dashboard is part of this prototype. HCP indicators are stored and analysed separately rather than silently joined into the frozen forecasting data.
 
 The roadmap is:
 

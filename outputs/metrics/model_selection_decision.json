@@ -469,8 +469,8 @@
       "forecast"
     ]
   },
-  "hcp_projection_approved": false,
-  "hcp_projection_status": "blocked pending separate review and approval",
+  "hcp_projection_approved": true,
+  "hcp_projection_status": "completed under the approved Phase 11 separate analysis contract",
   "final_forecast": {
     "selected_model": "lstm",
     "model_seed": 2026,

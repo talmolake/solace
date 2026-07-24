@@ -137,6 +137,11 @@ def _styles() -> dict[str, ParagraphStyle]:
 
 def _inline_markup(text: str) -> str:
     escaped = html.escape(text.strip())
+    escaped = re.sub(
+        r"\[(.+?)\]\((https?://[^)]+)\)",
+        r'<a href="\2" color="#2F5D8A">\1</a>',
+        escaped,
+    )
     escaped = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escaped)
     escaped = re.sub(r"`(.+?)`", r'<font name="Courier">\1</font>', escaped)
     return escaped
@@ -279,10 +284,27 @@ def _page_frame(canvas, document) -> None:
     canvas.restoreState()
 
 
+def _hcp_page_frame(canvas, document) -> None:
+    canvas.saveState()
+    canvas.setStrokeColor(LIGHT_GREY)
+    canvas.setLineWidth(0.5)
+    canvas.line(14 * mm, 13 * mm, PAGE_WIDTH - 14 * mm, 13 * mm)
+    canvas.setFont("Helvetica", 6.8)
+    canvas.setFillColor(MID_GREY)
+    canvas.drawString(14 * mm, 8.5 * mm, "TEAM SOLACE | EXPLORATORY ASSOCIATION")
+    canvas.drawRightString(
+        PAGE_WIDTH - 14 * mm,
+        8.5 * mm,
+        f"Botswana HCP linkage | Page {document.page}",
+    )
+    canvas.restoreState()
+
+
 def render_markdown_pdf(
     markdown_path: Path,
     pdf_path: Path,
     document_title: str = "Team Solace Analytical Report",
+    page_frame=_page_frame,
 ) -> None:
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     document = SimpleDocTemplate(
@@ -298,8 +320,8 @@ def render_markdown_pdf(
     )
     document.build(
         markdown_story(markdown_path),
-        onFirstPage=_page_frame,
-        onLaterPages=_page_frame,
+        onFirstPage=page_frame,
+        onLaterPages=page_frame,
     )
 
 
@@ -307,7 +329,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--report",
-        choices=["feature-engineering", "model-comparison"],
+        choices=["feature-engineering", "model-comparison", "hcp"],
         default="feature-engineering",
     )
     args = parser.parse_args()
@@ -322,6 +344,17 @@ def main() -> None:
         pdf_path = FINAL_DIR / "model_comparison_report.pdf"
         document_title = "Team Solace Final Model Comparison"
         render_markdown_pdf(markdown_path, pdf_path, document_title)
+        print(f"Generated {pdf_path.relative_to(REPO_ROOT)}")
+    elif args.report == "hcp":
+        markdown_path = REPORTS_DIR / "hcp_linkage_memo.md"
+        pdf_path = FINAL_DIR / "hcp_linkage_memo.pdf"
+        document_title = "Team Solace Botswana HCP Linkage Memo"
+        render_markdown_pdf(
+            markdown_path,
+            pdf_path,
+            document_title,
+            page_frame=_hcp_page_frame,
+        )
         print(f"Generated {pdf_path.relative_to(REPO_ROOT)}")
 
 

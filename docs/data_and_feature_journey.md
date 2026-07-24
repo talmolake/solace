@@ -57,4 +57,6 @@ The forecast-safe exogenous features remained candidates long enough to be teste
 
 ## Human-capital data boundary
 
-Future HCP indicators must enter as a separate, source-documented analysis dataset. They must not alter the frozen forecasting table or be added to model features without a new leakage, availability and validation review. CPI, food CPI and food inflation must never be relabelled as human-capital outcomes.
+The approved HCP indicators enter through the separate source-documented `data/hcp/` dataset. They do not alter the frozen forecasting table and are not model features. CPI, food CPI and food inflation are never relabelled as human-capital outcomes.
+
+The primary HCP table contains seven irregular Statistics Botswana survey rounds for youth unemployment (ages 15-35) and LFPR (ages 15+); missing quarters are not interpolated. Supporting 15+, 18+, NEET, EPR and derived 18+ LFPR evidence is descriptive only. `models/hcp_linkage.py` aligns each retained round to exact three-month current- and prior-quarter food-inflation means and consumes the locked 2024 forecast only after its historical coefficients are frozen.

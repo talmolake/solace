@@ -74,3 +74,16 @@ def test_model_comparison_records_qualified_selection_and_forecast_gate():
     assert "2022-2023" in markdown
     assert "seed sensitivity" in markdown.lower()
     assert "residual autocorrelation" in markdown.lower()
+
+
+def test_hcp_report_is_complete_two_page_memo():
+    markdown = (REPO_ROOT / "reports/hcp_linkage_memo.md").read_text(encoding="utf-8")
+    pdf_path = REPO_ROOT / "reports/final/hcp_linkage_memo.pdf"
+    reader = PdfReader(pdf_path)
+    pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    assert len(reader.pages) == 2
+    assert markdown.count("<!-- PAGEBREAK -->") == 1
+    assert "TODO" not in markdown
+    assert "TODO" not in pdf_text
+    assert "TEAM SOLACE" in pdf_text
+    assert "exploratory Botswana-specific estimate" in pdf_text

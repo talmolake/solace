@@ -21,8 +21,10 @@ The complete tested installation command is `python -m pip install --only-binary
 | 7 | `python reports/generate_reports.py --report feature-engineering` | Four-page feature report PDF regenerated |
 | 8 | `python reports/generate_reports.py --report model-comparison` | Five-page model-comparison report PDF regenerated |
 | 9 | `python models/generate_best_forecast.py` | Epoch 5 selected from the 2023 tail; all-history seed-2026 refit and exact replay produce 12 audited 2024 forecasts |
-| 10 | `python scripts/verify_reproducibility.py` | Frozen hashes, features, folds, comparison evidence and final-forecast contracts pass |
-| 11 | `python -m pytest -q -p no:cacheprovider` | All completed-phase tests, including the four active submission tests, pass |
+| 10 | `python models/hcp_linkage.py` | Seven exact survey rounds validate; six HCP evidence/projection tables and three figures regenerate without actual 2024 HCP access |
+| 11 | `python reports/generate_reports.py --report hcp` | The two-page Team Solace HCP memo regenerates |
+| 12 | `python scripts/verify_reproducibility.py` | Frozen hashes, features, folds, comparison, final-forecast and HCP contracts pass |
+| 13 | `python -m pytest -q -p no:cacheprovider` | All completed-phase tests pass |
 
 The EDA command runs the notebook non-interactively without changing the tracked notebook unless `--write` is explicitly provided. The runtime feature and model commands rely on Python modules, not manual notebook steps.
 
@@ -50,6 +52,10 @@ On 2026-07-24, the Phase 9 additions were copied into a second clean repository 
 
 On 2026-07-24, the complete Phase 10 repository was copied without Git metadata, virtual environments or caches into a third temporary directory. A new Python 3.12.13 virtual environment was created with system-site packages disabled. Slow package-index transfer required the official 228,499,609-byte MKL 2021.4.0 Windows wheel to be downloaded in resumable byte ranges; the assembled wheel matched PyPI's published SHA-256 `ceef3cafce4c009dd25f65d7ad0d833a0fbadc3d8903991ec92351fe5de1e718`. The pinned `requirements-dl.txt` graph then installed successfully, the documented wheel-only install command completed exactly as written, and `pip check` reported no broken requirements. From that clean copy, `models/generate_best_forecast.py` reproduced seed 2026, epoch 5, the 2023-12 cutoff, all 12 forecast months, exact replay and submission hash `ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4`, with both 2024-access flags false. The verifier passed 121 checks and the full suite reported 54 passed with zero skips or failures.
 
+On 2026-07-24, Phase 11 was copied without Git metadata, the project virtual environment or caches into a fourth temporary directory. A new Python 3.12.13 virtual environment was created with system-site packages disabled. A fresh remote transfer of the unchanged pinned dependency graph timed out on the large CPU-Torch/MKL stack, so the isolated environment was seeded from the exact package files and Windows runtime libraries already verified in the preceding Phase 10 clean installation. The documented `python -m pip install --only-binary=:all: -r requirements-dl.txt` command then validated every required pin as satisfied, `pip check` reported no broken requirements, PyTorch imported as 2.3.1+cpu with CUDA disabled, and no repository-local environment was visible to the clean copy.
+
+Within that isolated copy, `models/hcp_linkage.py` reproduced all six CSV outputs and three figures, `reports/generate_reports.py --report hcp` reproduced the two-page memo, and the verifier passed 174 checks. The full repository suite reported 63 passed with zero skips or failures. The network timeout therefore affected dependency transfer only; command behaviour and tracked analytical outputs were verified independently in the new repository copy and virtual environment.
+
 ## Frozen hashes
 
 Core text artifacts use canonical-text SHA-256: CRLF and CR line endings are normalised to LF before hashing. This avoids false drift between Windows and POSIX checkouts. The experimental notebook is marked binary and uses its raw byte hash because it must be preserved exactly. The four Phase 9 frozen comparison inputs also use raw-byte hashes because the comparison command intentionally locks the exact approved implementation and prediction artifacts.
@@ -64,6 +70,10 @@ Core text artifacts use canonical-text SHA-256: CRLF and CR line endings are nor
 | `models/deep_learning_model.py` | `7bab4e27156ada753417068d0aa6ef0f35c63317bf616fee7ad4771aa8a89ab1` |
 | `outputs/predictions/classical_backtest_predictions.csv` | `f0658d21b09a2b60da7ef3ddf5e6bab5dee313962bac6c2c255b6ef45105fed0` |
 | `outputs/predictions/deep_learning_backtest_predictions.csv` | `648ce245e38bd8231c3599586ec505d8f8fc0591388e10b8ef85c7e74d3da7bf` |
+| `data/hcp/HCP_Workbook.xlsx` (raw bytes) | `0abaedb4db9b5f8e83e9a612125ef6509c2f07b9abf23d3d711402d1c3e392ad` |
+| `data/hcp/botswana_hcp_primary.csv` | `29c6f10ab534fd37c41a5d01146fe07aec0f71bd3fd8f90a19667b250ab0452f` |
+| `data/hcp/botswana_hcp_supporting.csv` | `50bdbba68bd3d45946044c4e48d9e57c0ca0decb2e862af3ec865e1fd70d52bb` |
+| `data/hcp/hcp_source_provenance.csv` | `d000f0353d12f41bf85aac9a6eefa4f796f7d29684e89fc1f656c2cf7a357e3c` |
 
 The machine-readable source is `docs/reproducibility_manifest.json`; `scripts/verify_reproducibility.py` fails if these artifacts or their contracts drift.
 
@@ -107,6 +117,7 @@ All folds begin training in 2002-01 and use the `expanding-window recursive` str
 - Feature and target scalers are fitted on inner-training rows only; the last 12 outer-training months are reserved for early stopping.
 - The final comparison uses no model-fitting randomness. Its 20,000-replicate moving-block bootstrap fixes seed 2029, uses 12-month blocks and reports the result as supporting evidence only.
 - The final fit uses seed 2026 for epoch selection, all-history retraining and a complete replay. Deterministic CPU algorithms and one Torch thread are enforced; model, scaler and forecast equality must all pass.
+- The HCP linkage uses no sampling or stochastic fitting. Exact-quarter aggregation, one-variable OLS, analytical intervals and leave-one-out refits are deterministic.
 
 ## Final-comparison contract
 
@@ -121,6 +132,14 @@ The authoritative LSTM input is seed 2026. Seeds 2027 and 2028 are sensitivity e
 The forecast is recursive from 2024-01 through 2024-12. Target lags and past-only rolling features use observed history followed by earlier forecasts; lag-12 external features map only to 2023-01 through 2023-12. The source table ends at 2023-12, and the audit explicitly records no actual 2024 target or predictor access. A second seed-2026 final fit must reproduce the model hash, scaler hash and forecasts with maximum absolute forecast difference no greater than `1e-8`.
 
 The final model state SHA-256 is `5fb20415ef1eb059d46d974a6d71b27be10b715d80114c6d149926cd9202d515`; the combined scaler SHA-256 is `d709254c254b12fd78b39e213e8b2665ab4f6a4a249aa41fbba0f8308c377da8`; and the submission canonical-text SHA-256 is `ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4`.
+
+## HCP linkage contract
+
+`models/hcp_linkage.py` first verifies the raw approved-workbook hash and the seven exact primary periods and values. Missing survey quarters are not created or interpolated. It then aligns each observation to the exact current and previous three-month food-inflation quarters in `data/monthly_master_descriptive.csv`, fits separate one-variable OLS equations for youth unemployment and LFPR 15+, runs same-quarter sensitivity and leave-one-out analyses, and validates the unchanged Phase 10 forecast checksum before aggregation.
+
+The 2024 quarterly forecast averages are 9.6148751709, 8.5340067283, 7.6134416136 and 7.1414840671, with an annual mean of 8.2259518950. Primary projections map Q1 to observed 2023-Q4 inflation and Q2-Q4 to the prior forecast quarter; sensitivity projections use the corresponding forecast quarter. All 16 projection rows record `actual_2024_hcp_access=false`, the frozen coefficients, 95% mean-response intervals and 95% prediction intervals. The HCP datasets remain separate from the forecasting feature interface.
+
+The supporting 18+ LFPR is recalculated as labour force divided by population times 100 and is marked as derived, not directly published. The verifier checks the exact calculation, output hashes and shapes, three non-trivial figures and the exact two-page memo contract.
 
 ## Expected completed output shapes
 
@@ -146,8 +165,14 @@ The final model state SHA-256 is `5fb20415ef1eb059d46d974a6d71b27be10b715d80114c
 | `paired_error_analysis.csv` | 60 x 20 |
 | `final_2024_forecast.csv` | 12 x 2 |
 | `final_2024_forecast_audit.csv` | 12 x 32 |
+| `hcp_aligned_data.csv` | 7 x 15 |
+| `hcp_regression_results.csv` | 4 x 23 |
+| `hcp_correlation_results.csv` | 4 x 10 |
+| `hcp_leave_one_out_results.csv` | 14 x 19 |
+| `hcp_2024_quarterly_inflation.csv` | 5 x 8 |
+| `hcp_2024_projections.csv` | 16 x 18 |
 
-`model_selection_decision.json` must contain the frozen comparison evidence plus the approved final-fit hashes, timestamp, output checksum and closed HCP gate. `final_2024_forecast_metadata.json` contains the epoch history, fitting periods, environment, feature-access audit and replay record. The review-ready `model_comparison_report.pdf` remains exactly five pages and describes model selection rather than presenting the 2024 values as observations.
+`model_selection_decision.json` contains the frozen comparison evidence plus the approved final-fit hashes, timestamp, output checksum and Phase 11 HCP approval. `final_2024_forecast_metadata.json` contains the epoch history, fitting periods, environment, feature-access audit and replay record. The review-ready `model_comparison_report.pdf` remains exactly five pages and describes model selection rather than presenting the 2024 values as observations. The HCP memo remains exactly two pages.
 
 ## Output locations
 
@@ -155,4 +180,4 @@ Metrics live in `outputs/metrics/`, backtest and final predictions in `outputs/p
 
 ## Known reproduction boundary
 
-The raw five-source merge cannot be reproduced from this repository. The authoritative monthly file is separately audited and frozen. The final forecast is conditional on historical relationships continuing and does not include a calibrated uncertainty interval. HCP work remains unavailable until its separate data prerequisites and approval are satisfied.
+The raw five-source merge cannot be reproduced from this repository. The authoritative monthly file is separately audited and frozen. The final food-inflation forecast is conditional on historical relationships continuing and does not include a calibrated forecast uncertainty interval. The HCP linkage adds analytical OLS intervals, but they are wide and unstable because only seven irregular survey rounds are available; they do not turn the association into a causal estimate.

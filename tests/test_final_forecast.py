@@ -148,7 +148,7 @@ def test_seed_2026_replay_is_exact_and_epoch_contract_is_chronological():
     assert replay["scaler_hash_match"] is True
 
 
-def test_decision_and_figure_record_completed_phase_10_only():
+def test_decision_and_figure_record_completed_phase_10_and_hcp_gate():
     decision = json.loads(DECISION_PATH.read_text(encoding="utf-8"))
     assert decision["phase"] == 10
     assert decision["selected_model"] == "lstm"
@@ -156,5 +156,7 @@ def test_decision_and_figure_record_completed_phase_10_only():
     assert decision["statistical_superiority_claimed"] is False
     assert decision["forecast_generation_approved"] is True
     assert decision["output_contract"]["final_2024_forecast_generated"] is True
-    assert decision["hcp_projection_approved"] is False
+    assert decision["hcp_projection_approved"] is True
+    assert decision["hcp_projection_status"].startswith("completed under the approved Phase 11")
+    assert (REPO_ROOT / "outputs/predictions/hcp_2024_projections.csv").exists()
     assert FIGURE_PATH.stat().st_size > 50_000

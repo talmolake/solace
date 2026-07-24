@@ -19,6 +19,7 @@ The completed forecasting work includes:
 - a compact leakage-safe LSTM using the same 11 features and five folds;
 - a frozen, like-for-like final comparison with paired-error and statistical diagnostics;
 - metrics, predictions, diagnostic figures and review-ready feature and model-comparison reports.
+- a separately governed Botswana HCP linkage using seven official survey rounds, conditional 2024 projections and a two-page memo.
 
 The prototype deliberately excludes application infrastructure such as a frontend, API, database, authentication and dashboard. The repository does not recreate the upstream five-source cleaning and merge process because those raw files are not part of the approved scope.
 
@@ -40,7 +41,7 @@ Phase 9 selects the seed-2026 compact LSTM with qualified confidence. It has the
 
 The teammate-supplied notebook is preserved in `analysis/experiments/` as the initial model attempt. The authoritative `models/deep_learning_model.py` now satisfies the shared features, folds, leakage controls and output contract. This separates historical evidence from the executable model without rewriting the teammate's notebook.
 
-The final comparison and 2024 forecast are complete, with downstream use pending Team Solace review. The HCP analysis remains a separate blocker: the forecasting table contains price indicators, not approved education, employment, health, skills or productivity indicators.
+The final comparison, 2024 forecast and separate HCP linkage are complete, with downstream use pending Team Solace review. The HCP analysis uses approved Statistics Botswana labour-market evidence stored under `data/hcp/`; those fields remain outside the frozen forecasting table and model features.
 
 ## Deliverable map
 
@@ -60,6 +61,9 @@ The final comparison and 2024 forecast are complete, with downstream use pending
 | Model comparison report | `reports/final/model_comparison_report.pdf` | Five-page review draft |
 | Final forecast | `outputs/predictions/final_2024_forecast.csv` | Complete; 12 x 2 submission contract |
 | Final-fit audit | `outputs/metrics/final_2024_forecast_audit.csv` | Complete |
+| HCP source evidence | `data/hcp/` | Approved and source documented |
+| HCP linkage module | `models/hcp_linkage.py` | Complete; no forecast refit or actual 2024 HCP access |
+| HCP memo | `reports/final/hcp_linkage_memo.pdf` | Complete; two pages |
 
 ## Roadmap
 
