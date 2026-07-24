@@ -2,7 +2,7 @@
 
 **Team Solace - Botswana monthly food-price inflation prototype**
 
-> **Review status:** Draft generated from repository evidence. Team review, correction and approval are required before submission.
+> **Submission status:** Complete and submission-ready. The analytical findings and approved feature interface are retained unchanged.
 
 ## Executive summary
 
@@ -122,5 +122,3 @@ The leakage audit confirms positive target lags, past-only rolling windows, lag-
 | Final feature interface | `outputs/metrics/final_feature_decisions.csv`; `feature_dictionary.csv` |
 | Leakage controls | `outputs/metrics/leakage_audit.csv` |
 | Classical evidence | `outputs/metrics/classical_candidate_comparison.csv` |
-
-**Team review required:** confirm upstream source descriptions, Botswana-specific economic wording and the policy-rate provenance note before submission.

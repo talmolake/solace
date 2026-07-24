@@ -1,4 +1,4 @@
-"""Generate review-ready PDF drafts from repository Markdown reports."""
+"""Generate submission-ready PDF reports from repository Markdown sources."""
 
 from __future__ import annotations
 
@@ -275,7 +275,7 @@ def _page_frame(canvas, document) -> None:
     canvas.line(14 * mm, 13 * mm, PAGE_WIDTH - 14 * mm, 13 * mm)
     canvas.setFont("Helvetica", 6.8)
     canvas.setFillColor(MID_GREY)
-    canvas.drawString(14 * mm, 8.5 * mm, "DRAFT - TEAM REVIEW REQUIRED")
+    canvas.drawString(14 * mm, 8.5 * mm, "TEAM SOLACE | SUBMISSION-READY")
     canvas.drawRightString(
         PAGE_WIDTH - 14 * mm,
         8.5 * mm,

@@ -2,7 +2,7 @@
 
 **Team Solace - Botswana monthly food-price inflation prototype**
 
-> **Review status:** Phase 9 comparison complete. The compact LSTM using predefined seed 2026 is selected for Phase 10 review. No final 2024 forecast has been generated, and the paired evidence does not support a claim of statistical superiority.
+> The predefined seed-2026 compact LSTM was selected as the final forecasting model under the declared aggregate RMSE criterion. The paired evidence does not establish statistical superiority over SARIMA.
 
 ## Decision
 
@@ -18,6 +18,23 @@ Both approved implementations were frozen before comparison. The compact LSTM is
 ## Comparability gate
 
 The comparison passed every required gate: the same `bwa_food_inflation` target, five expanding-window outer folds, 12-month recursive horizons, 60 prediction keys, actual values and shared metric implementations. The prediction period is 2019-01 through 2023-12, both sources end in 2023-12, and neither result uses actual 2024 information. SARIMA is univariate; LSTM predictor construction is recursive and uses only lag-12 exogenous values known at each origin. Frozen source and prediction hashes are recorded in `model_selection_decision.json`.
+
+## Model architecture and training
+
+The SARIMA candidates use a non-seasonal integrated order with `d=1`, a 12-month seasonal cycle, compact autoregressive and moving-average terms, and recursive 12-month forecasts. Candidate selection uses training-only AIC inside each outer fold; validation targets do not influence specification choice. A separate forecast-safe SARIMAX challenge did not pass the declared parsimony rule.
+
+ADF and KPSS testing produced mixed evidence for stationarity in the inflation level, while both supported stationarity after first differencing. This justified the integrated order d=1 in the SARIMA candidates.
+
+The compact LSTM consumes 12 monthly feature rows, passes them through one recurrent layer and post-recurrent dropout, and maps the final hidden state to one scaled target through a linear output layer. Feature and target scalers are fitted on inner-training rows only. Adam optimisation uses mean-squared-error loss, mini-batches, gradient clipping, a 12-month recursive inner-validation tail for early stopping, and restoration of the best weights before each outer test.
+
+| LSTM setting | Value | LSTM setting | Value |
+|---|---:|---|---:|
+| Sequence length | 12 | LSTM layers | 1 |
+| Hidden units | 16 | Dropout | 0.2 |
+| Optimiser | Adam | Learning rate | 0.001 |
+| Weight decay | 0.0001 | Batch size | 16 |
+| Maximum epochs | 300 | Early-stopping patience | 20 |
+| Predefined seed | 2026 |  |  |
 
 <!-- PAGEBREAK -->
 
@@ -115,21 +132,21 @@ Training-only AIC selects `(1,1,1) x (1,0,0,12)` in three folds and `(1,1,0) x (
 
 ## Selection rule and conclusion
 
-Aggregate RMSE is primary because large misses matter for this forecast. LSTM seed 2026 leads that metric by 3.35%, wins three annual folds including 2023, and has corroborating high-inflation, volatility, bias and maximum-error advantages. These points support selecting the compact LSTM for Phase 10 review.
+Aggregate RMSE is primary because large misses matter for this forecast. LSTM seed 2026 leads that metric by 3.35%, wins three annual folds including 2023, and has corroborating high-inflation, volatility, bias and maximum-error advantages. These points support the predefined final selection under the declared criterion.
 
 The counterevidence remains material: SARIMA is slightly better on aggregate MAE and MASE, slightly better over 2022-2023 combined, approximately 20 times faster, and vastly simpler. The LSTM RMSE gain depends heavily on 2021; monthly wins are tied; both models fail residual independence; and the paired tests are inconclusive. The final selection is therefore qualified and should not be described as statistical superiority.
 
-## Remaining limitations and next gate
+Data-snooping protection is preserved: aggregate RMSE and seed 2026 were predefined; seeds 2027 and 2028 and the descriptive shock slices are sensitivity evidence only. They were not used to substitute the primary result, retune either model or search for a more favourable selection rule.
+
+## Remaining limitations
 
 - Only 60 paired months and five annual origins support the decision.
 - Shock and high-inflation slices are descriptive post-hoc evidence, not tuning criteria.
 - Both models under-predict the 2022 surge and weaken materially after 2020.
 - The LSTM has 1,873 trainable parameters versus 3-4 estimated SARIMA coefficients.
 - Three seeds provide limited sensitivity evidence rather than a full uncertainty analysis.
-- The selected LSTM has not been retrained on all eligible data and has not generated a 2024 forecast.
-
-> **Phase 10 gate:** Review `model_selection_decision.json` and approve the winning-forecast phase separately. This report does not authorize or contain the January-December 2024 forecast.
+- The approved 2024 forecast remains conditional on historical relationships continuing and does not quantify full predictive uncertainty.
 
 ## Reproducible evidence
 
-The comparison is generated by `models/compare_models.py` from `classical_backtest_predictions.csv` and `deep_learning_backtest_predictions.csv`. Review `model_comparison.csv`, `model_fold_comparison.csv`, `paired_error_analysis.csv` and `model_selection_decision.json` for exact values, hashes, thresholds, test configuration and limitations. The five-page PDF is generated with `python reports/generate_reports.py --report model-comparison`.
+The comparison is generated by `models/compare_models.py` from `classical_backtest_predictions.csv` and `deep_learning_backtest_predictions.csv`. The final seed-2026 fit and audited forecast are recorded in `final_2024_forecast_metadata.json` and `final_2024_forecast_audit.csv`. Review `model_comparison.csv`, `model_fold_comparison.csv`, `paired_error_analysis.csv` and `model_selection_decision.json` for exact values, hashes, thresholds, test configuration and limitations. The five-page PDF is generated with `python reports/generate_reports.py --report model-comparison`.

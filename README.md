@@ -1,6 +1,6 @@
 # Team Solace - Botswana food-price inflation prototype
 
-This repository contains a reproducible forecasting prototype for Botswana's monthly year-over-year food-CPI inflation. It preserves the full analytical journey from the separately audited merged dataset through EDA, feature design, chronological validation, classical and deep-learning model development, and review-ready reporting.
+This repository contains a reproducible forecasting prototype for Botswana's monthly year-over-year food-CPI inflation. It preserves the full analytical journey from the separately audited merged dataset through EDA, feature design, chronological validation, classical and deep-learning model development, and submission-ready reporting.
 
 The repository starts from, and does not rebuild the five raw sources, in [`data/monthly_master_descriptive.csv`](data/monthly_master_descriptive.csv). The forecasting dataset is frozen unless a verified defect is found.
 
@@ -13,11 +13,12 @@ The repository starts from, and does not rebuild the five raw sources, in [`data
 | Forecast-safe feature interface | Complete: 264 rows x 11 features |
 | Shared evaluation | Complete: five 12-month expanding-window folds |
 | Seasonal-naive and SARIMA evaluation | Complete |
-| Feature-engineering report | Four-page review draft complete |
+| Feature-engineering report | Complete and submission-ready |
 | Deep-learning model | Complete: compact leakage-safe LSTM with 60 common-fold predictions |
-| Final model comparison | Complete: primary-seed compact LSTM selected with qualified confidence |
-| 2024 forecast | Complete: seed-2026 LSTM, 12 recursive months, pending review |
-| Human-capital linkage | Complete: seven-round exploratory linkage and conditional 2024 projection |
+| Final model comparison | Complete |
+| 2024 forecast | Complete and approved |
+| Human-capital linkage | Complete and approved |
+| Final reports | Complete and submission-ready |
 
 The selected classical candidate is SARIMA with out-of-sample RMSE 4.368, MAE 3.113 and MASE 0.768. The predefined primary-seed LSTM records RMSE 4.221, MAE 3.141 and MASE 0.774 on the same 60 months. Phase 9 selects that compact LSTM because RMSE is the primary criterion and the supporting evidence is directionally favourable, but the decision is qualified: SARIMA has slightly better MAE and MASE, recent-period performance is a near tie, and paired tests do not establish statistical superiority. Phase 10 uses the frozen seed-2026 model contract to forecast 2024 without accessing actual 2024 targets or predictors.
 
@@ -87,7 +88,7 @@ Run these commands from the repository root and in this order. They are non-inte
    python models/compare_models.py
    ```
 
-   Expected result: comparability passes on exactly 60 shared months, the primary seed remains 2026, four comparison figures are written, and `forecast_generation_approved` remains `false`.
+   Expected result: comparability passes on exactly 60 shared months, the primary seed remains 2026, and four comparison figures are written. This comparison step records the historical Phase 9 forecast gate; step 9 then reproduces the approved final forecast.
 
 7. Regenerate the feature-engineering report PDF:
 
@@ -137,10 +138,10 @@ Run these commands from the repository root and in this order. They are non-inte
 
    The suite validates the completed Phase 10 forecast and Phase 11 HCP contracts.
 
-## Approval boundaries
+## Final governance boundaries
 
-- **Final forecast:** complete and reproducible, but remains subject to Team Solace review before downstream use.
-- **HCP projection:** complete as a separate, exploratory analysis dataset; it does not alter or extend the frozen forecasting data.
+- **Final forecast:** complete, approved and reproducible under the frozen seed-2026 model contract.
+- **HCP projection:** complete and approved as a separate exploratory analysis dataset; it does not alter or extend the frozen forecasting data.
 
 ## Repository structure
 
@@ -152,7 +153,7 @@ models/                evaluation framework, classical model and owned scaffolds
 outputs/figures/        retained EDA, classical and deep-learning diagnostic figures
 outputs/metrics/        validation, feature and model evidence
 outputs/predictions/    backtest predictions and the approved final 2024 forecast
-reports/                report source, PDF generator and review-ready drafts
+reports/                report source, PDF generator and submission-ready PDFs
 scripts/                repository-wide reproducibility verification
 tests/                  contracts for features, folds, models, reports and docs
 ```
@@ -201,4 +202,4 @@ The roadmap is:
 validated forecasting engine -> database and API -> decision-support dashboard
 ```
 
-All reports remain drafts until Team Solace reviews and approves them.
+The feature-engineering report, model-comparison report and HCP linkage memo are complete and submission-ready.
