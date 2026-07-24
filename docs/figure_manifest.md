@@ -23,7 +23,8 @@ Every retained figure supports a feature, model or reporting decision. EDA figur
 | `outputs/figures/comparison/fold_performance_comparison.png` | `models/compare_models.py` | Fold-level RMSE, MAE and MASE | Exposes the changing winner and later-period instability |
 | `outputs/figures/comparison/actual_vs_predictions.png` | `models/compare_models.py` | Actual values against both frozen forecasts | Shows common-month tracking, shock periods and large misses |
 | `outputs/figures/comparison/error_difference_over_time.png` | `models/compare_models.py` | SARIMA-minus-LSTM absolute-error difference | Shows the 30-30 monthly split and when each model wins |
+| `outputs/figures/comparison/final_2024_forecast.png` | `models/generate_best_forecast.py` | Observed history and final recursive 2024 forecast | Separates observations from the conditional forecast with a labelled boundary, line style and markers |
 
-The manifest contains 19 analytical PNGs. No HCP or final-2024-forecast figure is listed because no valid corresponding output exists. `.gitkeep` files are directory placeholders and are not analytical figures.
+The manifest contains 20 analytical PNGs. No HCP figure is listed because no valid corresponding output exists. `.gitkeep` files are directory placeholders and are not analytical figures.
 
 The diagram exports in `docs/diagrams/` are documentation visuals rather than empirical figures. Their `.mmd` sources remain authoritative and are linked from `docs/architecture.md`.

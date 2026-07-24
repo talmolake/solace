@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Team Solace is building a transparent prototype that forecasts Botswana's monthly year-over-year food-CPI inflation 12 months ahead. The current analytical endpoint is a January-December 2024 forecast produced by whichever of the classical and teammate-supplied deep-learning approaches wins an identical chronological evaluation.
+Team Solace has built a transparent prototype that forecasts Botswana's monthly year-over-year food-CPI inflation 12 months ahead. Its current analytical endpoint is the reviewed-model January-December 2024 forecast produced by the predefined seed-2026 compact LSTM after identical chronological evaluation against SARIMA.
 
 The repository is designed as a complete analytical record rather than a collection shaped only around submission upload slots. Source assumptions, rejected variables, model attempts, diagnostics, report drafts and unresolved blockers remain visible.
 
@@ -40,7 +40,7 @@ Phase 9 selects the seed-2026 compact LSTM with qualified confidence. It has the
 
 The teammate-supplied notebook is preserved in `analysis/experiments/` as the initial model attempt. The authoritative `models/deep_learning_model.py` now satisfies the shared features, folds, leakage controls and output contract. This separates historical evidence from the executable model without rewriting the teammate's notebook.
 
-The final comparison is complete. The 2024 forecast remains blocked until Team Solace reviews the Phase 9 decision and explicitly approves Phase 10. The HCP analysis is a separate blocker: the forecasting table contains price indicators, not approved education, employment, health, skills or productivity indicators.
+The final comparison and 2024 forecast are complete, with downstream use pending Team Solace review. The HCP analysis remains a separate blocker: the forecasting table contains price indicators, not approved education, employment, health, skills or productivity indicators.
 
 ## Deliverable map
 
@@ -58,7 +58,8 @@ The final comparison is complete. The 2024 forecast remains blocked until Team S
 | Final comparison engine | `models/compare_models.py` | Complete; no model refitting |
 | Model-selection decision | `outputs/metrics/model_selection_decision.json` | LSTM selected; forecast gate closed |
 | Model comparison report | `reports/final/model_comparison_report.pdf` | Five-page review draft |
-| Final forecast | `outputs/predictions/best_model_2024_forecast.csv` | Blocked scaffold |
+| Final forecast | `outputs/predictions/final_2024_forecast.csv` | Complete; 12 x 2 submission contract |
+| Final-fit audit | `outputs/metrics/final_2024_forecast_audit.csv` | Complete |
 
 ## Roadmap
 

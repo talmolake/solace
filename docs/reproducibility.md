@@ -20,8 +20,9 @@ The complete tested installation command is `python -m pip install --only-binary
 | 6 | `python models/compare_models.py` | Frozen inputs match; exactly 60 common months are compared; selection evidence and four figures are written without refitting |
 | 7 | `python reports/generate_reports.py --report feature-engineering` | Four-page feature report PDF regenerated |
 | 8 | `python reports/generate_reports.py --report model-comparison` | Five-page model-comparison report PDF regenerated |
-| 9 | `python scripts/verify_reproducibility.py` | Frozen hashes, ordered features, folds, comparison inputs and output contracts pass |
-| 10 | `python -m pytest -q -p no:cacheprovider` | Completed-phase tests pass; Phase 10 prediction tests skip while forecast approval is false |
+| 9 | `python models/generate_best_forecast.py` | Epoch 5 selected from the 2023 tail; all-history seed-2026 refit and exact replay produce 12 audited 2024 forecasts |
+| 10 | `python scripts/verify_reproducibility.py` | Frozen hashes, features, folds, comparison evidence and final-forecast contracts pass |
+| 11 | `python -m pytest -q -p no:cacheprovider` | All completed-phase tests, including the four active submission tests, pass |
 
 The EDA command runs the notebook non-interactively without changing the tracked notebook unless `--write` is explicitly provided. The runtime feature and model commands rely on Python modules, not manual notebook steps.
 
@@ -46,6 +47,8 @@ On 2026-07-23, the current repository was copied without Git metadata, virtual e
 The eight Phase 8 commands completed in order in the clean environment. The notebook executed 16 of 16 code cells; feature engineering produced 264 rows x 11 columns; the evaluation command produced five folds; and the classical pipeline reproduced RMSE 4.367543599987398 from 60 predictions. The LSTM reproduced RMSE 4.221096272458079, MAE 3.1410327387586787 and MASE 0.7735425264815792 from 60 predictions, with a fixed-seed replay maximum absolute forecast difference of 0.0. The feature report PDF regenerated, 53 manifest checks passed, and the final Phase 8 pytest run reported 37 passed with four approval-gated Phase 10 tests skipped. The Phase 9 record below is refreshed after its final validation run.
 
 On 2026-07-24, the Phase 9 additions were copied into a second clean repository directory and tested in a newly created Python 3.12 virtual environment. Because comparison and reporting consume the frozen model artifacts without importing PyTorch, the environment installed the pinned `requirements.txt` base set; the full CPU-Torch model pipeline remains covered by the preceding Phase 8 clean-environment record. `pip check` found no broken requirements. The clean copy reproduced the comparison with 60 paired months, seed 2026, LSTM selected, no statistical-superiority claim and the forecast gate closed; regenerated the five-page PDF; passed 84 manifest checks; and reported 15 focused comparison/document/report tests passed with four Phase 10 forecast tests skipped. The final full-suite run in the validated project environment reported 43 passed and the same four gated skips.
+
+On 2026-07-24, the complete Phase 10 repository was copied without Git metadata, virtual environments or caches into a third temporary directory. A new Python 3.12.13 virtual environment was created with system-site packages disabled. Slow package-index transfer required the official 228,499,609-byte MKL 2021.4.0 Windows wheel to be downloaded in resumable byte ranges; the assembled wheel matched PyPI's published SHA-256 `ceef3cafce4c009dd25f65d7ad0d833a0fbadc3d8903991ec92351fe5de1e718`. The pinned `requirements-dl.txt` graph then installed successfully, the documented wheel-only install command completed exactly as written, and `pip check` reported no broken requirements. From that clean copy, `models/generate_best_forecast.py` reproduced seed 2026, epoch 5, the 2023-12 cutoff, all 12 forecast months, exact replay and submission hash `ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4`, with both 2024-access flags false. The verifier passed 121 checks and the full suite reported 54 passed with zero skips or failures.
 
 ## Frozen hashes
 
@@ -103,12 +106,21 @@ All folds begin training in 2002-01 and use the `expanding-window recursive` str
 - Torch deterministic algorithms and one CPU thread are enforced. Fold 1 is retrained with seed 2026 and must reproduce all 12 forecasts within `1e-8`.
 - Feature and target scalers are fitted on inner-training rows only; the last 12 outer-training months are reserved for early stopping.
 - The final comparison uses no model-fitting randomness. Its 20,000-replicate moving-block bootstrap fixes seed 2029, uses 12-month blocks and reports the result as supporting evidence only.
+- The final fit uses seed 2026 for epoch selection, all-history retraining and a complete replay. Deterministic CPU algorithms and one Torch thread are enforced; model, scaler and forecast equality must all pass.
 
 ## Final-comparison contract
 
 `models/compare_models.py` verifies the frozen implementations and prediction files before calculating results. It requires the same target, five folds, forecast origins, 12-month horizons, prediction months and actual values; uses the shared `evaluate_predictions()` metric implementation; requires exactly 60 paired months from 2019-01 through 2023-12; and rejects any actual information after 2023-12. It does not refit either model or create a final forecast.
 
-The authoritative LSTM input is seed 2026. Seeds 2027 and 2028 are sensitivity evidence only. High-inflation and volatile-period slices use the 75th percentiles of actual inflation and absolute month-on-month actual change within the common comparison sample. The Diebold-Mariano-style diagnostic uses Newey-West/Bartlett autocorrelation handling with lag 11 and a 12-month horizon adjustment. The moving-block bootstrap uses the configuration recorded above. `outputs/metrics/model_selection_decision.json` records the complete configuration, frozen hashes, exact evidence and the separate `forecast_generation_approved: false` gate.
+The authoritative LSTM input is seed 2026. Seeds 2027 and 2028 are sensitivity evidence only. High-inflation and volatile-period slices use the 75th percentiles of actual inflation and absolute month-on-month actual change within the common comparison sample. The Diebold-Mariano-style diagnostic uses Newey-West/Bartlett autocorrelation handling with lag 11 and a 12-month horizon adjustment. The moving-block bootstrap uses the configuration recorded above. `outputs/metrics/model_selection_decision.json` preserves the complete Phase 9 evidence and records that forecast generation moved from blocked at the Phase 9 boundary to completed under the approved Phase 10 contract.
+
+## Final-forecast contract
+
+`models/generate_best_forecast.py` validates the frozen LSTM implementation, selection, seed, hyperparameters, feature order and authoritative data hash before fitting. The 2002-01 to 2022-12 rows select the stopping epoch against a recursive 2023-01 to 2023-12 validation tail; both selection scalers stop at 2022-12. The model is then reinitialised with seed 2026, feature and target scalers are fitted on all 264 rows from 2002-01 through 2023-12, and all 253 available sequences train for exactly the selected five epochs.
+
+The forecast is recursive from 2024-01 through 2024-12. Target lags and past-only rolling features use observed history followed by earlier forecasts; lag-12 external features map only to 2023-01 through 2023-12. The source table ends at 2023-12, and the audit explicitly records no actual 2024 target or predictor access. A second seed-2026 final fit must reproduce the model hash, scaler hash and forecasts with maximum absolute forecast difference no greater than `1e-8`.
+
+The final model state SHA-256 is `5fb20415ef1eb059d46d974a6d71b27be10b715d80114c6d149926cd9202d515`; the combined scaler SHA-256 is `d709254c254b12fd78b39e213e8b2665ab4f6a4a249aa41fbba0f8308c377da8`; and the submission canonical-text SHA-256 is `ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4`.
 
 ## Expected completed output shapes
 
@@ -132,8 +144,10 @@ The authoritative LSTM input is seed 2026. Seeds 2027 and 2028 are sensitivity e
 | `model_comparison.csv` | 2 x 19 |
 | `model_fold_comparison.csv` | 5 x 14 |
 | `paired_error_analysis.csv` | 60 x 20 |
+| `final_2024_forecast.csv` | 12 x 2 |
+| `final_2024_forecast_audit.csv` | 12 x 32 |
 
-`model_selection_decision.json` must contain the frozen comparison configuration, comparability result, selected model, aggregate and fold evidence, paired evidence and output contract. The review-ready `model_comparison_report.pdf` must contain exactly five pages. The 12-row winning forecast remains deliberately absent until Phase 10 is separately approved.
+`model_selection_decision.json` must contain the frozen comparison evidence plus the approved final-fit hashes, timestamp, output checksum and closed HCP gate. `final_2024_forecast_metadata.json` contains the epoch history, fitting periods, environment, feature-access audit and replay record. The review-ready `model_comparison_report.pdf` remains exactly five pages and describes model selection rather than presenting the 2024 values as observations.
 
 ## Output locations
 
@@ -141,4 +155,4 @@ Metrics live in `outputs/metrics/`, backtest and final predictions in `outputs/p
 
 ## Known reproduction boundary
 
-The raw five-source merge cannot be reproduced from this repository. The authoritative monthly file is separately audited and frozen. The winning-forecast command remains unavailable until Phase 10 approval, and HCP work remains unavailable until its separate data prerequisites are satisfied.
+The raw five-source merge cannot be reproduced from this repository. The authoritative monthly file is separately audited and frozen. The final forecast is conditional on historical relationships continuing and does not include a calibrated uncertainty interval. HCP work remains unavailable until its separate data prerequisites and approval are satisfied.

@@ -28,14 +28,16 @@ def test_reproducibility_manifest_matches_repository():
     assert len(passed) >= 30
 
 
-def test_readme_exposes_final_comparison_and_keeps_final_forecast_blocked():
+def test_readme_exposes_completed_final_forecast_and_keeps_hcp_blocked():
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "does not rebuild the five raw sources" in readme
     assert "python models/deep_learning_model.py" in readme
     assert "python models/compare_models.py" in readme
     assert "python reports/generate_reports.py --report model-comparison" in readme
+    assert "python models/generate_best_forecast.py" in readme
     assert "primary-seed compact LSTM selected with qualified confidence" in readme
-    assert "Winning-forecast command: blocked" in readme
+    assert "HCP projection" in readme
+    assert "final_2024_forecast.csv" in readme
     assert "python scripts/verify_reproducibility.py" in readme
 
 
@@ -45,7 +47,7 @@ def test_every_retained_analytical_figure_has_manifest_lineage():
         path.relative_to(REPO_ROOT).as_posix()
         for path in (REPO_ROOT / "outputs/figures").rglob("*.png")
     ]
-    assert len(retained) == 19
+    assert len(retained) == 20
     for relative_path in retained:
         assert relative_path in manifest
 

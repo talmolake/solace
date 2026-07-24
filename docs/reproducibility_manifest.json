@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "authoritative_data": {
     "path": "data/monthly_master_descriptive.csv",
     "sha256": "b10f5a9adce667bd4836cae3a28f890af2ba24eb50dc782394fe9a321354e150",
@@ -54,7 +54,8 @@
     "feature_engineering": "none",
     "classical_model": "deterministic optimizer; no random sampling",
     "deep_learning": "Python, NumPy and PyTorch seed 2026 for the primary run; stability seeds 2026, 2027 and 2028; deterministic CPU algorithms and one Torch thread",
-    "final_comparison": "no model fitting; moving-block bootstrap seed 2029"
+    "final_comparison": "no model fitting; moving-block bootstrap seed 2029",
+    "final_forecast": "seed 2026; deterministic CPU epoch selection, all-history refit and exact replay"
   },
   "deep_learning_runtime": {
     "python_version": "3.12.13",
@@ -81,7 +82,7 @@
     "bootstrap_replications": 20000,
     "bootstrap_seed": 2029,
     "selected_model": "lstm",
-    "forecast_generation_approved": false,
+    "forecast_generation_approved_at_phase9": false,
     "frozen_inputs": {
       "models/classical_model.py": "9bbebb1b10fa6d55241db9e9de62d546f8e4d6d96ab8f792274512c183e61af6",
       "models/deep_learning_model.py": "7bab4e27156ada753417068d0aa6ef0f35c63317bf616fee7ad4771aa8a89ab1",
@@ -96,6 +97,34 @@
     ],
     "report_path": "reports/final/model_comparison_report.pdf",
     "report_pages": 5
+  },
+  "final_forecast": {
+    "selected_model": "lstm",
+    "model_seed": 2026,
+    "data_cutoff": "2023-12",
+    "forecast_period": ["2024-01", "2024-12"],
+    "forecast_rows": 12,
+    "submission_columns": ["year_month", "forecast"],
+    "epoch_selection_training_period": ["2002-01", "2022-12"],
+    "epoch_selection_validation_period": ["2023-01", "2023-12"],
+    "selected_epoch": 5,
+    "final_training_period": ["2002-01", "2023-12"],
+    "final_scaler_fit_period": ["2002-01", "2023-12"],
+    "model_state_sha256": "5fb20415ef1eb059d46d974a6d71b27be10b715d80114c6d149926cd9202d515",
+    "feature_scaler_sha256": "22d17340f1341f242889d8dea42ce94e7ff14d379378b535025202a9dbe6fe42",
+    "target_scaler_sha256": "86b8b49a6321a81281c0b6c761f3fbf3b93bc198d13e5d5cce3b99c0131f3679",
+    "combined_scalers_sha256": "d709254c254b12fd78b39e213e8b2665ab4f6a4a249aa41fbba0f8308c377da8",
+    "submission_path": "outputs/predictions/final_2024_forecast.csv",
+    "submission_canonical_text_sha256": "ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4",
+    "audit_path": "outputs/metrics/final_2024_forecast_audit.csv",
+    "audit_shape": [12, 32],
+    "audit_canonical_text_sha256": "ead0f8af41c1a5892f3b7a623c2b5dd55be676ba1bba78fd5ea6423200f9cb85",
+    "metadata_path": "outputs/metrics/final_2024_forecast_metadata.json",
+    "figure_path": "outputs/figures/comparison/final_2024_forecast.png",
+    "actual_2024_target_access": false,
+    "actual_2024_predictor_access": false,
+    "replay_maximum_absolute_forecast_difference": 0.0,
+    "hcp_projection_approved": false
   },
   "expected_tabular_outputs": {
     "outputs/metrics/merge_validation_summary.csv": [22, 6],
@@ -115,7 +144,9 @@
     "outputs/predictions/deep_learning_backtest_predictions.csv": [60, 9],
     "outputs/metrics/model_comparison.csv": [2, 19],
     "outputs/metrics/model_fold_comparison.csv": [5, 14],
-    "outputs/metrics/paired_error_analysis.csv": [60, 20]
+    "outputs/metrics/paired_error_analysis.csv": [60, 20],
+    "outputs/predictions/final_2024_forecast.csv": [12, 2],
+    "outputs/metrics/final_2024_forecast_audit.csv": [12, 32]
   },
   "expected_json_outputs": {
     "outputs/metrics/deep_learning_summary_metrics.json": [
@@ -151,7 +182,25 @@
       "aggregate_metrics",
       "fold_metrics",
       "paired_error_summary",
-      "output_contract"
+      "output_contract",
+      "final_forecast",
+      "hcp_projection_approved"
+    ],
+    "outputs/metrics/final_2024_forecast_metadata.json": [
+      "status",
+      "selected_model",
+      "model_seed",
+      "data_cutoff",
+      "forecast_generation_timestamp_utc",
+      "configuration",
+      "features",
+      "epoch_selection",
+      "final_fit",
+      "feature_generation_audit",
+      "reproducibility",
+      "outputs",
+      "environment",
+      "limitations"
     ]
   }
 }

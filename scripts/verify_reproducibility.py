@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 
 import nbformat
+import numpy as np
 import pandas as pd
 from pypdf import PdfReader
 
@@ -16,7 +17,13 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from analysis.feature_engineering import build_features, load_merged_data  # noqa: E402
+from analysis.feature_engineering import (  # noqa: E402
+    EXOGENOUS_LAG,
+    FEATURE_NAMES,
+    build_features,
+    build_forecast_feature_row,
+    load_merged_data,
+)
 from models.evaluate_models import make_expanding_window_folds  # noqa: E402
 
 
@@ -246,9 +253,8 @@ def verify() -> list[str]:
                     "authoritative LSTM seed contract",
                 ),
                 (
-                    decision["forecast_generation_approved"]
-                    == comparison_spec["forecast_generation_approved"],
-                    "final forecast approval gate",
+                    comparison_spec["forecast_generation_approved_at_phase9"] is False,
+                    "historical Phase 9 forecast gate",
                 ),
                 (
                     configuration["bootstrap_seed"] == comparison_spec["bootstrap_seed"]
@@ -279,6 +285,162 @@ def verify() -> list[str]:
                 report_path.exists()
                 and len(PdfReader(report_path).pages) == comparison_spec["report_pages"],
                 "model-comparison report page count",
+            ),
+        ]
+    )
+
+    final_spec = manifest["final_forecast"]
+    submission_path = REPO_ROOT / final_spec["submission_path"]
+    audit_path = REPO_ROOT / final_spec["audit_path"]
+    metadata_path = REPO_ROOT / final_spec["metadata_path"]
+    final_figure_path = REPO_ROOT / final_spec["figure_path"]
+    submission = pd.read_csv(submission_path)
+    audit = pd.read_csv(audit_path)
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    expected_months = pd.period_range(
+        final_spec["forecast_period"][0], final_spec["forecast_period"][1], freq="M"
+    ).astype(str).tolist()
+    checks.extend(
+        [
+            (
+                list(submission.columns) == final_spec["submission_columns"],
+                "final forecast exact submission columns",
+            ),
+            (
+                submission["year_month"].tolist() == expected_months,
+                "final forecast exact month sequence",
+            ),
+            (
+                len(submission) == final_spec["forecast_rows"],
+                "final forecast row count",
+            ),
+            (
+                not submission.isna().any().any()
+                and not submission["year_month"].duplicated().any()
+                and pd.api.types.is_numeric_dtype(submission["forecast"]),
+                "final forecast completeness, uniqueness and numeric values",
+            ),
+            (
+                canonical_text_sha256(submission_path)
+                == final_spec["submission_canonical_text_sha256"],
+                "final forecast canonical SHA-256",
+            ),
+            (
+                list(audit.shape) == final_spec["audit_shape"],
+                "final forecast audit shape",
+            ),
+            (
+                canonical_text_sha256(audit_path)
+                == final_spec["audit_canonical_text_sha256"],
+                "final forecast audit canonical SHA-256",
+            ),
+            (
+                audit["feature_generation_status"].str.startswith("passed").all(),
+                "final forecast feature-generation status",
+            ),
+            (
+                not audit["actual_2024_target_access"].any()
+                and not audit["actual_2024_predictor_access"].any(),
+                "no actual 2024 audit access",
+            ),
+            (
+                audit["lag12_exogenous_source_month"].tolist()
+                == [str(pd.Period(month, freq="M") - EXOGENOUS_LAG) for month in expected_months],
+                "lag-12 exogenous month mapping",
+            ),
+            (
+                metadata["selected_model"] == final_spec["selected_model"]
+                and metadata["model_seed"] == final_spec["model_seed"]
+                and metadata["data_cutoff"] == final_spec["data_cutoff"],
+                "final forecast model, seed and cutoff",
+            ),
+            (
+                metadata["epoch_selection"]["selected_epoch"]
+                == final_spec["selected_epoch"]
+                and [
+                    metadata["epoch_selection"]["training_start"],
+                    metadata["epoch_selection"]["training_end"],
+                ]
+                == final_spec["epoch_selection_training_period"]
+                and [
+                    metadata["epoch_selection"]["validation_start"],
+                    metadata["epoch_selection"]["validation_end"],
+                ]
+                == final_spec["epoch_selection_validation_period"],
+                "final epoch-selection periods and selected epoch",
+            ),
+            (
+                [
+                    metadata["final_fit"]["training_start"],
+                    metadata["final_fit"]["training_end"],
+                ]
+                == final_spec["final_training_period"]
+                and [
+                    metadata["final_fit"]["scaler_fit_start"],
+                    metadata["final_fit"]["scaler_fit_end"],
+                ]
+                == final_spec["final_scaler_fit_period"],
+                "final training and scaler periods",
+            ),
+            (
+                metadata["final_fit"]["model_state_sha256"]
+                == final_spec["model_state_sha256"]
+                and metadata["final_fit"]["feature_scaler_sha256"]
+                == final_spec["feature_scaler_sha256"]
+                and metadata["final_fit"]["target_scaler_sha256"]
+                == final_spec["target_scaler_sha256"]
+                and metadata["final_fit"]["combined_scalers_sha256"]
+                == final_spec["combined_scalers_sha256"],
+                "final model and scaler hashes",
+            ),
+            (
+                metadata["reproducibility"]["replay_verified"] is True
+                and metadata["reproducibility"]["maximum_absolute_forecast_difference"]
+                == final_spec["replay_maximum_absolute_forecast_difference"],
+                "final seed-2026 replay",
+            ),
+            (
+                final_figure_path.exists() and final_figure_path.stat().st_size > 50_000,
+                "final forecast figure exists and is non-trivial",
+            ),
+        ]
+    )
+
+    target_history = features.y.copy()
+    target_history.index = pd.PeriodIndex(target_history.index, freq="M")
+    for row in audit.itertuples(index=False):
+        period = pd.Period(row.year_month, freq="M")
+        expected_features = build_forecast_feature_row(target_history, source, period)
+        recorded_features = np.asarray(
+            [getattr(row, f"feature__{name}") for name in FEATURE_NAMES], dtype=float
+        )
+        checks.append(
+            (
+                np.allclose(recorded_features, expected_features.to_numpy(dtype=float), atol=1e-12),
+                f"recursive feature replay: {period}",
+            )
+        )
+        target_history.loc[period] = float(row.forecast)
+
+    checks.extend(
+        [
+            (
+                decision["phase"] == 10
+                and decision["forecast_generation_approved"] is True
+                and decision["output_contract"]["final_2024_forecast_generated"] is True,
+                "completed Phase 10 decision contract",
+            ),
+            (
+                decision["final_forecast"]["submission_canonical_text_sha256"]
+                == final_spec["submission_canonical_text_sha256"]
+                and decision["final_forecast"]["model_state_sha256"]
+                == final_spec["model_state_sha256"],
+                "decision final forecast hashes",
+            ),
+            (
+                decision["hcp_projection_approved"]
+                == final_spec["hcp_projection_approved"],
+                "HCP approval gate remains closed",
             ),
         ]
     )

@@ -19,8 +19,8 @@ flowchart LR
     H --> I
     I --> J["Phase 9 frozen comparison<br/>paired errors and diagnostics"]
     J --> K["Seed-2026 compact LSTM selected<br/>qualified confidence"]
-    K -. "Phase 10 approval required" .-> L["12-month 2024 forecast"]
-    L --> M["Separate HCP analysis<br/>approved indicators required"]
+    K --> L["Phase 10 seed-2026 final fit<br/>12-month 2024 forecast"]
+    L -. "separate approval and data required" .-> M["Separate HCP analysis"]
 ```
 
 The authoritative Mermaid source is [`diagrams/forecast_pipeline.mmd`](diagrams/forecast_pipeline.mmd), with a report-ready export at [`diagrams/forecast_pipeline.svg`](diagrams/forecast_pipeline.svg).
@@ -60,6 +60,7 @@ The authoritative Mermaid source is [`diagrams/system_layers.mmd`](diagrams/syst
 | Classical model | `models/classical_model.py` | Benchmark, compact SARIMA selection and diagnostics |
 | Deep learning | `models/deep_learning_model.py` | Compact LSTM, training-only scaling, inner early stopping, fixed-seed checks and recursive backtests |
 | Final comparison | `models/compare_models.py` | Frozen-input validation, paired analysis, supporting statistical tests, model selection and four figures |
+| Final forecast | `models/generate_best_forecast.py` | Chronological epoch selection, all-history refit, recursive 2024 forecast, audit, hashes and replay |
 | Evidence | `outputs/metrics/`, `outputs/predictions/`, `outputs/figures/` | Machine-readable results and diagnostics |
 | Reporting | `reports/`, `reports/generate_reports.py` | Review drafts generated from repository evidence |
 | Verification | `scripts/verify_reproducibility.py`, `tests/` | Hash, shape, leakage, model and documentation checks |
@@ -68,4 +69,4 @@ The authoritative Mermaid source is [`diagrams/system_layers.mmd`](diagrams/syst
 
 The data layer is immutable by default. A verified source defect requires an explicit hash update, a rerun of downstream evidence and team review. Future HCP inputs belong to a separate dataset and analysis path.
 
-The supplied LSTM notebook remains immutable experimental evidence. The authoritative module owns the contract-compliant implementation and uses the same shared features, folds and metrics as the classical family. Phase 9 selects the predefined seed-2026 compact LSTM with qualified confidence; final forecast generation remains a separate Phase 10 approval gate.
+The supplied LSTM notebook remains immutable experimental evidence. The authoritative module owns the contract-compliant implementation and uses the same shared features, folds and metrics as the classical family. Phase 9 selects the predefined seed-2026 compact LSTM with qualified confidence; Phase 10 generates its audited 2024 forecast without changing that selection. HCP projection remains a separate approval gate.

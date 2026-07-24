@@ -74,7 +74,7 @@ def test_fold_and_paired_evidence_preserve_mixed_result():
     assert paired["recent_period_2022_2023"].sum() == 24
 
 
-def test_decision_uses_primary_seed_and_keeps_forecast_gate_closed():
+def test_decision_uses_primary_seed_and_preserves_qualified_selection():
     decision = _decision()
     assert decision["comparability"]["passed"] is True
     assert decision["comparability"]["maximum_actual_difference"] == 0.0
@@ -84,7 +84,9 @@ def test_decision_uses_primary_seed_and_keeps_forecast_gate_closed():
     assert decision["lstm_seed_sensitivity"]["best_seed_not_used_for_selection"] is True
     assert decision["selected_model"] == "lstm"
     assert decision["statistical_superiority_claimed"] is False
-    assert decision["forecast_generation_approved"] is False
+    assert decision["forecast_generation_approved"] is True
+    assert decision["phase"] == 10
+    assert decision["output_contract"]["final_2024_forecast_generated"] is True
     dm = decision["paired_statistical_evidence"]["dm_style_test"]
     bootstrap = decision["paired_statistical_evidence"]["moving_block_bootstrap"]
     assert np.isclose(dm["two_sided_p_value"], 0.5292852102885699)
@@ -94,7 +96,7 @@ def test_decision_uses_primary_seed_and_keeps_forecast_gate_closed():
     assert bootstrap["interval_excludes_zero"] is False
 
 
-def test_four_comparison_figures_are_report_ready():
+def test_comparison_figures_are_report_ready():
     expected = {
         "model_metric_comparison.png",
         "fold_performance_comparison.png",
@@ -102,5 +104,5 @@ def test_four_comparison_figures_are_report_ready():
         "error_difference_over_time.png",
     }
     observed = {path.name for path in FIGURES_DIR.glob("*.png")}
-    assert observed == expected
+    assert observed == expected | {"final_2024_forecast.png"}
     assert all((FIGURES_DIR / name).stat().st_size > 10_000 for name in expected)

@@ -98,3 +98,13 @@ The selected model is the compact seed-2026 LSTM, with qualified confidence. Agg
 ## Remaining limitations
 
 The monthly sample is small for deep learning. Five annual folds provide only five independent horizon-level comparisons. Structural shifts after 2020 dominate errors, lag-12 exogenous inputs may miss shorter transmission, and pooled residual diagnostics combine forecast origins. The high-inflation and volatility thresholds are descriptive, post-evaluation slices rather than independent confirmation. The comparison cannot rule out practical equivalence, and a later 2024 forecast should be presented with these limitations rather than as proof that the LSTM universally dominates SARIMA.
+
+## Phase 10: final fitting and 2024 forecast
+
+The Phase 9 model-selection decision and seed-2026 LSTM configuration were frozen. The final procedure reserved 2023-01 through 2023-12 as a chronological internal validation tail. Feature and target scalers were fitted only on 2002-01 through 2022-12, and recursive validation selected epoch 5 after evaluating 25 epochs; the best validation-tail RMSE was 4.366. The model was then reinitialised with seed 2026, both scalers were refitted on all 264 feature rows through 2023-12, and all 253 available sequences were trained for exactly five epochs.
+
+The final model state hash is `5fb20415ef1eb059d46d974a6d71b27be10b715d80114c6d149926cd9202d515`; the combined feature-and-target scaler hash is `d709254c254b12fd78b39e213e8b2665ab4f6a4a249aa41fbba0f8308c377da8`. A complete reinitialisation and replay reproduced the model hash, scaler hash and all 12 forecasts exactly, with maximum absolute difference 0.0.
+
+The recursive forecast covers 2024-01 through 2024-12 and declines from 10.168 to 6.994 percentage points. Target lags and rolling features use observed values through 2023-12 followed only by earlier recursive forecasts. Every lag-12 exogenous value maps to the corresponding 2023 month; no 2024 target or external observation is present in the source or accessed by the command. The canonical-text SHA-256 of the two-column submission is `ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4`.
+
+The result is shareable only with caveats. Model-selection confidence remains qualified; statistical superiority over SARIMA was not established; residual autocorrelation remains; both models under-predicted the 2022 shock; seed sensitivity remains; and unprecedented shocks cannot be represented reliably. The 2024 path is conditional on historical relationships continuing and is not an observed series or a calibrated uncertainty interval.

@@ -1,34 +1,16 @@
-"""
-Sanity check on the final predictions CSV before submission.
-Run: pytest tests/test_prediction_format.py
-"""
+"""Submission-schema checks for the approved Phase 10 forecast."""
 
-import json
 from pathlib import Path
 
 import pandas as pd
-import pytest
-
-PREDICTIONS_PATH = "outputs/predictions/best_model_2024_forecast.csv"
-MODEL_DECISION_PATH = Path("outputs/metrics/model_selection_decision.json")
 
 
-def phase_10_not_approved() -> bool:
-    if not MODEL_DECISION_PATH.exists():
-        return True
-    decision = json.loads(MODEL_DECISION_PATH.read_text(encoding="utf-8"))
-    return not decision.get("forecast_generation_approved", False)
-
-
-pytestmark = pytest.mark.skipif(
-    phase_10_not_approved(),
-    reason="Phase 10 is blocked until the reviewed model decision approves forecasting",
-)
+PREDICTIONS_PATH = Path("outputs/predictions/final_2024_forecast.csv")
+EXPECTED_MONTHS = [f"2024-{month:02d}" for month in range(1, 13)]
 
 
 def test_file_exists():
-    import os
-    assert os.path.exists(PREDICTIONS_PATH), "Predictions CSV is missing"
+    assert PREDICTIONS_PATH.exists(), "Predictions CSV is missing"
 
 
 def test_has_twelve_rows():
@@ -38,10 +20,12 @@ def test_has_twelve_rows():
 
 def test_covers_2024():
     df = pd.read_csv(PREDICTIONS_PATH)
-    months = pd.to_datetime(df["month"]).dt.year.unique()
-    assert list(months) == [2024], f"Expected only 2024 dates, got {months}"
+    assert list(df.columns) == ["year_month", "forecast"]
+    assert df["year_month"].tolist() == EXPECTED_MONTHS
+    assert not df["year_month"].duplicated().any()
 
 
 def test_no_missing_values():
     df = pd.read_csv(PREDICTIONS_PATH)
     assert df.isnull().sum().sum() == 0, "Predictions CSV has missing values"
+    assert pd.api.types.is_numeric_dtype(df["forecast"])

@@ -1,15 +1,15 @@
 {
-  "schema_version": 1,
-  "phase": 9,
-  "status": "comparison_complete_pending_forecast_approval",
+  "schema_version": 2,
+  "phase": 10,
+  "status": "final_2024_forecast_complete_pending_review",
   "implementations_frozen": true,
   "selected_model": "lstm",
   "selected_model_display_name": "compact LSTM",
   "authoritative_lstm_seed": 2026,
   "statistical_superiority_claimed": false,
   "selection_confidence": "qualified; directional advantage with material uncertainty",
-  "forecast_generation_approved": false,
-  "forecast_generation_status": "blocked pending review and Phase 10 approval",
+  "forecast_generation_approved": true,
+  "forecast_generation_status": "completed under the approved Phase 10 contract",
   "primary_criterion": "aggregate RMSE over the 60 common out-of-sample months",
   "selection_rule": "Use aggregate RMSE first because large misses matter, then require the choice to remain credible under MAE, MASE, fold and recent performance, residuals, stability, reproducibility and complexity. Statistical tests are supporting only.",
   "aggregate_rmse_relative_improvement_of_lstm": 0.03353082211468753,
@@ -145,7 +145,11 @@
     "Both models deteriorate in 2022-2023 and retain strong residual autocorrelation.",
     "The LSTM aggregate RMSE advantage is not uniform and depends heavily on its 2021 fold improvement.",
     "The LSTM is sensitive to random initialisation across only three tested seeds.",
-    "The selected winner has not yet been retrained for, or used to generate, the 2024 forecast."
+    "Model-selection confidence remains qualified; statistical superiority over SARIMA was not established.",
+    "Both model families retain residual autocorrelation and under-predicted the 2022 shock.",
+    "The LSTM remains sensitive to random initialisation despite using the predefined seed 2026.",
+    "Unprecedented 2024 shocks cannot be represented reliably by historical relationships.",
+    "The 2024 forecast is conditional on historical relationships continuing."
   ],
   "comparison_configuration": {
     "authoritative_lstm_seed": 2026,
@@ -458,6 +462,34 @@
     "model_fold_comparison_rows": 5,
     "paired_error_analysis_rows": 60,
     "comparison_figures": 4,
-    "final_2024_forecast_generated": false
+    "final_2024_forecast_generated": true,
+    "final_2024_forecast_rows": 12,
+    "final_2024_forecast_columns": [
+      "year_month",
+      "forecast"
+    ]
+  },
+  "hcp_projection_approved": false,
+  "hcp_projection_status": "blocked pending separate review and approval",
+  "final_forecast": {
+    "selected_model": "lstm",
+    "model_seed": 2026,
+    "data_cutoff": "2023-12",
+    "selected_epoch": 5,
+    "scaler_fit_period": [
+      "2002-01",
+      "2023-12"
+    ],
+    "model_state_sha256": "5fb20415ef1eb059d46d974a6d71b27be10b715d80114c6d149926cd9202d515",
+    "combined_scalers_sha256": "d709254c254b12fd78b39e213e8b2665ab4f6a4a249aa41fbba0f8308c377da8",
+    "forecast_generation_timestamp_utc": "2026-07-24T01:26:02Z",
+    "submission_path": "outputs/predictions/final_2024_forecast.csv",
+    "submission_canonical_text_sha256": "ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4",
+    "audit_path": "outputs/metrics/final_2024_forecast_audit.csv",
+    "figure_path": "outputs/figures/comparison/final_2024_forecast.png",
+    "replay_verified": true,
+    "maximum_absolute_replay_difference": 0.0,
+    "actual_2024_target_access": false,
+    "actual_2024_predictor_access": false
   }
 }
