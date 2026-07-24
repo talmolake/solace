@@ -1,204 +1,235 @@
-# Team Solace - Botswana food-price inflation prototype
+# Team Solace — Botswana Food-Price Inflation Forecasting
 
-This repository contains a reproducible forecasting prototype for Botswana's monthly year-over-year food-CPI inflation. It preserves the full analytical journey from the separately audited merged dataset through EDA, feature design, chronological validation, classical and deep-learning model development, and review-ready reporting.
+This repository contains Team Solace's Phase 1 solution for forecasting Botswana's monthly year-on-year food-price inflation for January to December 2024.
 
-The repository starts from, and does not rebuild the five raw sources, in [`data/monthly_master_descriptive.csv`](data/monthly_master_descriptive.csv). The forecasting dataset is frozen unless a verified defect is found.
+The project includes the two model implementations required for submission:
 
-## Current status
+1. **Classical model:** Seasonal ARIMA (SARIMA)
+2. **Deep-learning model:** Long Short-Term Memory network (LSTM)
 
-| Component | Status |
-|---|---|
-| Merged-data audit | Complete |
-| Executed EDA | Complete |
-| Forecast-safe feature interface | Complete: 264 rows x 11 features |
-| Shared evaluation | Complete: five 12-month expanding-window folds |
-| Seasonal-naive and SARIMA evaluation | Complete |
-| Feature-engineering report | Four-page review draft complete |
-| Deep-learning model | Complete: compact leakage-safe LSTM with 60 common-fold predictions |
-| Final model comparison | Complete: primary-seed compact LSTM selected with qualified confidence |
-| 2024 forecast | Complete: seed-2026 LSTM, 12 recursive months, pending review |
-| Human-capital linkage | Complete: seven-round exploratory linkage and conditional 2024 projection |
+Both models are evaluated on the same five expanding-window validation folds, each with a 12-month recursive forecast horizon.
 
-The selected classical candidate is SARIMA with out-of-sample RMSE 4.368, MAE 3.113 and MASE 0.768. The predefined primary-seed LSTM records RMSE 4.221, MAE 3.141 and MASE 0.774 on the same 60 months. Phase 9 selects that compact LSTM because RMSE is the primary criterion and the supporting evidence is directionally favourable, but the decision is qualified: SARIMA has slightly better MAE and MASE, recent-period performance is a near tie, and paired tests do not establish statistical superiority. Phase 10 uses the frozen seed-2026 model contract to forecast 2024 without accessing actual 2024 targets or predictors.
+## Model implementations
+
+### 1. Classical model — SARIMA
+
+**Implementation file**
+
+[`models/classical_model.py`](models/classical_model.py)
+
+This script evaluates:
+
+- A seasonal-naive benchmark
+- Several SARIMA candidates
+- A forecast-safe SARIMAX candidate using lagged external variables
+
+The final classical model is selected using training-only information within each validation fold.
+
+**Run the classical model**
+
+```bash
+python analysis/feature_engineering.py
+python models/evaluate_models.py
+python models/classical_model.py
+```
+
+**Expected output**
+
+- Five expanding-window validation folds
+- 60 monthly out-of-sample predictions
+- Classical-model metrics and diagnostic files in:
+  - `outputs/metrics/`
+  - `outputs/predictions/`
+  - `outputs/figures/`
+
+### 2. Deep-learning model — LSTM
+
+**Implementation file**
+
+[`models/deep_learning_model.py`](models/deep_learning_model.py)
+
+The LSTM uses:
+
+- 12-month input sequences
+- One LSTM layer
+- 16 hidden units
+- Dropout of 0.2
+- Adam optimiser
+- Learning rate of 0.001
+- Batch size of 16
+- Primary random seed of 2026
+
+Feature and target scalers are fitted using training data only. Early stopping is based on a chronological validation tail, and forecasts are produced recursively.
+
+**Run the LSTM**
+
+```bash
+python analysis/feature_engineering.py
+python models/evaluate_models.py
+python models/deep_learning_model.py
+```
+
+**Expected output**
+
+- Five expanding-window validation folds
+- 60 monthly out-of-sample predictions
+- Seed-sensitivity and deterministic-replay results
+- Deep-learning metrics and diagnostic files in:
+  - `outputs/metrics/`
+  - `outputs/predictions/`
+  - `outputs/figures/`
+
+On the tested CPU environment, the full LSTM run may take several minutes.
 
 ## Environment setup
 
-Python 3.11 or 3.12 is supported. From the repository root:
+Python 3.11 or 3.12 is supported.
 
-```text
+Create a virtual environment:
+
+```bash
 python -m venv .venv
 ```
 
-Activate the environment on Windows with `.venv\Scripts\activate`, or on POSIX with `source .venv/bin/activate`. Install the complete classical and deep-learning pipeline with one command:
+Activate it on Windows:
 
-```text
+```bash
+.venv\Scripts\activate
+```
+
+Activate it on macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install all dependencies, including PyTorch:
+
+```bash
 python -m pip install --only-binary=:all: -r requirements-dl.txt
 ```
 
-`requirements-dl.txt` references `requirements.txt`, adds PyTorch's official CPU wheel index and pins `torch==2.3.1+cpu`. A separate base installation is therefore unnecessary. Use `requirements.txt` alone only for EDA, features, classical modelling and reports without the LSTM.
+`requirements-dl.txt` includes the packages in `requirements.txt` and adds the pinned CPU build of PyTorch used by the LSTM model.
 
-## Reproduce completed results
+## Compare the two models
 
-Run these commands from the repository root and in this order. They are non-interactive and have been tested in a fresh virtual environment.
+After both model scripts have completed, run:
 
-1. Execute the preserved EDA notebook without rewriting it:
+```bash
+python models/compare_models.py
+```
 
-   ```text
-   python analysis/run_eda.py
-   ```
+This compares SARIMA and LSTM using the same 60 validation months and reports RMSE, MAE, MASE, fold-level performance, residual diagnostics and paired-error evidence.
 
-   This executes all 16 code cells and regenerates the EDA metrics and decision-relevant figures. Add `--write` only when the team intentionally wants to refresh the tracked notebook outputs.
+## Final model results
 
-2. Rebuild the forecast-safe feature metadata:
+| Model | RMSE | MAE | MASE |
+|---|---:|---:|---:|
+| SARIMA | 4.368 | 3.113 | 0.768 |
+| LSTM, seed 2026 | 4.221 | 3.141 | 0.774 |
 
-   ```text
-   python analysis/feature_engineering.py
-   ```
+The LSTM was selected because RMSE was the primary model-selection metric and it achieved the lower aggregate RMSE.
 
-   Expected interface: 264 rows, 11 ordered features and 264 target observations.
+The decision remains qualified because:
 
-3. Rebuild the shared chronological fold definition:
+- SARIMA achieved slightly lower MAE and MASE.
+- Each model recorded lower absolute error in 30 of the 60 validation months.
+- Paired statistical tests did not establish a significant difference.
+- Both models under-predicted the 2022 inflation surge.
 
-   ```text
-   python models/evaluate_models.py
-   ```
+## Generate the final 2024 forecast
 
-   This command defines the common evaluation contract; it does not claim to compare an unavailable LSTM.
+Run:
 
-4. Re-run the seasonal-naive, SARIMA and forecast-safe SARIMAX evaluation:
+```bash
+python models/generate_best_forecast.py
+```
 
-   ```text
-   python models/classical_model.py
-   ```
+The final submission file is written to:
 
-   Expected selected-model output: 60 backtest predictions across five annual folds.
+[`outputs/predictions/final_2024_forecast.csv`](outputs/predictions/final_2024_forecast.csv)
 
-5. Run the compact LSTM backtest, three-seed stability check and deterministic replay:
+It contains:
 
-   ```text
-   python models/deep_learning_model.py
-   ```
+- Two columns: `year_month` and `forecast`
+- Twelve rows covering January to December 2024
+- No actual 2024 target or predictor values
 
-   A successful run reports `model_name` as `lstm`, five folds, 60 validation observations and exact replay within tolerance, then writes the four required deep-learning result files and four diagnostic figures. On the tested CPU, the primary five folds take about 154 seconds and all three seeds plus replay take about 483 seconds. The command does not select a winner or forecast 2024.
+Expected SHA-256 checksum:
 
-6. Rebuild the frozen-model comparison and selection evidence without refitting either model:
+```text
+ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4
+```
 
-   ```text
-   python models/compare_models.py
-   ```
+## Main submission files
 
-   Expected result: comparability passes on exactly 60 shared months, the primary seed remains 2026, four comparison figures are written, and `forecast_generation_approved` remains `false`.
+| Deliverable | Repository path |
+|---|---|
+| Final 2024 forecast | `outputs/predictions/final_2024_forecast.csv` |
+| Feature Engineering Report | `reports/final/feature_engineering_report.pdf` |
+| Model Comparison Report | `reports/final/model_comparison_report.pdf` |
+| HCP Linkage Memo | `reports/final/hcp_linkage_memo.pdf` |
+| Historical HCP visualisation | `outputs/figures/hcp/historical_linkage.png` |
+| Forward HCP projection | `outputs/figures/hcp/hcp_2024_projection.png` |
 
-7. Regenerate the feature-engineering report PDF:
+## Reproducibility checks
 
-   ```text
-   python reports/generate_reports.py --report feature-engineering
-   ```
+Run:
 
-8. Regenerate the five-page final-model comparison PDF:
+```bash
+python scripts/verify_reproducibility.py
+```
 
-   ```text
-   python reports/generate_reports.py --report model-comparison
-   ```
+Expected result:
 
-9. Generate the approved January-December 2024 forecast, internal audit and review figure:
+```text
+174 checks passed
+```
 
-   ```text
-   python models/generate_best_forecast.py
-   ```
+Run the automated tests:
 
-   The command uses 2023 as the chronological epoch-selection tail, refits scalers and the final model through 2023-12, performs an exact seed-2026 replay and writes the two-column submission file. Expected selected epoch: 5; expected forecast checksum: `ccf7ac9af27a95353d7f22c8ed85992b3e6d214807b8ef32a66afa67d4723fb4`.
+```bash
+python -m pytest -q -p no:cacheprovider
+```
 
-10. Rebuild the separately governed Botswana HCP linkage, 2024 projections and three figures:
+Expected result:
 
-   ```text
-   python models/hcp_linkage.py
-   ```
-
-   The command validates the approved workbook, the seven exact Statistics Botswana survey rounds, three-month quarter alignment and the locked forecast checksum. It writes four historical evidence tables, five forecast aggregation rows, 16 conditional projection rows and three HCP figures. It does not refit the food-inflation model or access actual 2024 HCP outcomes.
-
-11. Regenerate the two-page HCP linkage memo:
-
-   ```text
-   python reports/generate_reports.py --report hcp
-   ```
-
-12. Verify hashes, feature names, folds, frozen comparison inputs and completed output shapes:
-
-   ```text
-   python scripts/verify_reproducibility.py
-   ```
-
-13. Run the repository tests:
-
-   ```text
-   python -m pytest -q -p no:cacheprovider
-   ```
-
-   The suite validates the completed Phase 10 forecast and Phase 11 HCP contracts.
-
-## Approval boundaries
-
-- **Final forecast:** complete and reproducible, but remains subject to Team Solace review before downstream use.
-- **HCP projection:** complete as a separate, exploratory analysis dataset; it does not alter or extend the frozen forecasting data.
+```text
+63 passed
+```
 
 ## Repository structure
 
 ```text
-analysis/              executed EDA notebook, automated runner and feature module
-data/                  frozen authoritative monthly forecasting dataset
-docs/                  project journey, architecture and reproducibility records
-models/                evaluation framework, classical model and owned scaffolds
-outputs/figures/        retained EDA, classical and deep-learning diagnostic figures
-outputs/metrics/        validation, feature and model evidence
-outputs/predictions/    backtest predictions and the approved final 2024 forecast
-reports/                report source, PDF generator and review-ready drafts
-scripts/                repository-wide reproducibility verification
-tests/                  contracts for features, folds, models, reports and docs
+analysis/              exploratory analysis and feature engineering
+data/                  validated monthly forecasting data and HCP inputs
+docs/                  methodology and reproducibility documentation
+models/                SARIMA, LSTM, forecast and HCP implementations
+outputs/figures/        analytical and diagnostic figures
+outputs/metrics/        feature, validation, model and HCP evidence
+outputs/predictions/    backtest outputs and final forecasts
+reports/final/          final submission reports
+scripts/                reproducibility verification
+tests/                  automated tests
+requirements.txt        base analytical dependencies
+requirements-dl.txt     complete environment including PyTorch
 ```
 
-## Key outputs
+## Scope and limitations
 
-- Feature evidence: `outputs/metrics/final_feature_decisions.csv`
-- Leakage controls: `outputs/metrics/leakage_audit.csv`
-- Validation folds: `outputs/metrics/evaluation_folds.csv`
-- Classical metrics: `outputs/metrics/classical_summary_metrics.json`
-- Classical predictions: `outputs/predictions/classical_backtest_predictions.csv`
-- Deep-learning metrics: `outputs/metrics/deep_learning_summary_metrics.json`
-- Deep-learning predictions: `outputs/predictions/deep_learning_backtest_predictions.csv`
-- Final comparison: `outputs/metrics/model_comparison.csv`
-- Fold comparison: `outputs/metrics/model_fold_comparison.csv`
-- Paired error evidence: `outputs/metrics/paired_error_analysis.csv`
-- Model-selection decision: `outputs/metrics/model_selection_decision.json`
-- Final 2024 submission: `outputs/predictions/final_2024_forecast.csv`
-- Final-fit audit: `outputs/metrics/final_2024_forecast_audit.csv`
-- Final-fit metadata: `outputs/metrics/final_2024_forecast_metadata.json`
-- Final forecast figure: `outputs/figures/comparison/final_2024_forecast.png`
-- HCP aligned evidence: `outputs/metrics/hcp_aligned_data.csv`
-- HCP statistical results: `outputs/metrics/hcp_regression_results.csv`
-- HCP 2024 projections: `outputs/predictions/hcp_2024_projections.csv`
-- HCP linkage memo: `reports/final/hcp_linkage_memo.pdf`
-- Feature report: `reports/final/feature_engineering_report.pdf`
-- Model comparison report: `reports/final/model_comparison_report.pdf`
-- Figure lineage: [`docs/figure_manifest.md`](docs/figure_manifest.md)
-- Machine-checkable manifest: [`docs/reproducibility_manifest.json`](docs/reproducibility_manifest.json)
+This repository focuses on forecasting, model comparison and exploratory human-capital linkage.
 
-## Documentation
+Important limitations include:
 
-- [`docs/project_overview.md`](docs/project_overview.md)
-- [`docs/data_and_feature_journey.md`](docs/data_and_feature_journey.md)
-- [`docs/model_development_log.md`](docs/model_development_log.md)
-- [`docs/architecture.md`](docs/architecture.md)
-- [`docs/reproducibility.md`](docs/reproducibility.md)
+- The modelling sample is small for deep learning.
+- Both models struggled during the 2022 inflation surge.
+- Residual autocorrelation remains in both models.
+- The selected LSTM's RMSE advantage is modest and statistically inconclusive.
+- The HCP analysis uses seven irregular survey rounds.
+- HCP projections are conditional scenarios, not causal forecasts.
 
-## Boundaries and roadmap
+## Team
 
-No frontend, API, database, authentication or dashboard is part of this prototype. HCP indicators are stored and analysed separately rather than silently joined into the frozen forecasting data.
+**Team Solace**
 
-The roadmap is:
-
-```text
-validated forecasting engine -> database and API -> decision-support dashboard
-```
-
-All reports remain drafts until Team Solace reviews and approves them.
+Deep Learning IndabaX Botswana Hackathon 2026

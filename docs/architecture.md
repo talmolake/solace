@@ -34,7 +34,7 @@ flowchart TB
         T["Transformation layer<br/>feature_engineering.py"]
         M["Model layer<br/>evaluation and model families"]
         E["Evidence layer<br/>metrics, predictions, figures"]
-        R["Review layer<br/>Markdown and draft PDFs"]
+        R["Review layer<br/>Markdown and final PDFs"]
         D --> T --> M --> E --> R
     end
     subgraph F["Future product layers"]
@@ -63,7 +63,7 @@ The authoritative Mermaid source is [`diagrams/system_layers.mmd`](diagrams/syst
 | Final forecast | `models/generate_best_forecast.py` | Chronological epoch selection, all-history refit, recursive 2024 forecast, audit, hashes and replay |
 | HCP linkage | `models/hcp_linkage.py`, `data/hcp/` | Approved source validation, exact-quarter alignment, sparse OLS evidence, sensitivity analysis and conditional projections |
 | Evidence | `outputs/metrics/`, `outputs/predictions/`, `outputs/figures/` | Machine-readable results and diagnostics |
-| Reporting | `reports/`, `reports/generate_reports.py` | Review drafts generated from repository evidence |
+| Reporting | `reports/`, `reports/generate_reports.py` | Submission-ready reports generated from repository evidence |
 | Verification | `scripts/verify_reproducibility.py`, `tests/` | Hash, shape, leakage, model and documentation checks |
 
 ## Data and ownership controls

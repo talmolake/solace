@@ -4,7 +4,7 @@
 
 Team Solace has built a transparent prototype that forecasts Botswana's monthly year-over-year food-CPI inflation 12 months ahead. Its current analytical endpoint is the reviewed-model January-December 2024 forecast produced by the predefined seed-2026 compact LSTM after identical chronological evaluation against SARIMA.
 
-The repository is designed as a complete analytical record rather than a collection shaped only around submission upload slots. Source assumptions, rejected variables, model attempts, diagnostics, report drafts and unresolved blockers remain visible.
+The repository is designed as a complete analytical record rather than a collection shaped only around submission upload slots. Source assumptions, rejected variables, model attempts, diagnostics, report development history and resolved review gates remain visible.
 
 ## Scope
 
@@ -18,7 +18,7 @@ The completed forecasting work includes:
 - a compact SARIMA search and a forecast-safe SARIMAX challenge;
 - a compact leakage-safe LSTM using the same 11 features and five folds;
 - a frozen, like-for-like final comparison with paired-error and statistical diagnostics;
-- metrics, predictions, diagnostic figures and review-ready feature and model-comparison reports.
+- metrics, predictions, diagnostic figures and submission-ready feature and model-comparison reports;
 - a separately governed Botswana HCP linkage using seven official survey rounds, conditional 2024 projections and a two-page memo.
 
 The prototype deliberately excludes application infrastructure such as a frontend, API, database, authentication and dashboard. The repository does not recreate the upstream five-source cleaning and merge process because those raw files are not part of the approved scope.
@@ -37,11 +37,11 @@ The seasonal-naive benchmark recorded RMSE 6.021, MAE 4.699 and MASE 1.153. The 
 
 Phase 9 selects the seed-2026 compact LSTM with qualified confidence. It has the lower primary RMSE and wins three of five folds including 2023, but SARIMA has slightly better MAE and MASE, their monthly absolute-error wins split 30-30, and neither the Diebold-Mariano-style diagnostic nor the moving-block bootstrap establishes statistical superiority. This is a documented model-selection decision, not a claim that the LSTM universally dominates SARIMA.
 
-## Ownership and blockers
+## Ownership and governance
 
 The teammate-supplied notebook is preserved in `analysis/experiments/` as the initial model attempt. The authoritative `models/deep_learning_model.py` now satisfies the shared features, folds, leakage controls and output contract. This separates historical evidence from the executable model without rewriting the teammate's notebook.
 
-The final comparison, 2024 forecast and separate HCP linkage are complete, with downstream use pending Team Solace review. The HCP analysis uses approved Statistics Botswana labour-market evidence stored under `data/hcp/`; those fields remain outside the frozen forecasting table and model features.
+The final comparison, 2024 forecast, reports and separate HCP linkage are complete and approved for submission. Downstream operational use remains subject to the stated model and policy caveats. The HCP analysis uses approved Statistics Botswana labour-market evidence stored under `data/hcp/`; those fields remain outside the frozen forecasting table and model features.
 
 ## Deliverable map
 
@@ -55,10 +55,10 @@ The final comparison, 2024 forecast and separate HCP linkage are complete, with 
 | Initial LSTM experiment | `analysis/experiments/featuresV2code.ipynb` | Preserved evidence |
 | Authoritative compact LSTM | `models/deep_learning_model.py` | Complete |
 | DL result contract | `outputs/metrics/deep_learning_result_contract.md` | Fulfilled |
-| Feature report PDF | `reports/final/feature_engineering_report.pdf` | Review draft |
+| Feature report PDF | `reports/final/feature_engineering_report.pdf` | Complete; maximum four pages |
 | Final comparison engine | `models/compare_models.py` | Complete; no model refitting |
-| Model-selection decision | `outputs/metrics/model_selection_decision.json` | LSTM selected; forecast gate closed |
-| Model comparison report | `reports/final/model_comparison_report.pdf` | Five-page review draft |
+| Model-selection decision | `outputs/metrics/model_selection_decision.json` | LSTM selected; approved forecast completed |
+| Model comparison report | `reports/final/model_comparison_report.pdf` | Complete; maximum five pages |
 | Final forecast | `outputs/predictions/final_2024_forecast.csv` | Complete; 12 x 2 submission contract |
 | Final-fit audit | `outputs/metrics/final_2024_forecast_audit.csv` | Complete |
 | HCP source evidence | `data/hcp/` | Approved and source documented |
