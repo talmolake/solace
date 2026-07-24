@@ -1,3 +1,3 @@
-model,rmse,mae
-classical,,
-deep_learning,,
+model_name,comparison_role,primary_seed,rmse,mae,mase,residual_mean,residual_standard_deviation,maximum_absolute_error,ljung_box_lag12_statistic,ljung_box_lag12_p_value,runtime_seconds,fold_rmse_mean,fold_rmse_standard_deviation,fold_rmse_coefficient_of_variation,model_complexity,parameter_count_min,parameter_count_max,parameter_count_basis
+sarima,frozen authoritative result,not applicable,4.367543599987398,3.1133358097880732,0.7684199688927791,1.0533073655827643,4.274399237169106,11.337980805116125,109.7337952233723,6.755252595123202e-18,7.856578499999159,3.6912317691784673,2.6101353231198754,0.7071177011734475,compact statistical model; training-only AIC choice among five candidates,3,4,estimated coefficients including innovation variance
+lstm,frozen authoritative result,2026,4.2210962724580785,3.1410327387586787,0.7735425264815792,0.5723602492029298,4.217404312940042,11.095001149896824,124.37970602043859,8.25025472201866e-21,153.68672009999864,3.593074744497019,2.4767588754805057,0.6893145986661677,one-layer 16-unit LSTM with dropout and linear output head,1873,1873,trainable neural-network parameters

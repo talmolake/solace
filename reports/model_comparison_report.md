@@ -1,98 +1,135 @@
-# Model Comparison Report
+# Final Model Comparison
 
 **Team Solace - Botswana monthly food-price inflation prototype**
 
-> **Review status:** Pre-handoff draft generated from repository evidence. Deep-learning results, the final comparison and the conclusion require teammate handoff and team approval.
+> **Review status:** Phase 9 comparison complete. The compact LSTM using predefined seed 2026 is selected for Phase 10 review. No final 2024 forecast has been generated, and the paired evidence does not support a claim of statistical superiority.
 
-## Scope and data
+## Decision
 
-This report compares forecasting approaches for Botswana's monthly year-over-year food-CPI inflation (`bwa_food_inflation`). The authoritative merged dataset covers January 2000 through December 2023 at one row per month. The target is structurally unavailable for the first 12 months because it is calculated as the 12-month percentage change in Botswana food CPI.
+Both approved implementations were frozen before comparison. The compact LSTM is selected because it has 3.35% lower aggregate RMSE, wins all three metrics in three of five folds, wins the latest 2023 fold, and performs better in the descriptive high-inflation and volatile subsets. The choice is qualified: SARIMA has slightly lower aggregate MAE and MASE, slightly better combined 2022-2023 performance, far lower complexity and runtime, and the monthly absolute-error wins split exactly 30-30.
 
-The shared feature interface starts in January 2002 after accounting for the target's structural gap and the longest lag or rolling window. It returns 264 complete rows with 11 forecast-safe candidates: target lags 1, 3, 6 and 12; prior 3- and 12-month means; prior 12-month standard deviation; and lag-12 BDI mean, Brent price, South Africa food inflation and Namibia food inflation. Rolling statistics are shifted before calculation. At each forecast origin, target features are updated recursively and exogenous values come from 12 months earlier, so actual future predictors are not used.
+| Model | RMSE | MAE | MASE | Residual mean | Max abs. error | Runtime | Parameters |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SARIMA | 4.368 | 3.113 | 0.768 | 1.053 | 11.338 | 7.9 s | 3-4 |
+| LSTM seed 2026 | 4.221 | 3.141 | 0.774 | 0.572 | 11.095 | 153.7 s | 1,873 |
 
-The selected classical model is univariate. Forecast-safe exogenous candidates were retained in the shared interface so that both modelling approaches can test them under identical availability rules, but their presence does not imply that they improve forecasts.
+![Aggregate RMSE, MAE and MASE](../outputs/figures/comparison/model_metric_comparison.png)
 
-## Shared validation and metrics
+## Comparability gate
 
-All models must use five expanding-window folds, each with a 12-month recursive forecast horizon and the following origins:
+The comparison passed every required gate: the same `bwa_food_inflation` target, five expanding-window outer folds, 12-month recursive horizons, 60 prediction keys, actual values and shared metric implementations. The prediction period is 2019-01 through 2023-12, both sources end in 2023-12, and neither result uses actual 2024 information. SARIMA is univariate; LSTM predictor construction is recursive and uses only lag-12 exogenous values known at each origin. Frozen source and prediction hashes are recorded in `model_selection_decision.json`.
 
-| Fold | Training period | Forecast origin | Validation period |
-|---:|---|---|---|
-| 1 | 2002-01 to 2018-12 | 2018-12 | 2019-01 to 2019-12 |
-| 2 | 2002-01 to 2019-12 | 2019-12 | 2020-01 to 2020-12 |
-| 3 | 2002-01 to 2020-12 | 2020-12 | 2021-01 to 2021-12 |
-| 4 | 2002-01 to 2021-12 | 2021-12 | 2022-01 to 2022-12 |
-| 5 | 2002-01 to 2022-12 | 2022-12 | 2023-01 to 2023-12 |
+<!-- PAGEBREAK -->
 
-The shared metrics are root mean squared error (RMSE), mean absolute error (MAE) and mean absolute scaled error (MASE). Each fold's MASE denominator is calculated only from that fold's training target using a 12-month seasonal-naive scale. MAPE is excluded because Botswana food inflation contains negative and near-zero values. Aggregate RMSE and MAE use all 60 out-of-sample predictions; aggregate MASE is the unweighted mean of the five equal-sized fold values.
+## Fold-level and recent performance
 
-Every submitted model must return the common prediction fields `model_name`, `fold`, `forecast_origin`, `prediction_month`, `actual`, `forecast`, `residual`, `runtime` and `status`.
+| Fold | Year | SARIMA RMSE | LSTM RMSE | RMSE winner | SARIMA MAE | LSTM MAE | MAE winner |
+|---:|---:|---:|---:|---|---:|---:|---|
+| 1 | 2019 | 1.050 | 1.838 | SARIMA | 0.813 | 1.811 | SARIMA |
+| 2 | 2020 | 0.779 | 0.471 | LSTM | 0.628 | 0.355 | LSTM |
+| 3 | 2021 | 5.101 | 4.158 | LSTM | 4.401 | 3.461 | LSTM |
+| 4 | 2022 | 6.544 | 6.773 | SARIMA | 5.180 | 5.771 | SARIMA |
+| 5 | 2023 | 4.982 | 4.724 | LSTM | 4.545 | 4.308 | LSTM |
 
-## Seasonal-naive benchmark
+All three metrics have the same fold winner. SARIMA wins 2019 and 2022; LSTM wins 2020, 2021 and 2023. The combined 2022-2023 window is a near tie: SARIMA RMSE 5.816 versus LSTM 5.839, so the 2023 LSTM win is not a uniformly stronger recent record.
 
-The benchmark predicts each month from the value 12 months earlier. Across all folds it recorded RMSE 6.021, MAE 4.699 and MASE 1.153. Performance weakened substantially during the later validation years: fold RMSE rose from 2.455 in 2019 and 2.471 in 2020 to 7.401 in 2022 and 9.745 in 2023. This is consistent with a seasonal benchmark struggling when the inflation regime shifts.
+![Fold performance comparison](../outputs/figures/comparison/fold_performance_comparison.png)
 
-## Classical model
+## Shock-period evidence and fold concentration
 
-### Architecture and hyperparameters
+| Slice | Months | SARIMA RMSE | LSTM RMSE | SARIMA MAE | LSTM MAE | RMSE winner |
+|---|---:|---:|---:|---:|---:|---|
+| High inflation: actual >= 9.882 | 15 | 7.190 | 6.816 | 6.396 | 6.014 | LSTM |
+| Volatile: monthly change >= 1.270 | 15 | 5.468 | 5.272 | 4.935 | 4.734 | LSTM |
+| Recent: 2022-2023 | 24 | 5.816 | 5.839 | 4.863 | 5.039 | SARIMA |
 
-The classical approach is a seasonal autoregressive integrated moving-average model with annual seasonality (SARIMA). Each fold chooses the lowest training-only AIC, with BIC as a tie-breaker, from five pre-specified compact candidates:
+The 2022-2023 folds contribute 70.9% of SARIMA and 76.6% of LSTM squared error. LSTM's net +75.5 advantage depends on +104.8 in 2021, partly offset by SARIMA wins in 2019 and 2022; the lead is directional, not broad dominance.
 
-- `(1,1,0) x (1,0,0,12)`
-- `(0,1,1) x (1,0,0,12)`
-- `(1,1,1) x (1,0,0,12)`
-- `(2,1,0) x (1,0,0,12)`
-- `(1,1,0) x (0,1,1,12)`
+<!-- PAGEBREAK -->
 
-All candidates use a first difference; the final candidate also tests seasonal differencing. Fits use no deterministic trend, a maximum of 200 iterations, and disabled stationarity and invertibility enforcement so that the compact training-only search can be compared consistently. The modal selected specification was `(1,1,1) x (1,0,0,12)`, selected in folds 1-3. Folds 4-5 selected `(1,1,0) x (1,0,0,12)`. All selected fits converged.
+## Paired error and statistical evidence
 
-The level stationarity evidence is mixed (ADF p=0.220; KPSS p=0.078), while the first difference is stationary under both tests (ADF p<0.001; KPSS p=0.100). This supports the use of first differencing but does not prove that one fixed specification is stable across economic regimes.
+Each model has lower absolute error in exactly 30 of the 60 common months; there are no ties. Positive differences below mean SARIMA has the larger absolute error and LSTM wins that month. The distribution alternates through time, with a few large improvements and losses rather than one model consistently winning every regime.
 
-### Training procedure and exogenous evidence
+![Monthly paired absolute-error difference](../outputs/figures/comparison/error_difference_over_time.png)
 
-At each origin, model selection and fitting use only the expanding training window, followed by a 12-step forecast. No validation observation is used for AIC selection or refitting. An additional SARIMAX candidate used the four forecast-safe lag-12 exogenous features. Those variables were standardised with training-fold means and standard deviations only.
+### Supporting tests
 
-The exogenous candidate was subject to a pre-declared parsimony rule: it had to improve aggregate RMSE by at least 2% and win at least three of five folds. It recorded RMSE 4.537 versus 4.368 for SARIMA, a 3.87% deterioration, and won only one fold. The exogenous specification was therefore rejected rather than treated as evidence that global or regional indicators necessarily improve this forecast.
+| Test | Dependence treatment | Result | Two-sided p-value | Interpretation |
+|---|---|---:|---:|---|
+| DM-style squared-error test | Newey-West/Bartlett HAC lag 11 plus 12-step small-sample correction | t = 0.633 | 0.529 | Not decisive |
+| Moving-block bootstrap | 12-month blocks, 20,000 replications, seed 2029 | 95% CI [-1.614, 4.858] | 0.387 | Interval includes zero |
 
-### Validation results
+The loss difference is SARIMA squared error minus LSTM squared error, so its positive mean of 1.258 favors LSTM. Both tests nevertheless include no difference as a plausible outcome. With 60 months and five forecast origins, these tests are supporting evidence only; the decision is not a claim that LSTM is statistically superior.
 
-The selected SARIMA recorded aggregate RMSE 4.368, MAE 3.113 and MASE 0.768, outperforming the seasonal-naive benchmark on all three measures. Fold RMSE was 1.050, 0.779, 5.101, 6.544 and 4.982 from 2019 through 2023. The large deterioration after 2020 shows that the aggregate result is not uniformly stable across time.
+### Largest misses
 
-| Model | RMSE | MAE | MASE | Status |
-|---|---:|---:|---:|---|
-| Seasonal naive | 6.021 | 4.699 | 1.153 | Completed benchmark |
-| Selected SARIMA | 4.368 | 3.113 | 0.768 | Completed classical candidate |
-| Deep learning | Pending teammate handoff | Pending teammate handoff | Pending teammate handoff | No valid outputs received |
+| Month | Actual | SARIMA forecast | LSTM forecast | SARIMA abs. error | LSTM abs. error | Lower error |
+|---|---:|---:|---:|---:|---:|---|
+| 2022-12 | 16.909 | 5.571 | 5.814 | 11.338 | 11.095 | LSTM |
+| 2022-10 | 15.793 | 5.780 | 5.887 | 10.013 | 9.906 | LSTM |
+| 2022-11 | 15.663 | 5.819 | 5.838 | 9.844 | 9.825 | LSTM |
+| 2021-05 | 12.556 | 3.026 | 4.015 | 9.530 | 8.541 | LSTM |
+| 2022-09 | 14.818 | 6.008 | 5.878 | 8.810 | 8.940 | SARIMA |
 
-### Residual diagnostics
+Both models materially under-predict the 2022 inflation surge. The selected LSTM reduces several shock-period misses but does not solve the regime-change problem.
 
-Across the 60 out-of-sample forecasts, SARIMA residuals have mean 1.053 percentage points and standard deviation 4.274 percentage points. The pooled Ljung-Box statistic at lag 12 is 109.734 with p<0.001, so residual autocorrelation remains. The residual plots also need to be interpreted with care because they combine forecasts made from five different origins. These diagnostics prevent a claim that the classical model fully captures the time-series structure.
+<!-- PAGEBREAK -->
 
-## Deep-learning sections pending teammate handoff
+## Forecast paths, residuals and stability
 
-- **Final DL architecture:** Pending teammate handoff; architecture claims will be added only after the supplied implementation is audited.
-- **DL hyperparameters:** Pending teammate handoff; no values are recorded in this draft.
-- **DL training results:** Pending teammate handoff; no metrics or performance claims are recorded.
-- **DL residual diagnostics:** Pending teammate handoff; no diagnostic results or figures are available.
-- **Final winner:** Pending identical-fold comparison after valid deep-learning outputs exist.
-- **Final conclusion:** Pending the evidence-based winner decision and team review.
+![Actual values and both model predictions](../outputs/figures/comparison/actual_vs_predictions.png)
 
-The handoff must demonstrate fixed seeds where applicable, training-only scaling, the same chronological folds and horizon, regularisation or early stopping, and the required prediction/output contract. The repository will audit compatibility before changing any teammate-owned implementation.
+| Diagnostic | SARIMA | LSTM seed 2026 | Interpretation |
+|---|---:|---:|---|
+| Residual mean | 1.053 | 0.572 | Both under-predict on average; LSTM bias is smaller |
+| Residual standard deviation | 4.274 | 4.217 | Similar dispersion |
+| Maximum absolute error | 11.338 | 11.095 | Both have a roughly 11-point maximum miss |
+| Ljung-Box lag-12 statistic | 109.734 | 124.380 | Strong remaining serial structure |
+| Ljung-Box lag-12 p-value | 6.76e-18 | 8.25e-21 | Reject residual independence for both |
 
-## Current interpretation and limitations
+Residual autocorrelation is not hidden: both p-values are extremely small, and the LSTM statistic is larger. Pooled residuals combine five forecast origins, but they still show that neither model captures all temporal structure.
 
-At this stage SARIMA is the selected **classical** candidate; it is not the final project winner. Its lower error than seasonal naive demonstrates useful predictive structure, but fold instability and residual autocorrelation remain material weaknesses. No classical-versus-deep-learning conclusion is possible yet.
+### LSTM seed sensitivity
 
-- Only five non-overlapping annual validation folds are available for a full 12-month horizon.
-- The 264-row modelling interface is small for a deep-learning model and places a premium on regularisation and honest validation.
-- Structural shifts after 2020 materially worsen both baseline and SARIMA errors.
-- Lag-12 exogenous values are forecast-safe but may miss shorter economic transmission delays.
-- Statistical associations do not establish causal transmission into Botswana food prices.
-- Combined residual diagnostics pool multiple forecast origins.
-- Runtime and complexity comparisons remain incomplete until deep-learning outputs are supplied.
+| Seed | Role | RMSE | MAE | MASE |
+|---:|---|---:|---:|---:|
+| 2026 | Predefined primary result | 4.221 | 3.141 | 0.774 |
+| 2027 | Sensitivity only | 3.663 | 2.881 | 0.708 |
+| 2028 | Sensitivity only | 4.258 | 3.292 | 0.807 |
 
-## Evidence files
+Three-seed RMSE mean is 4.047, standard deviation 0.272 and range 0.595. Seed 2027 is not substituted for the primary result. All three seed RMSEs are below SARIMA, but three seeds remain limited sensitivity evidence.
 
-The completed sections use `outputs/metrics/evaluation_folds.csv`, `seasonal_naive_fold_metrics.csv`, `classical_fold_metrics.csv`, `classical_candidate_comparison.csv`, `classical_summary_metrics.json`, `classical_hyperparameters.json`, `stationarity_results.csv`, and `outputs/predictions/classical_backtest_predictions.csv`. Classical figures are stored in `outputs/figures/classical/`.
+### SARIMA specification stability
 
-**Team review required:** verify the methodology wording, audit the teammate's deep-learning implementation, and approve the final comparison and conclusion before submission.
+Training-only AIC selects `(1,1,1) x (1,0,0,12)` in three folds and `(1,1,0) x (1,0,0,12)` in two; all fits converge. Changing specifications and severe late errors show that deterministic estimation does not imply regime stability.
+
+<!-- PAGEBREAK -->
+
+## Preserved development journey
+
+| Model | Initial approach | Problem discovered | Refinement made | Effect | Remaining limitation |
+|---|---|---|---|---|---|
+| SARIMA | Seasonal-naive benchmark followed by five compact SARIMA candidates | Annual persistence alone failed in shocks; forecast-safe SARIMAX did not pass the parsimony rule | Training-only AIC selection, first differencing and a separate safe-exogenous test | SARIMA beat seasonal naive and SARIMAX with RMSE 4.368 | Late-fold instability and residual autocorrelation remain |
+| LSTM | Notebook using an independent raw merge, machine path and one reused holdout | Validation, scaling, feature, best-weight and result-contract issues prevented like-for-like evidence | Shared frozen data/features/folds, inner validation, training-only scaling, restored best weights and fixed seeds | Primary seed RMSE improved to 4.221 on the common 60 months | Small sample, seed sensitivity, late-regime misses and residual autocorrelation remain |
+
+## Selection rule and conclusion
+
+Aggregate RMSE is primary because large misses matter for this forecast. LSTM seed 2026 leads that metric by 3.35%, wins three annual folds including 2023, and has corroborating high-inflation, volatility, bias and maximum-error advantages. These points support selecting the compact LSTM for Phase 10 review.
+
+The counterevidence remains material: SARIMA is slightly better on aggregate MAE and MASE, slightly better over 2022-2023 combined, approximately 20 times faster, and vastly simpler. The LSTM RMSE gain depends heavily on 2021; monthly wins are tied; both models fail residual independence; and the paired tests are inconclusive. The final selection is therefore qualified and should not be described as statistical superiority.
+
+## Remaining limitations and next gate
+
+- Only 60 paired months and five annual origins support the decision.
+- Shock and high-inflation slices are descriptive post-hoc evidence, not tuning criteria.
+- Both models under-predict the 2022 surge and weaken materially after 2020.
+- The LSTM has 1,873 trainable parameters versus 3-4 estimated SARIMA coefficients.
+- Three seeds provide limited sensitivity evidence rather than a full uncertainty analysis.
+- The selected LSTM has not been retrained on all eligible data and has not generated a 2024 forecast.
+
+> **Phase 10 gate:** Review `model_selection_decision.json` and approve the winning-forecast phase separately. This report does not authorize or contain the January-December 2024 forecast.
+
+## Reproducible evidence
+
+The comparison is generated by `models/compare_models.py` from `classical_backtest_predictions.csv` and `deep_learning_backtest_predictions.csv`. Review `model_comparison.csv`, `model_fold_comparison.csv`, `paired_error_analysis.csv` and `model_selection_decision.json` for exact values, hashes, thresholds, test configuration and limitations. The five-page PDF is generated with `python reports/generate_reports.py --report model-comparison`.

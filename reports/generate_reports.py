@@ -147,7 +147,7 @@ def _table_flowable(rows: list[list[str]], styles: dict[str, ParagraphStyle]) ->
     weights = []
     for column in range(column_count):
         longest = max(len(row[column]) for row in rows)
-        weights.append(min(max(longest, 12), 42))
+        weights.append(min(max(longest, 16), 42))
     total_weight = sum(weights)
     widths = [CONTENT_WIDTH * weight / total_weight for weight in weights]
     formatted = []
@@ -176,7 +176,7 @@ def _image_flowable(markdown_path: Path, image_reference: str) -> Image:
     image_path = (markdown_path.parent / image_reference).resolve()
     with PILImage.open(image_path) as source:
         width, height = source.size
-    display_width = min(CONTENT_WIDTH, 175 * mm)
+    display_width = min(CONTENT_WIDTH, 160 * mm)
     display_height = display_width * height / width
     if display_height > 85 * mm:
         display_height = 85 * mm
@@ -279,7 +279,11 @@ def _page_frame(canvas, document) -> None:
     canvas.restoreState()
 
 
-def render_markdown_pdf(markdown_path: Path, pdf_path: Path) -> None:
+def render_markdown_pdf(
+    markdown_path: Path,
+    pdf_path: Path,
+    document_title: str = "Team Solace Analytical Report",
+) -> None:
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     document = SimpleDocTemplate(
         str(pdf_path),
@@ -288,7 +292,7 @@ def render_markdown_pdf(markdown_path: Path, pdf_path: Path) -> None:
         rightMargin=14 * mm,
         topMargin=13 * mm,
         bottomMargin=18 * mm,
-        title="Team Solace Feature Engineering Report",
+        title=document_title,
         author="Team Solace",
         subject="Botswana monthly food-price inflation forecasting prototype",
     )
@@ -303,14 +307,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--report",
-        choices=["feature-engineering"],
+        choices=["feature-engineering", "model-comparison"],
         default="feature-engineering",
     )
     args = parser.parse_args()
     if args.report == "feature-engineering":
         markdown_path = REPORTS_DIR / "feature_engineering_report.md"
         pdf_path = FINAL_DIR / "feature_engineering_report.pdf"
-        render_markdown_pdf(markdown_path, pdf_path)
+        document_title = "Team Solace Feature Engineering Report"
+        render_markdown_pdf(markdown_path, pdf_path, document_title)
+        print(f"Generated {pdf_path.relative_to(REPO_ROOT)}")
+    elif args.report == "model-comparison":
+        markdown_path = REPORTS_DIR / "model_comparison_report.md"
+        pdf_path = FINAL_DIR / "model_comparison_report.pdf"
+        document_title = "Team Solace Final Model Comparison"
+        render_markdown_pdf(markdown_path, pdf_path, document_title)
         print(f"Generated {pdf_path.relative_to(REPO_ROOT)}")
 
 

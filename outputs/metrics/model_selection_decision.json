@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "phase": 9,
+  "status": "comparison_complete_pending_forecast_approval",
+  "implementations_frozen": true,
+  "selected_model": "lstm",
+  "selected_model_display_name": "compact LSTM",
+  "authoritative_lstm_seed": 2026,
+  "statistical_superiority_claimed": false,
+  "selection_confidence": "qualified; directional advantage with material uncertainty",
+  "forecast_generation_approved": false,
+  "forecast_generation_status": "blocked pending review and Phase 10 approval",
+  "primary_criterion": "aggregate RMSE over the 60 common out-of-sample months",
+  "selection_rule": "Use aggregate RMSE first because large misses matter, then require the choice to remain credible under MAE, MASE, fold and recent performance, residuals, stability, reproducibility and complexity. Statistical tests are supporting only.",
+  "aggregate_rmse_relative_improvement_of_lstm": 0.03353082211468753,
+  "criteria": {
+    "aggregate_rmse": {
+      "winner": "lstm"
+    },
+    "aggregate_mae": {
+      "winner": "sarima"
+    },
+    "aggregate_mase": {
+      "winner": "sarima"
+    },
+    "fold_rmse_wins": {
+      "sarima": 2,
+      "lstm": 3
+    },
+    "latest_fold_2023_rmse": {
+      "winner": "lstm"
+    },
+    "combined_2022_2023_rmse": {
+      "winner": "sarima"
+    },
+    "high_inflation_rmse": {
+      "winner": "lstm"
+    },
+    "volatile_period_rmse": {
+      "winner": "lstm"
+    },
+    "residual_absolute_bias": {
+      "winner": "lstm"
+    },
+    "maximum_absolute_error": {
+      "winner": "lstm"
+    },
+    "monthly_absolute_error_wins": {
+      "sarima": 30,
+      "lstm": 30,
+      "ties": 0,
+      "sarima_percentage": 50.0,
+      "lstm_percentage": 50.0
+    },
+    "aggregate_squared_error_difference_by_fold": {
+      "1": -27.323885664463546,
+      "2": 4.608558968422082,
+      "3": 104.8440344941607,
+      "4": -36.66326386358838,
+      "5": 30.001557451352703
+    },
+    "complexity_and_runtime": {
+      "winner": "sarima"
+    }
+  },
+  "paired_statistical_evidence": {
+    "dm_style_test": {
+      "loss_difference": "SARIMA squared error minus LSTM squared error; positive favors LSTM",
+      "mean_loss_difference": 1.2577833564313925,
+      "hac_lag": 11,
+      "horizon_small_sample_correction": 0.8082903768654761,
+      "statistic": 0.6328371685241633,
+      "two_sided_p_value": 0.5292852102885699,
+      "statistically_significant_at_5_percent": false,
+      "interpretation": "paired squared-error difference is not statistically decisive"
+    },
+    "moving_block_bootstrap": {
+      "loss_difference": "SARIMA squared error minus LSTM squared error; positive favors LSTM",
+      "block_length_months": 12,
+      "replications": 20000,
+      "seed": 2029,
+      "mean_loss_difference": 1.2577833564313925,
+      "bootstrap_median": 1.4125529545458826,
+      "confidence_interval_95_percent": [
+        -1.6137875004956777,
+        4.857551029592494
+      ],
+      "two_sided_bootstrap_p_value": 0.3866,
+      "interval_excludes_zero": false,
+      "interpretation": "95% interval includes zero; paired MSE evidence is not decisive"
+    },
+    "conclusion": "Neither paired test supports a claim of statistical superiority at 5%."
+  },
+  "lstm_seed_sensitivity": {
+    "official_score_uses_seed": 2026,
+    "seed_results": [
+      {
+        "seed": 2026,
+        "rmse": 4.221096272458079,
+        "mae": 3.1410327387586787,
+        "mase": 0.7735425264815792,
+        "runtime_seconds": 153.68672009999864
+      },
+      {
+        "seed": 2027,
+        "rmse": 3.6627582293521774,
+        "mae": 2.8811405887731687,
+        "mase": 0.7084979367620153,
+        "runtime_seconds": 139.97608919999038
+      },
+      {
+        "seed": 2028,
+        "rmse": 4.257935886362111,
+        "mae": 3.2921487409260806,
+        "mase": 0.8067990632774024,
+        "runtime_seconds": 112.12035700002161
+      }
+    ],
+    "rmse_mean": 4.047263462724122,
+    "rmse_standard_deviation": 0.2723019098426842,
+    "rmse_range": 0.5951776570099332,
+    "best_seed_not_used_for_selection": true
+  },
+  "sarima_specification_stability": {
+    "selection_method": "lowest training-only AIC from five fixed candidates",
+    "selected_specification_counts": {
+      "(1, 1, 1) x (1, 0, 0, 12)": 3,
+      "(1, 1, 0) x (1, 0, 0, 12)": 2
+    },
+    "all_fits_converged": true
+  },
+  "decision_rationale": [
+    "LSTM seed 2026 has 3.35% lower aggregate RMSE, the declared primary criterion.",
+    "LSTM wins RMSE, MAE and MASE in three of five folds, including the latest 2023 fold.",
+    "LSTM also has lower error in the descriptive high-inflation and volatile subsets, lower absolute residual bias and a slightly smaller maximum miss.",
+    "The LSTM aggregate squared-error advantage is concentrated in 2021; that fold contributes more than the net total because SARIMA offsets part of the gain in 2019 and 2022.",
+    "SARIMA remains competitive: it has slightly lower aggregate MAE and MASE, slightly better combined 2022-2023 error, much lower runtime and far lower complexity.",
+    "Monthly absolute-error wins split 30-30, both residual series remain autocorrelated, and paired tests are inconclusive; the selection is therefore qualified rather than a superiority claim."
+  ],
+  "why_preferable_for_2024_review": "The LSTM retains the primary RMSE advantage and wins the latest fold and stress-period descriptives without a reproducibility failure. These corroborating results justify carrying it into Phase 10, while the near-tie in recent performance and weak paired tests require cautious interpretation.",
+  "limitations": [
+    "Only 60 paired months and five annual forecast origins are available.",
+    "The DM-style and bootstrap tests have limited power and are supporting evidence only.",
+    "High-inflation and volatility subsets are descriptive post-hoc slices, not tuning criteria.",
+    "Both models deteriorate in 2022-2023 and retain strong residual autocorrelation.",
+    "The LSTM aggregate RMSE advantage is not uniform and depends heavily on its 2021 fold improvement.",
+    "The LSTM is sensitive to random initialisation across only three tested seeds.",
+    "The selected winner has not yet been retrained for, or used to generate, the 2024 forecast."
+  ],
+  "comparison_configuration": {
+    "authoritative_lstm_seed": 2026,
+    "high_inflation_quantile": 0.75,
+    "volatility_quantile": 0.75,
+    "dm_hac_lag": 11,
+    "forecast_horizon": 12,
+    "bootstrap_block_length": 12,
+    "bootstrap_replications": 20000,
+    "bootstrap_seed": 2029
+  },
+  "comparability": {
+    "passed": true,
+    "target": "bwa_food_inflation",
+    "same_target": true,
+    "same_outer_folds": true,
+    "folds": 5,
+    "same_forecast_horizon": true,
+    "forecast_horizon_months": 12,
+    "same_prediction_keys": true,
+    "same_prediction_months": true,
+    "same_actual_values": true,
+    "maximum_actual_difference": 0.0,
+    "same_metric_implementation": "models.evaluate_models.evaluate_predictions",
+    "recomputed_metrics_match_frozen_summaries": true,
+    "prediction_rows_per_model": 60,
+    "prediction_period": [
+      "2019-01",
+      "2023-12"
+    ],
+    "maximum_source_month": "2023-12",
+    "actual_2024_information_used": false,
+    "forecast_safe_assumptions": {
+      "sarima": "univariate recursive SARIMA; no future exogenous inputs",
+      "lstm": "recursive target features and only lag-12 exogenous values known at origin"
+    }
+  },
+  "frozen_inputs": {
+    "models/classical_model.py": "9bbebb1b10fa6d55241db9e9de62d546f8e4d6d96ab8f792274512c183e61af6",
+    "models/deep_learning_model.py": "7bab4e27156ada753417068d0aa6ef0f35c63317bf616fee7ad4771aa8a89ab1",
+    "outputs/predictions/classical_backtest_predictions.csv": "f0658d21b09a2b60da7ef3ddf5e6bab5dee313962bac6c2c255b6ef45105fed0",
+    "outputs/predictions/deep_learning_backtest_predictions.csv": "648ce245e38bd8231c3599586ec505d8f8fc0591388e10b8ef85c7e74d3da7bf"
+  },
+  "aggregate_metrics": [
+    {
+      "model_name": "sarima",
+      "comparison_role": "frozen authoritative result",
+      "primary_seed": "not applicable",
+      "rmse": 4.367543599987398,
+      "mae": 3.1133358097880732,
+      "mase": 0.7684199688927791,
+      "residual_mean": 1.0533073655827643,
+      "residual_standard_deviation": 4.274399237169106,
+      "maximum_absolute_error": 11.337980805116125,
+      "ljung_box_lag12_statistic": 109.7337952233723,
+      "ljung_box_lag12_p_value": 6.755252595123202e-18,
+      "runtime_seconds": 7.856578499999159,
+      "fold_rmse_mean": 3.6912317691784673,
+      "fold_rmse_standard_deviation": 2.6101353231198754,
+      "fold_rmse_coefficient_of_variation": 0.7071177011734475,
+      "model_complexity": "compact statistical model; training-only AIC choice among five candidates",
+      "parameter_count_min": 3,
+      "parameter_count_max": 4,
+      "parameter_count_basis": "estimated coefficients including innovation variance"
+    },
+    {
+      "model_name": "lstm",
+      "comparison_role": "frozen authoritative result",
+      "primary_seed": "2026",
+      "rmse": 4.2210962724580785,
+      "mae": 3.1410327387586787,
+      "mase": 0.7735425264815792,
+      "residual_mean": 0.5723602492029298,
+      "residual_standard_deviation": 4.217404312940042,
+      "maximum_absolute_error": 11.095001149896824,
+      "ljung_box_lag12_statistic": 124.37970602043859,
+      "ljung_box_lag12_p_value": 8.25025472201866e-21,
+      "runtime_seconds": 153.68672009999864,
+      "fold_rmse_mean": 3.593074744497019,
+      "fold_rmse_standard_deviation": 2.4767588754805057,
+      "fold_rmse_coefficient_of_variation": 0.6893145986661677,
+      "model_complexity": "one-layer 16-unit LSTM with dropout and linear output head",
+      "parameter_count_min": 1873,
+      "parameter_count_max": 1873,
+      "parameter_count_basis": "trainable neural-network parameters"
+    }
+  ],
+  "fold_metrics": [
+    {
+      "fold": 1,
+      "forecast_origin": "2018-12",
+      "forecast_year": 2019,
+      "sarima_rmse": 1.0502316981784647,
+      "lstm_rmse": 1.8384714008919067,
+      "rmse_winner": "sarima",
+      "sarima_mae": 0.8125114053475518,
+      "lstm_mae": 1.8112329073699296,
+      "mae_winner": "sarima",
+      "sarima_mase": 0.19153300085602384,
+      "lstm_mase": 0.4269612361310203,
+      "mase_winner": "sarima",
+      "sarima_squared_error_share": 0.011564470205367496,
+      "lstm_squared_error_share": 0.03793964279428811
+    },
+    {
+      "fold": 2,
+      "forecast_origin": "2019-12",
+      "forecast_year": 2020,
+      "sarima_rmse": 0.7785904294227796,
+      "lstm_rmse": 0.4713347813252359,
+      "rmse_winner": "lstm",
+      "sarima_mae": 0.6280253117437322,
+      "lstm_mae": 0.3548036352404562,
+      "mae_winner": "lstm",
+      "sarima_mase": 0.1526334535634572,
+      "lstm_mase": 0.08623044831307382,
+      "mase_winner": "lstm",
+      "sarima_squared_error_share": 0.006355849710609803,
+      "lstm_squared_error_share": 0.002493667003655189
+    },
+    {
+      "fold": 3,
+      "forecast_origin": "2020-12",
+      "forecast_year": 2021,
+      "sarima_rmse": 5.101370829079727,
+      "lstm_rmse": 4.157761592644796,
+      "rmse_winner": "lstm",
+      "sarima_mae": 4.400780987167647,
+      "lstm_mae": 3.4605639430817328,
+      "mae_winner": "lstm",
+      "sarima_mase": 1.0959788942104516,
+      "lstm_mase": 0.8618254475154582,
+      "mase_winner": "lstm",
+      "sarima_squared_error_share": 0.2728533474999576,
+      "lstm_squared_error_share": 0.19404329786861374
+    },
+    {
+      "fold": 4,
+      "forecast_origin": "2021-12",
+      "forecast_year": 2022,
+      "sarima_rmse": 6.544029241853564,
+      "lstm_rmse": 6.7734474757590695,
+      "rmse_winner": "sarima",
+      "sarima_mae": 5.1800582897934095,
+      "lstm_mae": 5.770877274218807,
+      "mae_winner": "sarima",
+      "sarima_mase": 1.3004513474372075,
+      "lstm_mase": 1.448776192719621,
+      "mase_winner": "sarima",
+      "sarima_squared_error_share": 0.4489996061290152,
+      "lstm_squared_error_share": 0.5149902604782159
+    },
+    {
+      "fold": 5,
+      "forecast_origin": "2022-12",
+      "forecast_year": 2023,
+      "sarima_rmse": 4.981936647357802,
+      "lstm_rmse": 4.724358471864087,
+      "rmse_winner": "lstm",
+      "sarima_mae": 4.545303054888024,
+      "lstm_mae": 4.307685933882467,
+      "mae_winner": "lstm",
+      "sarima_mase": 1.1015031483967552,
+      "lstm_mase": 1.0439193077287223,
+      "mase_winner": "lstm",
+      "sarima_squared_error_share": 0.2602267264550501,
+      "lstm_squared_error_share": 0.25053313185522696
+    }
+  ],
+  "paired_error_summary": {
+    "difference_sign_convention": "positive differences mean LSTM has the smaller error",
+    "monthly_absolute_error_wins": {
+      "sarima": 30,
+      "lstm": 30,
+      "ties": 0,
+      "sarima_percentage": 50.0,
+      "lstm_percentage": 50.0
+    },
+    "high_inflation_definition": {
+      "rule": "actual inflation at or above the common-sample 75th percentile",
+      "threshold": 9.881945,
+      "metrics": {
+        "observations": 15,
+        "sarima_rmse": 7.18957001158449,
+        "lstm_rmse": 6.815539870910952,
+        "rmse_winner": "lstm",
+        "sarima_mae": 6.396265130168549,
+        "lstm_mae": 6.013605320392809,
+        "mae_winner": "lstm",
+        "sarima_monthly_wins": 5,
+        "lstm_monthly_wins": 10,
+        "ties": 0
+      }
+    },
+    "volatile_period_definition": {
+      "rule": "absolute month-to-month inflation change at or above the common-sample 75th percentile",
+      "threshold": 1.2699452500000006,
+      "metrics": {
+        "observations": 15,
+        "sarima_rmse": 5.468291891172934,
+        "lstm_rmse": 5.271539510537629,
+        "rmse_winner": "lstm",
+        "sarima_mae": 4.934854500101725,
+        "lstm_mae": 4.733950828543709,
+        "mae_winner": "lstm",
+        "sarima_monthly_wins": 7,
+        "lstm_monthly_wins": 8,
+        "ties": 0
+      }
+    },
+    "recent_period_2022_2023": {
+      "observations": 24,
+      "sarima_rmse": 5.815668984584716,
+      "lstm_rmse": 5.839484295618102,
+      "rmse_winner": "sarima",
+      "sarima_mae": 4.8626806723407165,
+      "lstm_mae": 5.039281604050637,
+      "mae_winner": "sarima",
+      "sarima_monthly_wins": 12,
+      "lstm_monthly_wins": 12,
+      "ties": 0
+    },
+    "squared_error_difference_by_fold": {
+      "1": -27.323885664463546,
+      "2": 4.608558968422082,
+      "3": 104.8440344941607,
+      "4": -36.66326386358838,
+      "5": 30.001557451352703
+    },
+    "dm_style_test": {
+      "loss_difference": "SARIMA squared error minus LSTM squared error; positive favors LSTM",
+      "mean_loss_difference": 1.2577833564313925,
+      "hac_lag": 11,
+      "horizon_small_sample_correction": 0.8082903768654761,
+      "statistic": 0.6328371685241633,
+      "two_sided_p_value": 0.5292852102885699,
+      "statistically_significant_at_5_percent": false,
+      "interpretation": "paired squared-error difference is not statistically decisive"
+    },
+    "moving_block_bootstrap": {
+      "loss_difference": "SARIMA squared error minus LSTM squared error; positive favors LSTM",
+      "block_length_months": 12,
+      "replications": 20000,
+      "seed": 2029,
+      "mean_loss_difference": 1.2577833564313925,
+      "bootstrap_median": 1.4125529545458826,
+      "confidence_interval_95_percent": [
+        -1.6137875004956777,
+        4.857551029592494
+      ],
+      "two_sided_bootstrap_p_value": 0.3866,
+      "interval_excludes_zero": false,
+      "interpretation": "95% interval includes zero; paired MSE evidence is not decisive"
+    },
+    "largest_error_cases": [
+      {
+        "fold": 4,
+        "prediction_month": "2022-12",
+        "actual": 16.909133,
+        "sarima_forecast": 5.571152194883877,
+        "lstm_forecast": 5.814131850103177,
+        "sarima_absolute_error": 11.337980805116125,
+        "lstm_absolute_error": 11.095001149896824,
+        "absolute_error_winner": "lstm"
+      },
+      {
+        "fold": 4,
+        "prediction_month": "2022-10",
+        "actual": 15.79303,
+        "sarima_forecast": 5.780172125003792,
+        "lstm_forecast": 5.886539958865828,
+        "sarima_absolute_error": 10.012857874996207,
+        "lstm_absolute_error": 9.906490041134171,
+        "absolute_error_winner": "lstm"
+      },
+      {
+        "fold": 4,
+        "prediction_month": "2022-11",
+        "actual": 15.662927,
+        "sarima_forecast": 5.8192426552333325,
+        "lstm_forecast": 5.83764136719407,
+        "sarima_absolute_error": 9.843684344766668,
+        "lstm_absolute_error": 9.82528563280593,
+        "absolute_error_winner": "lstm"
+      },
+      {
+        "fold": 3,
+        "prediction_month": "2021-05",
+        "actual": 12.555894,
+        "sarima_forecast": 3.026178649126371,
+        "lstm_forecast": 4.014641676586299,
+        "sarima_absolute_error": 9.52971535087363,
+        "lstm_absolute_error": 8.541252323413701,
+        "absolute_error_winner": "lstm"
+      },
+      {
+        "fold": 4,
+        "prediction_month": "2022-09",
+        "actual": 14.817501,
+        "sarima_forecast": 6.007920439222695,
+        "lstm_forecast": 5.877878694461911,
+        "sarima_absolute_error": 8.809580560777306,
+        "lstm_absolute_error": 8.939622305538089,
+        "absolute_error_winner": "sarima"
+      }
+    ]
+  },
+  "output_contract": {
+    "model_comparison_rows": 2,
+    "model_fold_comparison_rows": 5,
+    "paired_error_analysis_rows": 60,
+    "comparison_figures": 4,
+    "final_2024_forecast_generated": false
+  }
+}

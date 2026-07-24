@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "authoritative_data": {
     "path": "data/monthly_master_descriptive.csv",
     "sha256": "b10f5a9adce667bd4836cae3a28f890af2ba24eb50dc782394fe9a321354e150",
@@ -53,7 +53,8 @@
     "eda": "none",
     "feature_engineering": "none",
     "classical_model": "deterministic optimizer; no random sampling",
-    "deep_learning": "Python, NumPy and PyTorch seed 2026 for the primary run; stability seeds 2026, 2027 and 2028; deterministic CPU algorithms and one Torch thread"
+    "deep_learning": "Python, NumPy and PyTorch seed 2026 for the primary run; stability seeds 2026, 2027 and 2028; deterministic CPU algorithms and one Torch thread",
+    "final_comparison": "no model fitting; moving-block bootstrap seed 2029"
   },
   "deep_learning_runtime": {
     "python_version": "3.12.13",
@@ -67,6 +68,34 @@
     "trainable_parameters": 1873,
     "primary_runtime_seconds": 153.68672009999864,
     "all_seeds_plus_replay_runtime_seconds": 482.80676580000727
+  },
+  "final_comparison": {
+    "comparison_rows": 60,
+    "prediction_period": ["2019-01", "2023-12"],
+    "authoritative_lstm_seed": 2026,
+    "high_inflation_quantile": 0.75,
+    "volatility_quantile": 0.75,
+    "dm_hac_lag": 11,
+    "forecast_horizon_months": 12,
+    "bootstrap_block_length": 12,
+    "bootstrap_replications": 20000,
+    "bootstrap_seed": 2029,
+    "selected_model": "lstm",
+    "forecast_generation_approved": false,
+    "frozen_inputs": {
+      "models/classical_model.py": "9bbebb1b10fa6d55241db9e9de62d546f8e4d6d96ab8f792274512c183e61af6",
+      "models/deep_learning_model.py": "7bab4e27156ada753417068d0aa6ef0f35c63317bf616fee7ad4771aa8a89ab1",
+      "outputs/predictions/classical_backtest_predictions.csv": "f0658d21b09a2b60da7ef3ddf5e6bab5dee313962bac6c2c255b6ef45105fed0",
+      "outputs/predictions/deep_learning_backtest_predictions.csv": "648ce245e38bd8231c3599586ec505d8f8fc0591388e10b8ef85c7e74d3da7bf"
+    },
+    "figures": [
+      "outputs/figures/comparison/model_metric_comparison.png",
+      "outputs/figures/comparison/fold_performance_comparison.png",
+      "outputs/figures/comparison/actual_vs_predictions.png",
+      "outputs/figures/comparison/error_difference_over_time.png"
+    ],
+    "report_path": "reports/final/model_comparison_report.pdf",
+    "report_pages": 5
   },
   "expected_tabular_outputs": {
     "outputs/metrics/merge_validation_summary.csv": [22, 6],
@@ -83,7 +112,10 @@
     "outputs/metrics/classical_candidate_comparison.csv": [3, 8],
     "outputs/metrics/deep_learning_fold_metrics.csv": [5, 11],
     "outputs/predictions/classical_backtest_predictions.csv": [60, 9],
-    "outputs/predictions/deep_learning_backtest_predictions.csv": [60, 9]
+    "outputs/predictions/deep_learning_backtest_predictions.csv": [60, 9],
+    "outputs/metrics/model_comparison.csv": [2, 19],
+    "outputs/metrics/model_fold_comparison.csv": [5, 14],
+    "outputs/metrics/paired_error_analysis.csv": [60, 20]
   },
   "expected_json_outputs": {
     "outputs/metrics/deep_learning_summary_metrics.json": [
@@ -105,6 +137,21 @@
       "fold_training",
       "environment",
       "leakage_controls"
+    ],
+    "outputs/metrics/model_selection_decision.json": [
+      "status",
+      "implementations_frozen",
+      "selected_model",
+      "authoritative_lstm_seed",
+      "statistical_superiority_claimed",
+      "forecast_generation_approved",
+      "comparison_configuration",
+      "comparability",
+      "frozen_inputs",
+      "aggregate_metrics",
+      "fold_metrics",
+      "paired_error_summary",
+      "output_contract"
     ]
   }
 }

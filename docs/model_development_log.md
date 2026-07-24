@@ -73,8 +73,28 @@ The primary seed produced the following untouched outer-fold results:
 
 Across all 60 predictions, RMSE was 4.221, MAE 3.141 and mean fold MASE 0.774. Fold performance deteriorated sharply in the later inflation regimes, so the aggregate score does not imply uniform reliability. Primary-fold training took 153.7 seconds; seeds 2026, 2027 and 2028 recorded RMSE 4.221, 3.663 and 4.258, respectively. Their RMSE standard deviation was 0.272 and range 0.595. All three seeds plus the fixed-seed replay took 482.8 seconds on the tested CPU.
 
-The replay reproduced all fold-1 forecasts exactly with maximum absolute difference 0.0. The pooled residual mean was 0.572 percentage points. Ljung-Box lag-12 p-value was `8.25e-21`, and the residual ACF shows strong early-lag persistence, so important temporal structure remains. The implementation and evidence are approved for final model comparison, but Phase 8 neither selects the overall winner nor generates a 2024 forecast.
+The replay reproduced all fold-1 forecasts exactly with maximum absolute difference 0.0. The pooled residual mean was 0.572 percentage points. Ljung-Box lag-12 p-value was `8.25e-21`, and the residual ACF shows strong early-lag persistence, so important temporal structure remains. At the Phase 8 boundary the implementation and evidence were approved for final model comparison, but no winner or 2024 forecast had yet been produced.
+
+## Phase 9: frozen final comparison
+
+Phase 9 did not refit, tune or ensemble either model. It first verified the hashes of both implementation modules and both prediction files, then confirmed the same target, five folds, 12-month horizons, prediction keys, actual values and shared metric implementation. Both inputs contain exactly the 60 months from 2019-01 through 2023-12, and neither the source nor prediction evidence extends beyond 2023-12.
+
+| Fold | Year | SARIMA RMSE | LSTM RMSE | RMSE winner | SARIMA MAE | LSTM MAE | MAE winner |
+|---:|---:|---:|---:|---|---:|---:|---|
+| 1 | 2019 | 1.050 | 1.838 | SARIMA | 0.813 | 1.811 | SARIMA |
+| 2 | 2020 | 0.779 | 0.471 | LSTM | 0.628 | 0.355 | LSTM |
+| 3 | 2021 | 5.101 | 4.158 | LSTM | 4.401 | 3.461 | LSTM |
+| 4 | 2022 | 6.544 | 6.773 | SARIMA | 5.180 | 5.771 | SARIMA |
+| 5 | 2023 | 4.982 | 4.724 | LSTM | 4.545 | 4.308 | LSTM |
+
+The primary-seed LSTM has the lower aggregate RMSE, 4.221 versus 4.368, a relative improvement of 3.35%. SARIMA is slightly better on MAE, 3.113 versus 3.141, and MASE, 0.768 versus 0.774. Monthly absolute-error wins split 30-30. On the combined 2022-2023 window SARIMA is narrowly better by RMSE, 5.816 versus 5.839, while the LSTM wins the latest 2023 fold and has lower RMSE in the predeclared high-inflation and volatile-period slices.
+
+The overall advantage is not broad statistical evidence. The LSTM's net squared-error advantage is concentrated in 2021: the fold contributions to SARIMA-minus-LSTM squared error are -27.3, +4.6, +104.8, -36.7 and +30.0. A horizon-adjusted, Newey-West lag-11 Diebold-Mariano-style comparison gives statistic 0.633 and two-sided p-value 0.529. A 20,000-replicate moving-block bootstrap with 12-month blocks and seed 2029 gives a 95% interval of [-1.614, 4.858] for the mean squared-error difference and p-value 0.387. Both results are supporting diagnostics only and do not establish statistical superiority.
+
+Residual diagnostics also remain imperfect. SARIMA residuals have mean 1.053, standard deviation 4.274 and maximum absolute error 11.338; LSTM residuals have mean 0.572, standard deviation 4.217 and maximum absolute error 11.095. Both fail the lag-12 Ljung-Box diagnostic strongly (`p < 1e-17`), so neither has removed the serial structure. The LSTM's official score is always seed 2026. Seeds 2026, 2027 and 2028 have RMSE 4.221, 3.663 and 4.258, with mean 4.047, standard deviation 0.272 and range 0.595; the stronger seed 2027 result was not substituted into selection. SARIMA specification choice was stable within a small family: `(1,1,1) x (1,0,0,12)` was selected in three folds and `(1,1,0) x (1,0,0,12)` in two, with all fits converged.
+
+The selected model is the compact seed-2026 LSTM, with qualified confidence. Aggregate RMSE is the declared primary criterion; the LSTM also wins three folds including 2023, has lower absolute bias and maximum error, and performs better in the high-inflation and volatile slices. The decision is not based on RMSE alone: SARIMA's slightly better MAE and MASE, near-tied recent performance, 30-30 monthly split, much lower runtime and simpler 3-4-coefficient form are material counterevidence. The LSTM is therefore the model preferred for a later 2024 forecasting run, not a statistically superior model. Forecast generation remains blocked until the Phase 9 decision is reviewed and Phase 10 is explicitly approved.
 
 ## Remaining limitations
 
-The monthly sample is small for deep learning. Five annual folds provide only five independent horizon-level comparisons. Structural shifts after 2020 dominate errors, lag-12 exogenous inputs may miss shorter transmission, and pooled residual diagnostics combine forecast origins. These limitations must remain in the final comparison regardless of which model wins.
+The monthly sample is small for deep learning. Five annual folds provide only five independent horizon-level comparisons. Structural shifts after 2020 dominate errors, lag-12 exogenous inputs may miss shorter transmission, and pooled residual diagnostics combine forecast origins. The high-inflation and volatility thresholds are descriptive, post-evaluation slices rather than independent confirmation. The comparison cannot rule out practical equivalence, and a later 2024 forecast should be presented with these limitations rather than as proof that the LSTM universally dominates SARIMA.

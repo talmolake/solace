@@ -15,10 +15,11 @@ The repository starts from, and does not rebuild the five raw sources, in [`data
 | Seasonal-naive and SARIMA evaluation | Complete |
 | Feature-engineering report | Four-page review draft complete |
 | Deep-learning model | Complete: compact leakage-safe LSTM with 60 common-fold predictions |
-| Final model comparison and 2024 forecast | Approval-gated; no winner selected |
+| Final model comparison | Complete: primary-seed compact LSTM selected with qualified confidence |
+| 2024 forecast | Blocked pending review and Phase 10 approval |
 | Human-capital linkage | Blocked pending approved HCP indicators |
 
-The selected classical candidate is SARIMA with out-of-sample RMSE 4.368, MAE 3.113 and MASE 0.768. The primary-seed LSTM records RMSE 4.221, MAE 3.141 and MASE 0.774 on the same 60 months. These results make the LSTM eligible for final comparison; they are not a winner decision.
+The selected classical candidate is SARIMA with out-of-sample RMSE 4.368, MAE 3.113 and MASE 0.768. The predefined primary-seed LSTM records RMSE 4.221, MAE 3.141 and MASE 0.774 on the same 60 months. Phase 9 selects that compact LSTM because RMSE is the primary criterion and the supporting evidence is directionally favourable, but the decision is qualified: SARIMA has slightly better MAE and MASE, recent-period performance is a near tie, and paired tests do not establish statistical superiority.
 
 ## Environment setup
 
@@ -80,30 +81,43 @@ Run these commands from the repository root and in this order. They are non-inte
 
    A successful run reports `model_name` as `lstm`, five folds, 60 validation observations and exact replay within tolerance, then writes the four required deep-learning result files and four diagnostic figures. On the tested CPU, the primary five folds take about 154 seconds and all three seeds plus replay take about 483 seconds. The command does not select a winner or forecast 2024.
 
-6. Regenerate the feature-engineering report PDF:
+6. Rebuild the frozen-model comparison and selection evidence without refitting either model:
+
+   ```text
+   python models/compare_models.py
+   ```
+
+   Expected result: comparability passes on exactly 60 shared months, the primary seed remains 2026, four comparison figures are written, and `forecast_generation_approved` remains `false`.
+
+7. Regenerate the feature-engineering report PDF:
 
    ```text
    python reports/generate_reports.py --report feature-engineering
    ```
 
-7. Verify hashes, feature names, folds and completed output shapes:
+8. Regenerate the five-page final-model comparison PDF:
+
+   ```text
+   python reports/generate_reports.py --report model-comparison
+   ```
+
+9. Verify hashes, feature names, folds, frozen comparison inputs and completed output shapes:
 
    ```text
    python scripts/verify_reproducibility.py
    ```
 
-8. Run the repository tests:
+10. Run the repository tests:
 
    ```text
    python -m pytest -q -p no:cacheprovider
    ```
 
-   Prediction-format tests are explicitly skipped until `model_selection_decision.json` exists; they are not weakened with fabricated forecasts.
+   Prediction-format tests are explicitly skipped while `forecast_generation_approved` is false; they are not weakened with fabricated forecasts.
 
 ## Commands intentionally unavailable
 
-- **Final-comparison command: approval-gated.** Valid classical and DL evidence now exists, but Phase 8 deliberately makes no winner decision.
-- **Winning-forecast command: blocked.** [`models/generate_best_forecast.py`](models/generate_best_forecast.py) remains a scaffold until the shared metrics select a winner.
+- **Winning-forecast command: blocked.** [`models/generate_best_forecast.py`](models/generate_best_forecast.py) remains a scaffold until Team Solace reviews the Phase 9 decision and explicitly approves Phase 10.
 
 Do not execute these scaffolds as if they were completed analytical steps.
 
@@ -131,7 +145,12 @@ tests/                  contracts for features, folds, models, reports and docs
 - Classical predictions: `outputs/predictions/classical_backtest_predictions.csv`
 - Deep-learning metrics: `outputs/metrics/deep_learning_summary_metrics.json`
 - Deep-learning predictions: `outputs/predictions/deep_learning_backtest_predictions.csv`
+- Final comparison: `outputs/metrics/model_comparison.csv`
+- Fold comparison: `outputs/metrics/model_fold_comparison.csv`
+- Paired error evidence: `outputs/metrics/paired_error_analysis.csv`
+- Model-selection decision: `outputs/metrics/model_selection_decision.json`
 - Feature report: `reports/final/feature_engineering_report.pdf`
+- Model comparison report: `reports/final/model_comparison_report.pdf`
 - Figure lineage: [`docs/figure_manifest.md`](docs/figure_manifest.md)
 - Machine-checkable manifest: [`docs/reproducibility_manifest.json`](docs/reproducibility_manifest.json)
 

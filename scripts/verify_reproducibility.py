@@ -9,6 +9,7 @@ import sys
 
 import nbformat
 import pandas as pd
+from pypdf import PdfReader
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -181,6 +182,106 @@ def verify() -> list[str]:
                 ),
             ]
         )
+
+    comparison_spec = manifest["final_comparison"]
+    for relative_path, expected_hash in comparison_spec["frozen_inputs"].items():
+        frozen_path = REPO_ROOT / relative_path
+        checks.extend(
+            [
+                (frozen_path.exists(), f"frozen comparison input exists: {relative_path}"),
+                (
+                    frozen_path.exists() and raw_sha256(frozen_path) == expected_hash,
+                    f"frozen comparison input raw SHA-256: {relative_path}",
+                ),
+            ]
+        )
+
+    classical_predictions = pd.read_csv(
+        REPO_ROOT / "outputs/predictions/classical_backtest_predictions.csv"
+    )
+    deep_predictions = pd.read_csv(
+        REPO_ROOT / "outputs/predictions/deep_learning_backtest_predictions.csv"
+    )
+    paired_keys = ["fold", "forecast_origin", "prediction_month"]
+    checks.extend(
+        [
+            (
+                len(classical_predictions) == comparison_spec["comparison_rows"]
+                and len(deep_predictions) == comparison_spec["comparison_rows"],
+                "final comparison prediction row counts",
+            ),
+            (
+                classical_predictions[paired_keys].equals(deep_predictions[paired_keys]),
+                "final comparison paired keys",
+            ),
+            (
+                classical_predictions["actual"].equals(deep_predictions["actual"]),
+                "final comparison actual values",
+            ),
+            (
+                [
+                    classical_predictions["prediction_month"].min(),
+                    classical_predictions["prediction_month"].max(),
+                ]
+                == comparison_spec["prediction_period"],
+                "final comparison prediction period",
+            ),
+        ]
+    )
+
+    decision_path = REPO_ROOT / "outputs/metrics/model_selection_decision.json"
+    if decision_path.exists():
+        decision = json.loads(decision_path.read_text(encoding="utf-8"))
+        configuration = decision["comparison_configuration"]
+        checks.extend(
+            [
+                (decision["comparability"]["passed"], "final comparison gate passed"),
+                (
+                    decision["selected_model"] == comparison_spec["selected_model"],
+                    "selected model contract",
+                ),
+                (
+                    decision["authoritative_lstm_seed"]
+                    == comparison_spec["authoritative_lstm_seed"],
+                    "authoritative LSTM seed contract",
+                ),
+                (
+                    decision["forecast_generation_approved"]
+                    == comparison_spec["forecast_generation_approved"],
+                    "final forecast approval gate",
+                ),
+                (
+                    configuration["bootstrap_seed"] == comparison_spec["bootstrap_seed"]
+                    and configuration["bootstrap_replications"]
+                    == comparison_spec["bootstrap_replications"]
+                    and configuration["bootstrap_block_length"]
+                    == comparison_spec["bootstrap_block_length"]
+                    and configuration["dm_hac_lag"] == comparison_spec["dm_hac_lag"],
+                    "paired statistical configuration",
+                ),
+            ]
+        )
+
+    for relative_path in comparison_spec["figures"]:
+        figure_path = REPO_ROOT / relative_path
+        checks.append(
+            (
+                figure_path.exists() and figure_path.stat().st_size > 10_000,
+                f"comparison figure exists and is non-trivial: {relative_path}",
+            )
+        )
+
+    report_path = REPO_ROOT / comparison_spec["report_path"]
+    checks.extend(
+        [
+            (report_path.exists(), "model-comparison report exists"),
+            (
+                report_path.exists()
+                and len(PdfReader(report_path).pages) == comparison_spec["report_pages"],
+                "model-comparison report page count",
+            ),
+        ]
+    )
 
     failures = [label for passed, label in checks if not passed]
     if failures:

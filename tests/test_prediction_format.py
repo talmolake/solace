@@ -3,17 +3,26 @@ Sanity check on the final predictions CSV before submission.
 Run: pytest tests/test_prediction_format.py
 """
 
+import json
+from pathlib import Path
+
 import pandas as pd
 import pytest
-from pathlib import Path
 
 PREDICTIONS_PATH = "outputs/predictions/best_model_2024_forecast.csv"
 MODEL_DECISION_PATH = Path("outputs/metrics/model_selection_decision.json")
 
 
+def phase_10_not_approved() -> bool:
+    if not MODEL_DECISION_PATH.exists():
+        return True
+    decision = json.loads(MODEL_DECISION_PATH.read_text(encoding="utf-8"))
+    return not decision.get("forecast_generation_approved", False)
+
+
 pytestmark = pytest.mark.skipif(
-    not MODEL_DECISION_PATH.exists(),
-    reason="Phase 10 is blocked until valid deep-learning results select a winner",
+    phase_10_not_approved(),
+    reason="Phase 10 is blocked until the reviewed model decision approves forecasting",
 )
 
 

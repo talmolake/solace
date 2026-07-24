@@ -17,9 +17,10 @@ flowchart LR
     F --> I["Common RMSE / MAE / MASE"]
     G --> I
     H --> I
-    I -. "Phase 9 approval required" .-> J["Evidence-based winner"]
-    J --> K["12-month 2024 forecast"]
-    K --> L["Separate HCP analysis<br/>approved indicators required"]
+    I --> J["Phase 9 frozen comparison<br/>paired errors and diagnostics"]
+    J --> K["Seed-2026 compact LSTM selected<br/>qualified confidence"]
+    K -. "Phase 10 approval required" .-> L["12-month 2024 forecast"]
+    L --> M["Separate HCP analysis<br/>approved indicators required"]
 ```
 
 The authoritative Mermaid source is [`diagrams/forecast_pipeline.mmd`](diagrams/forecast_pipeline.mmd), with a report-ready export at [`diagrams/forecast_pipeline.svg`](diagrams/forecast_pipeline.svg).
@@ -58,6 +59,7 @@ The authoritative Mermaid source is [`diagrams/system_layers.mmd`](diagrams/syst
 | Evaluation | `models/evaluate_models.py` | Folds, prediction contract and metric formulas |
 | Classical model | `models/classical_model.py` | Benchmark, compact SARIMA selection and diagnostics |
 | Deep learning | `models/deep_learning_model.py` | Compact LSTM, training-only scaling, inner early stopping, fixed-seed checks and recursive backtests |
+| Final comparison | `models/compare_models.py` | Frozen-input validation, paired analysis, supporting statistical tests, model selection and four figures |
 | Evidence | `outputs/metrics/`, `outputs/predictions/`, `outputs/figures/` | Machine-readable results and diagnostics |
 | Reporting | `reports/`, `reports/generate_reports.py` | Review drafts generated from repository evidence |
 | Verification | `scripts/verify_reproducibility.py`, `tests/` | Hash, shape, leakage, model and documentation checks |
@@ -66,4 +68,4 @@ The authoritative Mermaid source is [`diagrams/system_layers.mmd`](diagrams/syst
 
 The data layer is immutable by default. A verified source defect requires an explicit hash update, a rerun of downstream evidence and team review. Future HCP inputs belong to a separate dataset and analysis path.
 
-The supplied LSTM notebook remains immutable experimental evidence. The authoritative module now owns the contract-compliant implementation and uses the same shared features, folds and metrics as the classical family. Final model selection remains a separate approval-gated phase.
+The supplied LSTM notebook remains immutable experimental evidence. The authoritative module owns the contract-compliant implementation and uses the same shared features, folds and metrics as the classical family. Phase 9 selects the predefined seed-2026 compact LSTM with qualified confidence; final forecast generation remains a separate Phase 10 approval gate.
