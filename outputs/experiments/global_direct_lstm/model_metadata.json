@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "experiment": "global_direct_lstm",
+  "status": "success",
+  "candidates_evaluated": [
+    "A_bwa_seq12_h16",
+    "B_bwa_seq24_h16",
+    "C_safrica3_seq24_h16",
+    "D_global5_seq24_h16"
+  ],
+  "primary_seed": 2026,
+  "stability_seeds": [
+    2024,
+    2025,
+    2026,
+    2027,
+    2028
+  ],
+  "top_2_candidates_for_stability": [
+    "B_bwa_seq24_h16",
+    "A_bwa_seq12_h16"
+  ],
+  "selected_candidate": "A_bwa_seq12_h16",
+  "selected_config": {
+    "candidate_name": "A_bwa_seq12_h16",
+    "countries": [
+      "BWA"
+    ],
+    "sequence_length": 12,
+    "hidden_size": 16,
+    "embedding_dim": 3,
+    "seed": 2026,
+    "huber_delta": 1.0
+  },
+  "forecast_record": {
+    "candidate": "A_bwa_seq12_h16",
+    "selected_epoch": 29,
+    "training_data_end": "2023-12",
+    "sequence_input_start": "2023-01",
+    "sequence_input_end": "2023-12",
+    "model_state_sha256": "708061afae0a9969cdb98a96cf3101e1168fc9bd1ff433e2f69d2168b0e6cdf2",
+    "full_scaler_mean": 6.855303981884058,
+    "full_scaler_std": 5.404227822598297,
+    "actual_2024_target_access": false,
+    "actual_2024_predictor_access": false
+  },
+  "outputs": {
+    "experimental_forecast_csv": "outputs/predictions/experimental_global_direct_2024_forecast.csv",
+    "experimental_forecast_sha256": "b45ca4d0ba1877146915d4f68f8708409f6e203eaecf11c96d8fed02fdc0481a",
+    "comparison_csv": "outputs/experiments/global_direct_lstm/huber_vs_global_direct_2024.csv",
+    "original_forecast_sha256_unchanged": "62d52a31f38abeb16e80fa94e28efaef39f5da98721e9bc9f84024bab0fbdece",
+    "huber_forecast_sha256_unchanged": "62d52a31f38abeb16e80fa94e28efaef39f5da98721e9bc9f84024bab0fbdece"
+  },
+  "leakage_controls": {
+    "source_data_max_period": "2023-12",
+    "actual_2024_target_access": false,
+    "actual_2024_predictor_access": false,
+    "original_forecast_modified": false,
+    "huber_forecast_modified": false
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "device": "cpu"
+  }
+}

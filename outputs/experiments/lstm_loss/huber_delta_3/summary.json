@@ -1,0 +1,14 @@
+{
+  "model_name": "lstm",
+  "validation_design": "five expanding-window annual folds",
+  "forecast_horizon_months": 12,
+  "forecast_strategy": "recursive",
+  "folds": 5,
+  "validation_observations": 60,
+  "rmse": 4.665391141132302,
+  "mae": 3.463065496673032,
+  "mase": 0.8511215778480882,
+  "mase_aggregation": "unweighted mean of equal-sized fold MASE values",
+  "runtime_seconds": 48.148180799995316,
+  "status": "success"
+}
