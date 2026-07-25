@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "experiment": "huber_loss_robustness",
+  "status": "success",
+  "selected_loss_function": "huber",
+  "huber_delta": 1.0,
+  "seed": 2026,
+  "training_data_end_date": "2023-12",
+  "forecast_origin": "2023-12",
+  "forecast_period": [
+    "2024-01",
+    "2024-12"
+  ],
+  "model_configuration": {
+    "sequence_length": 12,
+    "hidden_size": 16,
+    "num_layers": 1,
+    "dropout": 0.2,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "batch_size": 16,
+    "maximum_epochs": 300,
+    "early_stopping_patience": 20,
+    "early_stopping_min_delta": 0.0001,
+    "inner_validation_months": 12,
+    "seed": 2026,
+    "loss_name": "huber",
+    "huber_delta": 1.0
+  },
+  "selected_epoch": 6,
+  "epoch_selection_record": {
+    "strategy": "2023 validation tail for epoch selection",
+    "training_start": "2002-01",
+    "training_end": "2022-12",
+    "training_rows": 252,
+    "training_sequences": 241,
+    "validation_start": "2023-01",
+    "validation_end": "2023-12",
+    "validation_rows": 12,
+    "selected_epoch": 6,
+    "epochs_evaluated": 26,
+    "best_validation_rmse": 4.280476345582709,
+    "runtime_seconds": 6.131144500002847,
+    "actual_2024_information_used": false
+  },
+  "final_fit_record": {
+    "strategy": "seed reinitialisation and all-history retraining for selected epochs",
+    "training_start": "2002-01",
+    "training_end": "2023-12",
+    "training_rows": 264,
+    "training_sequences": 253,
+    "selected_epoch": 6,
+    "epochs_trained": 6,
+    "final_training_loss_scaled": 0.16404518953307343,
+    "model_state_sha256": "4f862e67f1aa67662c313c1801a3fcbb12d80bd0cfd60cb6a043f91ff84a4b3a",
+    "trainable_parameters": 1873,
+    "runtime_seconds": 0.26611419999971986,
+    "actual_2024_information_used": false
+  },
+  "reproducibility": {
+    "replay_seed": 2026,
+    "replay_verified": true,
+    "max_absolute_forecast_difference": 0.0,
+    "model_state_sha256": "4f862e67f1aa67662c313c1801a3fcbb12d80bd0cfd60cb6a043f91ff84a4b3a"
+  },
+  "outputs": {
+    "experimental_forecast_csv": "outputs/predictions/experimental_huber_2024_forecast.csv",
+    "experimental_forecast_sha256": "62d52a31f38abeb16e80fa94e28efaef39f5da98721e9bc9f84024bab0fbdece",
+    "comparison_csv": "outputs/experiments/lstm_loss/original_vs_experimental_2024.csv",
+    "original_forecast_sha256_unchanged": "62d52a31f38abeb16e80fa94e28efaef39f5da98721e9bc9f84024bab0fbdece"
+  },
+  "comparison_summary": {
+    "mean_absolute_difference_pp": 0.0,
+    "max_absolute_difference_pp": 0.0,
+    "historical_min_observed": -1.352657,
+    "historical_max_observed": 25.089606,
+    "forecasts_within_plausible_range": true
+  },
+  "leakage_controls": {
+    "source_data_max_period": "2023-12",
+    "actual_2024_target_access": false,
+    "actual_2024_predictor_access": false,
+    "original_forecast_file_modified": false
+  },
+  "generation_command": ".venv\\Scripts\\python models\\generate_experimental_huber_forecast.py",
+  "generation_timestamp_utc": "2026-07-25T21:22:22Z",
+  "environment": {
+    "python_version": "3.12.13",
+    "pytorch_version": "2.3.1+cpu",
+    "device": "cpu",
+    "cuda_available": false
+  },
+  "warning": "The 2024 RMSE cannot be independently recalculated unless actual 2024 target values are available. The Kaggle score will provide ground-truth validation."
+}

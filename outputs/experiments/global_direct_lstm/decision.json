@@ -1,0 +1,24 @@
+{
+  "selected_candidate": "A_bwa_seq12_h16",
+  "recommend_replacement": true,
+  "selection_metric": "mean_botswana_rmse_across_5_seeds",
+  "selected_mean_rmse": 3.885949677553376,
+  "recursive_huber_rmse": 4.1005,
+  "improvement_vs_recursive_huber": 0.2145503224466241,
+  "seeds_beating_recursive_huber": 5,
+  "folds_beating_recursive_huber_primary_seed": 4,
+  "criteria_checks": {
+    "lower_mean_rmse_than_recursive_huber": true,
+    "beats_recursive_huber_3_of_5_seeds": true,
+    "improves_3_of_5_folds": true,
+    "mae_not_materially_worse": true,
+    "mase_not_materially_worse": true,
+    "max_error_not_materially_worse": true
+  },
+  "reasons": [
+    "Selected A_bwa_seq12_h16 with mean seed RMSE 3.885950",
+    "Seeds beating recursive Huber (4.1005): 5/5",
+    "Recommend replacement: True"
+  ],
+  "forecast_note": "Experimental forecast generated for Kaggle comparison regardless of replacement recommendation, as explicitly requested."
+}

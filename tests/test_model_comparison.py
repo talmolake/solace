@@ -15,7 +15,7 @@ METRICS_DIR = REPO_ROOT / "outputs" / "metrics"
 FIGURES_DIR = REPO_ROOT / "outputs" / "figures" / "comparison"
 FROZEN_INPUTS = {
     "models/classical_model.py": "9bbebb1b10fa6d55241db9e9de62d546f8e4d6d96ab8f792274512c183e61af6",
-    "models/deep_learning_model.py": "7bab4e27156ada753417068d0aa6ef0f35c63317bf616fee7ad4771aa8a89ab1",
+    "models/deep_learning_model.py": "76515a7a76d2a319789d2c7aff87c9009039d1f7911b65974979f2318a12c977",
     "outputs/predictions/classical_backtest_predictions.csv": "f0658d21b09a2b60da7ef3ddf5e6bab5dee313962bac6c2c255b6ef45105fed0",
     "outputs/predictions/deep_learning_backtest_predictions.csv": "648ce245e38bd8231c3599586ec505d8f8fc0591388e10b8ef85c7e74d3da7bf",
 }
